@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Dianne De Leon</title>
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">Dianne De Leon</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Work,</a></li>
+            <li><a id="nav-about" href="about.html" class="active">About,</a></li>
+            <li><a id="nav-contact" href="about.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="about-main">
+        <div class="fixed-title-container">
+            <h2 class="section-title" id="nav-section-title">About</h2>
+        </div>
+        <section class="about-grid">
+            <div class="about-text-column">
+                <div class="about-text-block">
+                    <p>I’ve been a product designer long before I pursued it as a career, starting with illustrating
+                        coloring books for student orgs and designing yearbook pages as a teen.</p>
+                </div>
+                <div class="about-text-block">
+                    <p>(I took a detour into finance and consulting before routing back on the design path. This
+                        included getting a degree in accounting with a minor in data analytics at USC, working at a Big
+                        4 firm, and being exposed to SaaS from a financial standpoint.)</p>
+                </div>
+                <div class="about-text-block">
+                    <p>While I enjoyed optimizing spreadsheets for executives, I found a stronger passion in helping
+                        people by crafting meaningful digital experiences. So far, those have mostly been in the form of
+                        mobile app design, but I’m constantly adding to my repertoire.</p>
+                </div>
+                <div class="about-text-block">
+                    <p>(For example, I built this site with the help of agentic AI.)</p>
+                </div>
+                <div class="about-text-block">
+                    <p>These days, when I’m not designing, I'm either doing yoga, caring for my rabbit Willow,
+                        <s>humbling myself by</s> practicing wheel throwing, or just being out in the sun.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-image-container img-1">
+                <img src="../Images/nyc.JPG" alt="NYC" class="about-placeholder">
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+
+            <p>Thank you for stopping by.<br>If you'd like to chat, please connect with me.</p>
+            <div class="contact-links">
+                <a href="mailto:hello@example.com">
+                    <span>Email</span>
+                    <span class="icon-container">
+                        <span class="icon-inner">
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="contact-icon file-copy-icon" stroke-width="2">
+                                <path
+                                    d="M19.4 20H9.6C9.26863 20 9 19.7314 9 19.4V9.6C9 9.26863 9.26863 9 9.6 9H19.4C19.7314 9 20 9.26863 20 9.6V19.4C20 19.7314 19.7314 20 19.4 20Z"
+                                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                                <path
+                                    d="M15 9V4.6C15 4.26863 14.7314 4 14.4 4H4.6C4.26863 4 4 4.26863 4 4.6V14.4C4 14.7314 4.26863 15 4.6 15H9"
+                                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </span><span class="contact-comma">,</span>
+                </a>
+                <a href="#">
+                    <span>LinkedIn</span>
+                    <span class="icon-container">
+                        <span class="icon-inner">
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="contact-icon arrow-icon" stroke-width="2">
+                                <path d="M6.00005 19L19 5.99996M19 5.99996V18.48M19 5.99996H6.52005"
+                                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </span><span class="contact-comma">,</span>
+                </a>
+                <a href="#">
+                    <span>Resumé</span>
+                    <span class="icon-container">
+                        <span class="icon-inner">
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="contact-icon arrow-icon" stroke-width="2">
+                                <path d="M6.00005 19L19 5.99996M19 5.99996V18.48M19 5.99996H6.52005"
+                                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Dianne De Leon. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textColumn = document.querySelector('.about-text-column');
+            if (textColumn) {
+                const updateGradient = () => {
+                    const rect = textColumn.getBoundingClientRect();
+                    const centerOffset = (window.innerHeight * 0.48) - rect.top;
+                    textColumn.style.setProperty('--center-offset', `${centerOffset}px`);
+                };
+                window.addEventListener('scroll', updateGradient, { passive: true });
+                window.addEventListener('resize', updateGradient, { passive: true });
+                updateGradient();
+            }
+
+            const contactSection = document.getElementById('contact');
+            const navAbout = document.getElementById('nav-about');
+            const navContact = document.getElementById('nav-contact');
+            const navSectionTitle = document.getElementById('nav-section-title');
+
+            if (contactSection && navSectionTitle) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const newText = entry.isIntersecting ? 'Contact' : 'About';
+                        if (navSectionTitle.textContent !== newText) {
+                            navSectionTitle.style.opacity = '0';
+                            setTimeout(() => {
+                                navSectionTitle.textContent = newText;
+                                navSectionTitle.style.opacity = '1';
+                            }, 300);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                observer.observe(contactSection);
+            }
+
+            if (contactSection && navAbout && navContact) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            navAbout.classList.remove('active');
+                            navContact.classList.add('active');
+                        } else {
+                            navContact.classList.remove('active');
+                            navAbout.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.3 });
+
+                observer.observe(contactSection);
+            }
+        });
+    </script>
+</body>
+
+</html>

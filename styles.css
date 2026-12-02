@@ -54,6 +54,52 @@ body {
     overscroll-behavior-y: none;
 }
 
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+    margin: 0;
+    font-family: 'Neue Montreal', sans-serif;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+h3 {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h4 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+h5 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
 /* Navbar */
 .navbar {
     position: fixed;
@@ -202,10 +248,7 @@ main {
 }
 
 .section-title {
-    font-size: 1.125rem;
     font-weight: 400;
-    margin: 0;
-    padding: 0;
     background: transparent;
     pointer-events: auto;
     transition: opacity 0.3s ease;
@@ -657,10 +700,6 @@ main {
 
 .cs-hero h1 {
     grid-column: 1 / 13;
-    font-size: 4rem;
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
     margin-bottom: 16px;
 }
 
@@ -728,9 +767,6 @@ main {
     position: sticky;
     top: 80px;
     height: fit-content;
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin: 0;
 }
 
 .cs-content {
@@ -741,10 +777,6 @@ main {
 }
 
 .cs-content h3 {
-    font-size: 2rem;
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
     margin-bottom: 1rem;
 }
 
@@ -1060,5 +1092,78 @@ main {
     .fixed-title-container {
         left: calc((100vw - 900px) / 2);
         right: calc((100vw - 900px) / 2);
+    }
+}
+
+/* Homepage Braille Ornaments */
+.braille-ornament {
+    position: fixed;
+    font-family: monospace;
+    line-height: 1.0;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    opacity: 0.5;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    white-space: pre;
+}
+
+/* Responsive scaling and edge positioning */
+@media (min-width: 1400px) {
+    .braille-ornament {
+        font-size: 0.73rem;
+    }
+    .braille-left {
+        left: -210px;
+        bottom: -50px;
+        text-align: left;
+    }
+    .braille-right {
+        font-size: 1.2rem;
+        right: -60px;
+        bottom: 0px;
+        text-align: right;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .braille-ornament {
+        font-size: 0.62rem;
+    }
+    .braille-left {
+        left: -165px;
+        bottom: -40px;
+        text-align: left;
+    }
+    .braille-right {
+        font-size: 0.95rem;
+        right: -50px;
+        bottom: 0px;
+        text-align: right;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+    .braille-ornament {
+        font-size: 0.5rem;
+    }
+    .braille-left {
+        left: -120px;
+        bottom: -30px;
+        text-align: left;
+    }
+    .braille-right {
+        font-size: 0.75rem;
+        right: -40px;
+        bottom: 0px;
+        text-align: right;
+    }
+}
+
+/* Hide on viewports where margins are small */
+@media (max-width: 1024px) {
+    .braille-ornament {
+        display: none;
     }
 }

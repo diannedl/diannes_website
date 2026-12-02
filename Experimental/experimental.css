@@ -1,0 +1,532 @@
+@font-face {
+    font-family: 'Neue Montreal';
+    src: url('../Fonts/Neue Montreal/NeueMontreal-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Neue Montreal';
+    src: url('../Fonts/Neue Montreal/NeueMontreal-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Neue Montreal';
+    src: url('../Fonts/Neue Montreal/NeueMontreal-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Soft off-white cream & very dark gray for comfortable contrast */
+    --cream: #FAF8F4;
+    --dark-gray: #1E1E1C;
+    --muted-gray: #5A5852;
+    --divider: #DFDBD2;
+    --col-pad-x: clamp(20px, 2.2vw, 36px);
+    --col-pad-y: clamp(24px, 3vh, 40px);
+    --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
+    --transition-smooth: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    position: relative;
+    background-color: var(--cream);
+    color: var(--dark-gray);
+    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html,
+    body,
+    a,
+    button {
+        cursor: none !important;
+    }
+}
+
+/* Custom contrast-adaptive circular cursor */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+}
+
+.custom-cursor::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--dark-gray);
+    transform: translate(-50%, -50%);
+    transition: background-color 0.15s ease;
+}
+
+.custom-cursor.is-visible {
+    opacity: 1;
+}
+
+.custom-cursor.is-dark-bg::after {
+    background-color: var(--cream);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .custom-cursor,
+    .cursor-text-mirror {
+        display: none !important;
+    }
+}
+
+/* 4-Column Full-Viewport Grid */
+.editorial-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 100dvh;
+    width: 100%;
+    background-color: var(--cream);
+}
+
+.grid-column,
+.mirror-column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--col-pad-y) var(--col-pad-x);
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+.grid-column {
+    box-shadow: inset -1px 0 0 var(--divider);
+    transition: box-shadow var(--transition-smooth);
+}
+
+.grid-column:last-of-type {
+    box-shadow: none;
+}
+
+/* Hover Image Background Layer */
+.column-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.column-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 30, 28, 0.45) 0%,
+        rgba(30, 30, 28, 0.16) 45%,
+        rgba(30, 30, 28, 0.68) 100%
+    );
+}
+
+.column-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform: scale(1.03);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Center phone frames horizontally & vertically across Columns 1–3 */
+.grid-column[data-column="1"] .column-bg img {
+    position: relative;
+    top: -29%;
+    height: 130%;
+    object-position: 68% 50%;
+}
+
+.grid-column[data-column="2"] .column-bg img {
+    position: relative;
+    top: -11.5%;
+    height: 116%;
+    object-position: 48.5% 50%;
+}
+
+.grid-column[data-column="3"] .column-bg img {
+    height: 118%;
+    object-position: 50% 30%;
+}
+
+.grid-column.is-active .column-bg {
+    opacity: 1;
+}
+
+.grid-column.is-active .column-bg img {
+    transform: scale(1);
+}
+
+/* Full-column clickable link overlay (below top interactive links) */
+.column-hit-area {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    text-decoration: none;
+}
+
+/* Global Top Nav: spans Columns 1 & 2 on desktop, becomes top-left/top-right bar on mobile */
+.global-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.global-nav-left,
+.global-nav-right {
+    padding: var(--col-pad-y) var(--col-pad-x);
+    pointer-events: none;
+}
+
+.brand-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48em;
+    pointer-events: auto;
+    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--meta-size);
+    letter-spacing: -0.01em;
+    color: var(--dark-gray);
+    text-decoration: none;
+    line-height: 1.3;
+    transition: color var(--transition-smooth);
+}
+
+.brand-star {
+    width: 1.18em;
+    height: 1.18em;
+    flex-shrink: 0;
+    display: block;
+    transform: rotate(20deg);
+}
+
+.brand-text,
+.link-text {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-weight: 400;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand-text::after,
+.link-text::after {
+    content: attr(data-text);
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+    font-weight: 700;
+}
+
+.brand-name:hover .brand-text,
+.brand-name:focus-visible .brand-text,
+.brand-name.is-link-hovered .brand-text,
+.contact-link:hover .link-text,
+.contact-link:focus-visible .link-text,
+.contact-link.is-link-hovered .link-text {
+    font-weight: 700;
+}
+
+.contact-nav {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+    pointer-events: auto;
+    font-size: var(--meta-size);
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--dark-gray);
+}
+
+.contact-sep {
+    color: var(--dark-gray);
+    font-weight: 400;
+    user-select: none;
+    transition: color var(--transition-smooth);
+}
+
+.contact-link {
+    display: inline-block;
+    color: var(--dark-gray);
+    text-decoration: none;
+    transition: color var(--transition-smooth);
+}
+
+/* Turn nav text cream when its respective column is hovered on desktop */
+.global-nav.is-col1-active .brand-name,
+.global-nav.is-col1-active .brand-text,
+.global-nav.is-col2-active .contact-nav,
+.global-nav.is-col2-active .contact-sep,
+.global-nav.is-col2-active .contact-link,
+.global-nav.is-col2-active .link-text {
+    color: var(--cream);
+}
+
+/* Shared Hero Headline spanning Columns 3 & 4 */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    padding: var(--col-pad-y) var(--col-pad-x);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 98%;
+}
+
+.hero-headline {
+    font-size: clamp(1.48rem, 2.24vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+}
+
+.hero-subheader {
+    margin-top: clamp(18px, 2.6vh, 30px);
+    font-size: var(--meta-size);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-gray);
+}
+
+/* Synchronized cream-colored hero slices clipped inside Columns 3 & 4 for hover contrast */
+.hero-clip {
+    position: absolute;
+    top: 0;
+    padding: var(--col-pad-y) var(--col-pad-x);
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-clip--col3 {
+    left: 0;
+    width: 200%;
+}
+
+.hero-clip--col4 {
+    left: -100%;
+    width: 200%;
+}
+
+.hero-clip .hero-headline,
+.hero-clip .hero-subheader {
+    color: var(--cream);
+}
+
+.grid-column.is-active .hero-clip {
+    opacity: 1;
+}
+
+/* Bottom Column Titles */
+.col-bottom {
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+    margin-top: auto;
+}
+
+.column-title {
+    font-size: clamp(1.05rem, 1.55vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+    transition: color var(--transition-smooth);
+}
+
+.grid-column.is-active .column-title {
+    color: var(--cream);
+}
+
+/* Clipped contrast-inverted text mirror rendered inside the circular cursor */
+.cursor-text-mirror {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 9001;
+    pointer-events: none;
+    user-select: none;
+    clip-path: circle(0px at -100px -100px);
+}
+
+.cursor-text-mirror .brand-name,
+.cursor-text-mirror .brand-text,
+.cursor-text-mirror .brand-star,
+.cursor-text-mirror .contact-nav,
+.cursor-text-mirror .contact-sep,
+.cursor-text-mirror .contact-link,
+.cursor-text-mirror .link-text,
+.cursor-text-mirror .hero-headline,
+.cursor-text-mirror .hero-subheader,
+.cursor-text-mirror .column-title {
+    color: var(--cream) !important;
+    transition: color 0.15s ease;
+}
+
+.cursor-text-mirror.is-dark-bg .brand-name,
+.cursor-text-mirror.is-dark-bg .brand-text,
+.cursor-text-mirror.is-dark-bg .brand-star,
+.cursor-text-mirror.is-dark-bg .contact-nav,
+.cursor-text-mirror.is-dark-bg .contact-sep,
+.cursor-text-mirror.is-dark-bg .contact-link,
+.cursor-text-mirror.is-dark-bg .link-text,
+.cursor-text-mirror.is-dark-bg .hero-headline,
+.cursor-text-mirror.is-dark-bg .hero-subheader,
+.cursor-text-mirror.is-dark-bg .column-title {
+    color: var(--dark-gray) !important;
+}
+
+/* Responsive Tablet & Mobile Layout */
+@media (max-width: 960px) {
+    .editorial-grid,
+    .cursor-text-mirror {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .global-nav {
+        position: static;
+        width: 100%;
+        order: -2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--divider);
+        background-color: var(--cream);
+    }
+
+    .global-nav-left,
+    .global-nav-right {
+        padding: 0;
+    }
+
+    .global-nav.is-col1-active .brand-name,
+    .global-nav.is-col1-active .brand-text,
+    .global-nav.is-col2-active .contact-nav,
+    .global-nav.is-col2-active .contact-sep,
+    .global-nav.is-col2-active .contact-link,
+    .global-nav.is-col2-active .link-text {
+        color: var(--dark-gray);
+    }
+
+    .contact-nav {
+        justify-content: flex-end;
+        gap: 0.4rem 0.55rem;
+    }
+
+    .hero-overlay {
+        position: static;
+        width: 100%;
+        order: -1;
+        padding: 28px 24px 32px;
+        border-bottom: 1px solid var(--divider);
+    }
+
+    .hero-clip {
+        display: none;
+    }
+
+    .grid-column,
+    .mirror-column {
+        min-height: 300px;
+        box-shadow: inset 0 -1px 0 var(--divider);
+        padding: 24px;
+    }
+
+    .mirror-column {
+        box-shadow: none;
+    }
+
+    /* Show images by default on mobile/smaller screens */
+    .column-bg {
+        opacity: 1;
+    }
+
+    .column-bg img,
+    .grid-column[data-column="1"] .column-bg img,
+    .grid-column[data-column="2"] .column-bg img,
+    .grid-column[data-column="3"] .column-bg img {
+        top: 0;
+        height: 100%;
+        transform: scale(1);
+    }
+
+    .grid-column[data-column="1"] .column-bg img {
+        object-position: 62% 58%;
+    }
+
+    .grid-column[data-column="2"] .column-bg img,
+    .grid-column[data-column="3"] .column-bg img {
+        object-position: center;
+    }
+
+    .column-title {
+        font-size: 1.5rem;
+        color: var(--cream);
+    }
+}
