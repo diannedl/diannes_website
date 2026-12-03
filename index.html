@@ -5,169 +5,726 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dianne De Leon - Product Designer</title>
-    <!-- CSS Styles -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
+    <script>
+        // Set the load-in animation's starting state before first paint (skipped for reduced motion)
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('intro');
+        }
+    </script>
 </head>
 
 <body>
-    <!-- Ornamental Braille Art in Margins -->
-    <div class="braille-ornament braille-left">
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣾⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣷⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠋⢘⡿⠀⠀⠀⠀⠀⠀⢀⣄⣀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡿⠀⢹⠀⠀⠀⠀⠀⢰⣷⣆⢠⠏⠀⡼⠁⠀⠀⠀⢀⣠⣾⠿⠛⢻⡇
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⢸⠀⠀⠀⠀⠀⢸⣽⢸⡾⢀⣝⣼⣿⠆⢀⣴⠻⠉⠀⣀⡴⠋⠀
-⠀⠀⠀⢠⣾⣶⣦⡀⠀⠀⠀⠀⠀⠀⠀⣾⡏⠀⢹⠁⠀⠀⠀⣼⣿⣶⣄⠸⣇⠀⢸⠀⢀⣴⣶⣦⠈⣇⡸⡷⣿⡿⠋⠀⣠⢾⣩⣴⠴⠊⠁⠀⠀⠀
-⠀⠀⠀⢸⣿⠀⠉⠛⢦⠀⠀⠀⠀⠀⢀⡿⠀⢀⡞⠀⠀⠀⠀⠘⢷⣮⠛⣆⣧⠀⡾⢀⣿⠁⠈⡽⠀⢸⣰⡾⠋⢀⣴⣿⡿⠟⠉⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠈⠻⣧⡀⠀⠈⢧⠀⠀⠀⠀⢸⠇⠀⢸⠃⠀⠀⠀⠀⠀⠀⠙⢷⣼⣾⡄⡇⡼⠁⢀⡾⠁⠀⢸⡟⣠⣴⣿⣛⣥⠖⠲⠿⠿⠻⠟⠿⠿⣶⣤
-⠀⠀⠀⠀⠀⠘⢿⣀⠀⠀⢳⡀⠀⠀⢸⠀⠀⢿⡦⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⡇⣧⣇⣴⠋⠀⠀⣠⣿⡿⢽⣛⡛⠛⠛⠺⠭⠭⠤⠤⠤⠤⠴⠾⠟
-⠀⠀⠀⠀⠀⠀⠀⠙⢶⡀⠀⠻⡀⠀⢸⠀⠀⣼⠃⠀⠀⠀⣠⣶⣶⠀⠀⠀⠘⣖⣿⡿⠃⠀⣠⡾⢟⡥⡾⡛⠛⣿⡇⠀⠀⠀⠀⣀⣤⣤⣤⣤⣄⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠪⣽⣵⡄⢸⠰⡸⠁⠀⠀⠀⣼⠋⠬⡽⠀⠀⠀⠀⢹⢷⢇⣴⡿⣫⡾⠿⣵⣆⡠⠼⠛⠀⣀⣴⢾⠿⠋⠙⠛⠙⠙⠻⣷
-⠀⣀⣤⣤⣤⣤⣄⣀⡀⠀⠀⠈⠻⣿⣼⣶⠃⠀⠀⠀⣸⠇⢀⡟⠁⠀⠀⠀⠀⣸⣿⣿⣷⣟⣿⣭⣭⣤⣤⣤⣶⣾⣛⣒⣚⣀⣀⣄⢄⣀⣀⣀⡲⠟
-⣾⡉⠉⠉⠉⡈⠉⣃⣛⣻⣷⣶⣦⣬⣻⣿⡀⠀⠀⢀⡿⣴⠏⠀⠀⠀⠀⣠⣶⠿⠋⠉⠁⠀⣈⣉⣓⠿⢿⣗⣤⣄⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠙⠻⠶⠿⠿⠓⠛⠒⠉⠉⠉⠉⠉⠙⠻⢿⣷⣄⠀⢸⣷⠋⠀⠀⠀⣠⣾⠟⠁⣠⡾⣿⡷⠟⣿⣿⣿⠃⠀⠈⠙⠻⢿⡛⡿⠷⣶⣦⣄⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣦⣸⡏⠀⠀⢠⣾⡟⠁⣠⡾⠋⢀⣠⣽⠿⠟⠋⠁⠀⠀⠀⠀⠀⠀⠉⠲⣅⣀⡈⣻⡇⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⢀⣀⣀⣤⡤⢤⣤⣤⢤⣶⣖⣶⣾⡿⣿⣧⠀⣴⣿⢋⣤⣾⣯⣖⣛⣭⣥⣤⡤⣶⣶⣶⣒⡲⠶⡤⣤⡤⢤⣄⣀⠉⠒⠛⠁⠀⠀⠀⠀
-⠀⣀⣴⡒⠍⠋⠁⠀⠀⠀⠀⠀⣀⢼⣿⣯⠟⠁⠀⠘⢿⢟⣻⣷⠿⠿⠻⠭⢟⣯⣭⣉⠑⠛⠯⣿⣻⣵⣖⡯⠥⣒⣠⠉⢉⣻⣿⠀⠀⠀⠀⠀⠀⠀
-⣾⠛⠁⠀⠀⠀⠀⣀⣀⡶⠖⠋⣱⢟⣿⠏⠀⠀⠀⠀⡼⣺⠟⠁⠀⠀⠀⠀⠀⠈⠻⣿⡿⢷⣦⣀⠉⠻⢿⡻⢗⣦⣀⠈⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀
-⠙⠷⠷⠷⠶⠿⠛⠋⠁⠀⢀⣼⠏⠉⡾⠀⠀⠀⠀⣸⣿⠃⠀⠀⢠⣶⣶⡄⠀⠀⠀⠈⢳⣀⠉⠻⢷⣄⠀⠙⣆⠙⠻⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⣠⣇⠀⠀⠀⣰⣿⠃⠀⠀⠀⡿⠁⠈⡇⠀⠀⠀⠀⣀⠙⢦⣂⢄⠻⡇⠀⠈⠻⣾⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣯⣀⣼⣿⠁⠀⠀⢰⣿⠇⠀⣤⣤⢸⠅⠀⣸⠁⠀⠀⣴⢿⡿⣿⠈⠻⠿⠿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠛⠟⠁⠀⠀⠀⣿⡟⠀⢸⣿⣹⡏⡀⣸⠃⠀⣠⡾⠇⠀⣰⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣷⠃⠀⢸⣧⣿⣴⡿⠁⢀⣴⠃⢄⡼⠚⠁⣀⣠⣤⣶⣶⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠀⠀⣼⣃⡸⠋⣀⣴⣿⣵⣻⡥⣖⣒⣛⡿⠋⠁⠀⠈⠉⠻⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⡇⠀⣠⣿⣯⡶⠟⠛⠛⠋⠉⠉⠉⠉⠑⠒⠒⠒⠒⠒⠒⠒⠚⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣡⣾⠿⠛⢿⣿⣿⣶⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠟⠁⠀⠀⠀⠙⠿⠟⢿⠟⠿⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣯⡏⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⢶⣾⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠎⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⢿⣢⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-    </div>
-    <div class="braille-ornament braille-right">
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣾⣿⣷⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⡏⠀⠀
-⢶⣶⣿⣶⣶⣄⠀⠀⠀⠀⠀⣿⣿⣿⣿⠟⠀⠀⠀
-⠘⣿⣿⣿⣿⣿⣷⠀⠀⠀⣼⠛⠉⠉⠀⠀⠀⠀⠀
-⠀⠈⠻⢿⣿⣿⣿⣧⡀⢰⡏⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠈⠻⣼⡇⠀⠀⣠⣶⣾⣿⣶⠆
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡇⠀⣰⣿⣿⣿⣿⡟⠀
-⠀⠀⠀⢀⣀⣀⣀⠀⠀⢸⣇⣴⠟⠛⠛⠛⠉⠀⠀
-⠀⠀⠀⠘⣿⣿⣿⣷⡄⢸⡿⠁⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠈⠛⠿⠿⠿⣼⡇⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⡇⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⢀⣸⣇⡀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢠⣤⣤⣴⣾⣿⣿⣿⣿⣷⣦⣤⣤⡄⠀⠀
-    </div>
-    <nav class="navbar">
-        <div class="logo">
-            <a href="#">Dianne De Leon</a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Work,</a></li>
-            <li><a href="about.html">About,</a></li>
-            <li><a href="about.html#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
-    <main>
-        <header class="hero">
-            <h1>Product designer with an affinity for mobile apps that promote joy and minimize stress.</h1>
+    <main class="editorial-grid" id="editorialGrid">
+        <!-- Global Top Navigation (Columns 1 & 2 on desktop, top-left & top-right bar on mobile) -->
+        <header class="global-nav" id="globalNav">
+            <div class="global-nav-left">
+                <a href="index.html" class="brand-name">
+                    <span class="brand-text" data-text="Dianne De Leon">Dianne De Leon</span>
+                </a>
+            </div>
+            <div class="global-nav-right">
+                <nav class="contact-nav" aria-label="Contact links">
+                    <a href="mailto:deleondiannet@gmail.com" class="contact-link"><span class="link-text" data-text="Email">Email</span></a>
+                    <a href="#" class="contact-link"><span class="link-text" data-text="LinkedIn">LinkedIn</span></a>
+                    <a href="#" class="contact-link"><span class="link-text" data-text="Resume">Resume</span></a>
+                </nav>
+            </div>
         </header>
 
-        <div class="work-section-wrapper">
-            <div class="sticky-sentinel"></div>
-            <div class="sticky-title-container">
-                <h2 class="section-title">Featured Works</h2>
+        <!-- Hero Headline & Subheader spanning Columns 3 & 4 -->
+        <section class="hero-overlay" aria-label="Introduction">
+            <div class="hero-content">
+                <h1 class="hero-headline">
+                    Product designer with an affinity for mobile apps that promote joy and minimize stress.
+                </h1>
+                <p class="hero-subheader">(FEATURED WORKS)</p>
             </div>
-            <section class="work-grid" id="work">
-                <!-- Project 1 -->
-                <article class="work-item col-7">
-                    <div class="work-image-container">
-                        <img src="Images/Nibblet.jpeg" alt="Nibblet - Recipe Saver" class="work-placeholder alpha-zoom"
-                            style="object-fit: cover;">
-                        <div class="project-badges">
-                            <span class="badge badge-name">Nibblet Recipe Saver</span>
-                            <span class="badge">2026, 0-1 design, shipped, 500+ users</span>
-                        </div>
-                    </div>
-                    <div class="work-details">
-                        <p>Serving recipes that are easy to save & follow for home cooks.</p>
-                    </div>
-                </article>
+        </section>
 
-                <!-- Project 4 (Delta) -->
-                <a href="spotcha.html" style="text-decoration: none; color: inherit; display: contents;">
-                    <article class="work-item col-5 spotcha-item">
-                        <div class="work-image-container">
-                            <img src="Images/Spotcha.jpeg" alt="Spotcha" class="work-placeholder delta-zoom"
-                                style="object-fit: cover;">
+        <!-- Column 1: Nibblet -->
+        <section class="grid-column" data-column="1">
+            <div class="column-bg">
+                <img src="Images/web/Nibblet.jpeg" alt="Nibblet - Recipe Saver" loading="eager" decoding="async">
+            </div>
+            <a class="column-hit-area" href="#nibblet" aria-label="Nibblet - Recipe Saver"></a>
 
-                            <div class="video-overlay">
-                                <div class="video-shadow-wrapper">
-                                    <video src="Videos/filter%20and%20map%20view.webm" autoplay loop muted playsinline
-                                        class="project-video"></video>
-                                </div>
-                            </div>
-                            <div class="project-badges">
-                                <span class="badge badge-name">Spotcha</span>
-                                <span class="badge">2024, end-to-end design, concept, for the people</span>
-                            </div>
-                        </div>
-                        <div class="work-details">
-                            <p>Easing drivers' parking anxieties with a crowd-sourced information platform.</p>
-                        </div>
-                    </article>
-                </a>
+            <div class="col-bottom">
+                <h2 class="column-title">NIBBLET –<br>RECIPE SAVER</h2>
+            </div>
+        </section>
 
-                <!-- Project 2 -->
-                <article class="work-item col-5">
-                    <div class="work-image-container">
-                        <img src="Images/Nibblet%20Grocery.jpeg" alt="Nibblet Grocery List"
-                            class="work-placeholder beta-zoom" style="object-fit: cover;">
-                        <div class="project-badges">
-                            <span class="badge badge-name">Nibblet Grocery List</span>
-                            <span class="badge">2026, feature-add, shipped (short read)</span>
-                        </div>
-                    </div>
-                    <div class="work-details">
-                        <p>Shopping for ingredients made simple.</p>
-                    </div>
-                </article>
+        <!-- Column 2: Now What? -->
+        <section class="grid-column" data-column="2">
+            <div class="column-bg">
+                <img src="Images/web/Now%20What.jpeg" alt="Now What? - Social Planning" loading="eager" decoding="async">
+            </div>
+            <a class="column-hit-area" href="now-what.html" aria-label="Now What? - Social Planning"></a>
 
-                <!-- Project 3 (Gamma) -->
-                <a href="now-what.html" style="text-decoration: none; color: inherit; display: contents;">
-                    <article class="work-item col-7 now-what-item">
-                        <div class="work-image-container">
-                            <img src="Images/Now%20What.jpeg" alt="Now What?" class="work-placeholder gamma-zoom"
-                                style="object-fit: cover;">
+            <div class="col-bottom">
+                <h2 class="column-title">NOW WHAT? –<br>SOCIAL PLANNING</h2>
+            </div>
+        </section>
 
-                            <div class="video-overlay">
-                                <div class="video-shadow-wrapper">
-                                    <video src="Videos/browsing%20pins.webm" autoplay loop muted playsinline
-                                        class="project-video"></video>
-                                </div>
-                            </div>
-                            <div class="project-badges">
-                                <span class="badge badge-name">Now What?</span>
-                                <span class="badge">2025, end-to-end design, concept, dev collab</span>
-                            </div>
-                        </div>
-                        <div class="work-details">
-                            <p>Helping people combat choice paralysis & plan free time efficiently.</p>
-                        </div>
-                    </article>
-                </a>
-            </section>
-        </div>
+        <!-- Column 3: Spotcha -->
+        <section class="grid-column" data-column="3">
+            <div class="column-bg">
+                <img src="Images/web/Spotcha.jpeg" alt="Spotcha - Parking Platform" loading="eager" decoding="async">
+            </div>
+            <a class="column-hit-area" href="spotcha.html" aria-label="Spotcha - Parking Platform"></a>
+
+            <!-- Cream copy of hero clipped strictly to Column 3 when active -->
+            <div class="hero-clip hero-clip--col3" aria-hidden="true">
+                <div class="hero-content">
+                    <p class="hero-headline">
+                        Product designer with an affinity for mobile apps that promote joy and minimize stress.
+                    </p>
+                    <p class="hero-subheader">(FEATURED WORKS)</p>
+                </div>
+            </div>
+
+            <div class="col-bottom">
+                <h2 class="column-title">SPOTCHA –<br>PARKING PLATFORM</h2>
+            </div>
+        </section>
+
+        <!-- Column 4: About the Designer -->
+        <section class="grid-column" data-column="4">
+            <div class="column-bg">
+                <img src="Images/web/nyc.JPG" alt="About the Designer" loading="eager" decoding="async">
+            </div>
+            <a class="column-hit-area" href="about.html" aria-label="About the Designer"></a>
+
+            <!-- Cream copy of hero clipped strictly to Column 4 when active -->
+            <div class="hero-clip hero-clip--col4" aria-hidden="true">
+                <div class="hero-content">
+                    <p class="hero-headline">
+                        Product designer with an affinity for mobile apps that promote joy and minimize stress.
+                    </p>
+                    <p class="hero-subheader">(FEATURED WORKS)</p>
+                </div>
+            </div>
+
+            <div class="col-bottom">
+                <h2 class="column-title">ABOUT THE<br>DESIGNER</h2>
+            </div>
+        </section>
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Dianne De Leon. All Rights Reserved.</p>
-    </footer>
+    <script>
+        // Load-in animation. Order: the headline rises word by word,
+        // nav and subheader fade in, then each photo is revealed bottom-up column by column
+        // (once the halftones are ready) and each column title rises in after its photo.
+        // Runs before the main script so the cursor's text copies include the word wrappers.
+        (() => {
+            const root = document.documentElement;
+            if (!root.classList.contains('intro')) return;
 
+            // Wrap each word in a mask so it can rise into view
+            const splitWords = (el) => {
+                let i = 0;
+                const walk = (node) => {
+                    Array.from(node.childNodes).forEach((child) => {
+                        if (child.nodeType === Node.ELEMENT_NODE) return walk(child);
+                        if (child.nodeType !== Node.TEXT_NODE) return;
+                        const frag = document.createDocumentFragment();
+                        child.textContent.split(/(\s+)/).forEach((part) => {
+                            if (!part) return;
+                            if (/^\s+$/.test(part)) {
+                                frag.appendChild(document.createTextNode(part));
+                                return;
+                            }
+                            const word = document.createElement('span');
+                            word.className = 'intro-word';
+                            const inner = document.createElement('span');
+                            inner.className = 'intro-word-inner';
+                            inner.style.setProperty('--i', i++);
+                            inner.textContent = part;
+                            word.appendChild(inner);
+                            frag.appendChild(word);
+                        });
+                        child.replaceWith(frag);
+                    });
+                };
+                walk(el);
+            };
 
+            document.querySelectorAll('.hero-headline, .column-title').forEach(splitWords);
+            document.querySelectorAll('.grid-column').forEach((col, idx) => col.style.setProperty('--col', idx));
+
+            const START_IMAGES_AFTER = 550;   // ms: let the headline lead
+            const WAIT_FOR_HALFTONE_MAX = 2500;
+            const IMAGES_DURATION = 3400;     // ms from images starting to everything settled
+
+            const finish = () => {
+                root.classList.remove('intro', 'intro-play', 'intro-images');
+                document.dispatchEvent(new Event('intro:done')); // lets column hover effects switch on
+            };
+
+            const startImages = () => {
+                if (root.classList.contains('intro-images')) return;
+                root.classList.add('intro-images');
+                setTimeout(finish, IMAGES_DURATION);
+            };
+
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                root.classList.add('intro-play');
+                const started = performance.now();
+                const goWhenReady = () => {
+                    const wait = Math.max(0, START_IMAGES_AFTER - (performance.now() - started));
+                    setTimeout(startImages, wait);
+                };
+                if (root.classList.contains('halftone-ready')) goWhenReady();
+                else document.addEventListener('halftone:ready', goWhenReady, { once: true });
+                setTimeout(startImages, WAIT_FOR_HALFTONE_MAX);
+            }));
+        })();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('customCursor');
+            const grid = document.getElementById('editorialGrid');
+            const globalNav = document.getElementById('globalNav');
+            const columns = Array.from(document.querySelectorAll('.grid-column'));
+            const col1 = document.querySelector('.grid-column[data-column="1"]');
+            const col2 = document.querySelector('.grid-column[data-column="2"]');
+            const brandLink = document.querySelector('.brand-name');
+            const contactNav = document.querySelector('.contact-nav');
+            const contactLinks = Array.from(document.querySelectorAll('.contact-nav a'));
+
+            // Build contrast-inverted text mirror clipped strictly to the circular cursor
+            const buildTextMirror = () => {
+                const mirror = document.createElement('div');
+                mirror.className = 'cursor-text-mirror';
+                mirror.setAttribute('aria-hidden', 'true');
+
+                if (globalNav) {
+                    const navClone = globalNav.cloneNode(true);
+                    navClone.removeAttribute('id');
+                    navClone.querySelectorAll('a').forEach((a) => {
+                        const span = document.createElement('span');
+                        span.className = a.className;
+                        span.innerHTML = a.innerHTML;
+                        if (a.dataset.text) span.dataset.text = a.dataset.text;
+                        a.replaceWith(span);
+                    });
+                    mirror.appendChild(navClone);
+                }
+
+                const hero = grid.querySelector('.hero-overlay');
+                if (hero) {
+                    const heroClone = hero.cloneNode(true);
+                    const h1 = heroClone.querySelector('h1');
+                    if (h1) {
+                        const div = document.createElement('div');
+                        div.className = h1.className;
+                        div.innerHTML = h1.innerHTML;
+                        h1.replaceWith(div);
+                    }
+                    mirror.appendChild(heroClone);
+                }
+
+                columns.forEach((col) => {
+                    const mirrorCol = document.createElement('div');
+                    mirrorCol.className = 'mirror-column';
+
+                    const bottom = col.querySelector('.col-bottom');
+                    if (bottom) {
+                        const bottomClone = bottom.cloneNode(true);
+                        const h2 = bottomClone.querySelector('h2');
+                        if (h2) {
+                            const div = document.createElement('div');
+                            div.className = h2.className;
+                            div.innerHTML = h2.innerHTML;
+                            h2.replaceWith(div);
+                        }
+                        mirrorCol.appendChild(bottomClone);
+                    }
+
+                    mirror.appendChild(mirrorCol);
+                });
+
+                document.body.appendChild(mirror);
+                return mirror;
+            };
+
+            const textMirror = buildTextMirror();
+            const mirrorBrand = textMirror.querySelector('.brand-name');
+            const mirrorContactLinks = textMirror.querySelectorAll('.contact-link');
+
+            let mouseX = -100;
+            let mouseY = -100;
+            let hoveredGridCol = null;
+            let hoveredNavCol = null;
+            let activeColumn = null;
+            let isCursorVisible = false;
+
+            const isDesktop = () => window.matchMedia('(min-width: 961px)').matches;
+
+            // Pre-build offscreen low-res canvases to sample real pixel brightness under the cursor
+            const canvasCache = new Map();
+
+            columns.forEach((col) => {
+                const img = col.querySelector('.column-bg img');
+                if (!img) return;
+
+                const cacheImage = () => {
+                    try {
+                        const sampleW = 120;
+                        const sampleH = Math.max(1, Math.round((img.naturalHeight / img.naturalWidth) * sampleW));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = sampleW;
+                        canvas.height = sampleH;
+                        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                        ctx.drawImage(img, 0, 0, sampleW, sampleH);
+                        ctx.getImageData(0, 0, 1, 1);
+                        canvasCache.set(col, { canvas, ctx, width: sampleW, height: sampleH, img });
+                    } catch {
+                        canvasCache.set(col, null);
+                    }
+                };
+
+                if (img.complete && img.naturalWidth > 0) {
+                    cacheImage();
+                } else {
+                    img.addEventListener('load', cacheImage, { once: true });
+                }
+            });
+
+            // Parse CSS computed object-position percentages (e.g. "68% 100%")
+            const parseObjectPosition = (img) => {
+                const pos = getComputedStyle(img).objectPosition.split(/\s+/);
+                const toRatio = (val, fallback) => {
+                    if (!val) return fallback;
+                    if (val.endsWith('%')) return parseFloat(val) / 100;
+                    if (val === 'left' || val === 'top') return 0;
+                    if (val === 'right' || val === 'bottom') return 1;
+                    return fallback;
+                };
+                return {
+                    posX: toRatio(pos[0], 0.5),
+                    posY: toRatio(pos[1], 0.5)
+                };
+            };
+
+            // Compute object-fit: cover pixel luminance + gradient scrim under (x, y)
+            const isPositionDark = (col, x, y) => {
+                if (!col) return false;
+
+                const entry = canvasCache.get(col);
+                const colRect = col.getBoundingClientRect();
+                if (colRect.width === 0 || colRect.height === 0) return false;
+
+                const relY = Math.min(1, Math.max(0, (y - colRect.top) / colRect.height));
+                let scrimAlpha = 0.16;
+                if (relY <= 0.45) {
+                    scrimAlpha = 0.45 + (0.16 - 0.45) * (relY / 0.45);
+                } else {
+                    scrimAlpha = 0.16 + (0.68 - 0.16) * ((relY - 0.45) / 0.55);
+                }
+
+                if (!entry) {
+                    return true;
+                }
+
+                const { ctx, width, height, img } = entry;
+                const boxRect = img.getBoundingClientRect();
+                if (boxRect.width === 0 || boxRect.height === 0) return true;
+
+                const { posX, posY } = parseObjectPosition(img);
+                const imgAspect = img.naturalWidth / img.naturalHeight;
+                const boxAspect = boxRect.width / boxRect.height;
+
+                let drawW, drawH, offsetX, offsetY;
+                if (imgAspect > boxAspect) {
+                    drawH = boxRect.height;
+                    drawW = drawH * imgAspect;
+                    offsetX = (boxRect.width - drawW) * posX;
+                    offsetY = 0;
+                } else {
+                    drawW = boxRect.width;
+                    drawH = drawW / imgAspect;
+                    offsetX = 0;
+                    offsetY = (boxRect.height - drawH) * posY;
+                }
+
+                const u = Math.min(1, Math.max(0, (x - boxRect.left - offsetX) / drawW));
+                const v = Math.min(1, Math.max(0, (y - boxRect.top - offsetY) / drawH));
+                const px = Math.min(width - 1, Math.max(0, Math.floor(u * width)));
+                const py = Math.min(height - 1, Math.max(0, Math.floor(v * height)));
+
+                try {
+                    const [r, g, b] = ctx.getImageData(px, py, 1, 1).data;
+                    const blendedR = r * (1 - scrimAlpha) + 30 * scrimAlpha;
+                    const blendedG = g * (1 - scrimAlpha) + 30 * scrimAlpha;
+                    const blendedB = b * (1 - scrimAlpha) + 28 * scrimAlpha;
+                    const luminance = (0.2126 * blendedR + 0.7152 * blendedG + 0.0722 * blendedB) / 255;
+                    return luminance < 0.5;
+                } catch {
+                    return true;
+                }
+            };
+
+            const updateCursorAppearance = () => {
+                if (!cursor || !textMirror) return;
+
+                cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+                if (isCursorVisible) {
+                    const gx = mouseX + window.scrollX;
+                    const gy = mouseY + window.scrollY;
+                    const clip = `circle(10px at ${gx}px ${gy}px)`;
+                    textMirror.style.clipPath = clip;
+                    textMirror.style.webkitClipPath = clip;
+                } else {
+                    const clip = 'circle(0px at -100px -100px)';
+                    textMirror.style.clipPath = clip;
+                    textMirror.style.webkitClipPath = clip;
+                }
+
+                const darkBg = activeColumn ? isPositionDark(activeColumn, mouseX, mouseY) : false;
+                cursor.classList.toggle('is-dark-bg', darkBg);
+                textMirror.classList.toggle('is-dark-bg', darkBg);
+            };
+
+            // Column hover effects stay off until the load-in animation has finished, so text over
+            // a column doesn't turn cream before its photo has arrived behind it
+            const isIntroRunning = () => document.documentElement.classList.contains('intro');
+
+            // Phones/tablets have no hover: the photo scrolled into focus gets the full-colour treatment.
+            // A photo takes focus once its centre rises above FOCUS_LINE (fraction of the screen height,
+            // from the top: inside the top two-thirds, a little before the middle). The lowest such photo
+            // wins, so focus passes from one to the next and only one photo is ever in colour.
+            const FOCUS_LINE = 0.62;
+            let scrollFocusCol = null;
+
+            const syncActiveColumn = () => {
+                const pointerCol = isDesktop() ? (hoveredNavCol || hoveredGridCol) : scrollFocusCol;
+                const next = isIntroRunning() ? null : pointerCol;
+                if (activeColumn !== next) {
+                    if (activeColumn) activeColumn.classList.remove('is-active');
+                    activeColumn = next;
+                    if (activeColumn) activeColumn.classList.add('is-active');
+                }
+                if (globalNav) {
+                    globalNav.classList.toggle('is-col1-active', activeColumn === col1);
+                    globalNav.classList.toggle('is-col2-active', activeColumn === col2);
+                }
+                updateCursorAppearance();
+            };
+
+            const updateScrollFocus = () => {
+                let next = null;
+                if (!isDesktop()) {
+                    const line = window.innerHeight * FOCUS_LINE;
+                    columns.forEach((col) => {
+                        const rect = col.getBoundingClientRect();
+                        if (rect.top + rect.height / 2 <= line) next = col;
+                    });
+                    // The last photo may never climb past the line on a short screen: give it focus at the bottom
+                    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+                    if (atBottom) next = columns[columns.length - 1];
+                }
+                if (next !== scrollFocusCol) {
+                    scrollFocusCol = next;
+                    syncActiveColumn();
+                }
+            };
+
+            let scrollFocusFrame = 0;
+            const queueScrollFocus = () => {
+                if (scrollFocusFrame) return;
+                scrollFocusFrame = requestAnimationFrame(() => {
+                    scrollFocusFrame = 0;
+                    updateScrollFocus();
+                });
+            };
+            window.addEventListener('scroll', queueScrollFocus, { passive: true });
+            window.addEventListener('resize', queueScrollFocus);
+            updateScrollFocus();
+
+            document.addEventListener('intro:done', syncActiveColumn);
+
+            columns.forEach((col) => {
+                col.addEventListener('mouseenter', () => {
+                    hoveredGridCol = col;
+                    syncActiveColumn();
+                });
+                col.addEventListener('mouseleave', () => {
+                    if (hoveredGridCol === col) {
+                        hoveredGridCol = null;
+                        syncActiveColumn();
+                    }
+                });
+
+                const hitArea = col.querySelector('.column-hit-area');
+                if (hitArea) {
+                    hitArea.addEventListener('focus', () => {
+                        hoveredGridCol = col;
+                        syncActiveColumn();
+                    });
+                    hitArea.addEventListener('blur', () => {
+                        if (hoveredGridCol === col) {
+                            hoveredGridCol = null;
+                            syncActiveColumn();
+                        }
+                    });
+                    if (hitArea.getAttribute('href') === '#nibblet') {
+                        hitArea.addEventListener('click', (e) => e.preventDefault());
+                    }
+                }
+            });
+
+            if (brandLink && col1) {
+                const setBrandHover = (state) => {
+                    brandLink.classList.toggle('is-link-hovered', state);
+                    if (mirrorBrand) mirrorBrand.classList.toggle('is-link-hovered', state);
+                    if (isDesktop()) {
+                        hoveredNavCol = state ? col1 : (hoveredNavCol === col1 ? null : hoveredNavCol);
+                        syncActiveColumn();
+                    }
+                };
+                brandLink.addEventListener('mouseenter', () => setBrandHover(true));
+                brandLink.addEventListener('mouseleave', () => setBrandHover(false));
+                brandLink.addEventListener('focus', () => setBrandHover(true));
+                brandLink.addEventListener('blur', () => setBrandHover(false));
+            }
+
+            if (contactNav && col2) {
+                const setContactNavHover = (state) => {
+                    if (isDesktop()) {
+                        hoveredNavCol = state ? col2 : (hoveredNavCol === col2 ? null : hoveredNavCol);
+                        syncActiveColumn();
+                    }
+                };
+                contactNav.addEventListener('mouseenter', () => setContactNavHover(true));
+                contactNav.addEventListener('mouseleave', () => setContactNavHover(false));
+                contactNav.addEventListener('focusin', () => setContactNavHover(true));
+                contactNav.addEventListener('focusout', (e) => {
+                    if (!contactNav.contains(e.relatedTarget)) {
+                        setContactNavHover(false);
+                    }
+                });
+            }
+
+            contactLinks.forEach((link, idx) => {
+                if (link.getAttribute('href') === '#') {
+                    link.addEventListener('click', (e) => e.preventDefault());
+                }
+                const mirrorLink = mirrorContactLinks[idx];
+                const setLinkHover = (state) => {
+                    link.classList.toggle('is-link-hovered', state);
+                    if (mirrorLink) mirrorLink.classList.toggle('is-link-hovered', state);
+                };
+                link.addEventListener('mouseenter', () => setLinkHover(true));
+                link.addEventListener('mouseleave', () => setLinkHover(false));
+                link.addEventListener('focus', () => setLinkHover(true));
+                link.addEventListener('blur', () => setLinkHover(false));
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                isCursorVisible = true;
+                cursor.classList.add('is-visible');
+                updateCursorAppearance();
+            }, { passive: true });
+
+            // Hide the cursor when the mouse leaves the window (document 'mouseleave' doesn't fire
+            // reliably in every browser; a mouseout with no destination element does), or the window loses focus
+            const hideCursor = () => {
+                isCursorVisible = false;
+                hoveredGridCol = null;
+                hoveredNavCol = null;
+                cursor.classList.remove('is-visible');
+                syncActiveColumn();
+            };
+            document.documentElement.addEventListener('mouseleave', hideCursor);
+            document.addEventListener('mouseout', (e) => {
+                if (!e.relatedTarget && !e.toElement) hideCursor();
+            });
+            window.addEventListener('blur', hideCursor);
+
+            window.addEventListener('scroll', () => {
+                if (isCursorVisible) updateCursorAppearance();
+            }, { passive: true });
+        });
+
+        // Halftone resting state for each column image (desktop and mobile).
+        // Clones each .column-bg into a halftone layer underneath, so the cropping CSS applies to both.
+        // Fires a 'halftone:ready' event on document once the first render has finished (or given up).
+        document.addEventListener('DOMContentLoaded', () => {
+            const DOT_PITCH = 5;        // on-screen distance between dot centres, in CSS px
+            const ANGLE = Math.PI / 4;  // classic 45° screen
+            const INK = '30, 30, 28';   // --dark-gray
+            const INK_ALPHA = 0.62;     // softer ink keeps dark text readable on top
+            const PAPER = '#FAF8F4';    // --cream
+            const MID_DARKEN = 0.24;    // how much darker the vertical centre of each column gets
+            const MID_SPREAD = 0.2;     // width of that centre band, as a fraction of column height
+            const SOURCES_SCRIPT = 'halftone-sources.js';
+
+            const layers = Array.from(document.querySelectorAll('.grid-column .column-bg')).map((bg) => {
+                const clone = bg.cloneNode(true);
+                clone.classList.add('column-bg--halftone');
+                clone.setAttribute('aria-hidden', 'true');
+                const cloneImg = clone.querySelector('img');
+                cloneImg.alt = '';
+                bg.after(clone);
+                return { source: bg.querySelector('img'), target: cloneImg, layer: clone };
+            });
+
+            const waitForImage = (img) => (img.complete && img.naturalWidth)
+                ? Promise.resolve(img)
+                : new Promise((resolve, reject) => {
+                    img.addEventListener('load', () => resolve(img), { once: true });
+                    img.addEventListener('error', reject, { once: true });
+                });
+
+            // Opened from disk (file://), browsers won't let the page read a photo's pixels
+            // ("tainted" canvas). Then load small embedded copies of the photos, which they will.
+            let embeddedSources;
+            const loadEmbeddedSources = () => {
+                if (!embeddedSources) {
+                    embeddedSources = new Promise((resolve, reject) => {
+                        if (window.HALFTONE_SOURCES) return resolve(window.HALFTONE_SOURCES);
+                        const script = document.createElement('script');
+                        script.src = SOURCES_SCRIPT;
+                        script.onload = () => window.HALFTONE_SOURCES ? resolve(window.HALFTONE_SOURCES) : reject();
+                        script.onerror = reject;
+                        document.head.appendChild(script);
+                    });
+                }
+                return embeddedSources;
+            };
+
+            const readPixels = (img, sw, sh) => {
+                const sample = document.createElement('canvas');
+                sample.width = sw;
+                sample.height = sh;
+                const sctx = sample.getContext('2d', { willReadFrequently: true });
+                sctx.drawImage(img, 0, 0, sw, sh);
+                return sctx.getImageData(0, 0, sw, sh).data; // throws if the canvas is tainted
+            };
+
+            const samplePixels = async (source, sw, sh) => {
+                try {
+                    return readPixels(source, sw, sh);
+                } catch {
+                    const sources = await loadEmbeddedSources();
+                    const name = decodeURIComponent(source.getAttribute('src').split('/').pop());
+                    if (!sources[name]) throw new Error(`No embedded copy of ${name}`);
+                    const copy = new Image();
+                    copy.src = sources[name];
+                    await waitForImage(copy);
+                    return readPixels(copy, sw, sh);
+                }
+            };
+
+            const render = async (entry) => {
+                const { source, target, layer } = entry;
+                await waitForImage(source);
+                // Layout size (ignores transforms, e.g. the intro's zoom) of the image box and its column
+                const box = { width: target.offsetWidth, height: target.offsetHeight, top: target.offsetTop };
+                const colHeight = layer.parentElement.offsetHeight;
+                if (!box.width || !box.height || !colHeight) return;
+
+                // Skip if nothing that affects the dots has changed (e.g. a phone's address bar
+                // showing/hiding fires resize events without changing the column size)
+                const sizeKey = [box.width, box.height, box.top, colHeight, window.devicePixelRatio].join('|');
+                if (entry.sizeKey === sizeKey) return;
+                entry.sizeKey = sizeKey;
+
+                // Match the object-fit: cover scale, so dots land at DOT_PITCH on screen
+                const coverScale = Math.max(box.width / source.naturalWidth, box.height / source.naturalHeight);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const outW = Math.round(source.naturalWidth * coverScale * dpr);
+                const outH = Math.round(source.naturalHeight * coverScale * dpr);
+                const pitch = DOT_PITCH * dpr;
+
+                // Where the drawn image sits vertically, so dot rows can be mapped to column height
+                const drawH = source.naturalHeight * coverScale;
+                const posYRaw = getComputedStyle(target).objectPosition.split(/\s+/)[1] || '50%';
+                const posY = posYRaw.endsWith('%') ? parseFloat(posYRaw) / 100
+                    : posYRaw === 'top' ? 0 : posYRaw === 'bottom' ? 1 : 0.5;
+                // .column-bg fills its column, so offsetTop within it is the offset from the column top
+                const imageTop = box.top + (box.height - drawH) * posY;
+                // Soft bell curve peaking at the column's vertical centre
+                const midShade = (y) => {
+                    const rel = (imageTop + y / dpr) / colHeight - 0.5;
+                    return 1 - MID_DARKEN * Math.exp(-(rel * rel) / (2 * MID_SPREAD * MID_SPREAD));
+                };
+
+                // Low-res luminance sample: roughly one pixel per dot
+                const sw = Math.max(1, Math.round(outW / pitch));
+                const sh = Math.max(1, Math.round(outH / pitch));
+                const data = await samplePixels(source, sw, sh);
+
+                const out = document.createElement('canvas');
+                out.width = outW;
+                out.height = outH;
+                const ctx = out.getContext('2d');
+                ctx.fillStyle = PAPER;
+                ctx.fillRect(0, 0, outW, outH);
+                ctx.fillStyle = `rgba(${INK}, ${INK_ALPHA})`;
+
+                const cos = Math.cos(ANGLE);
+                const sin = Math.sin(ANGLE);
+                const cx = outW / 2;
+                const cy = outH / 2;
+                const reach = Math.hypot(outW, outH) / 2;
+                const maxR = pitch * 0.6;
+
+                ctx.beginPath();
+                for (let gy = -reach; gy <= reach; gy += pitch) {
+                    for (let gx = -reach; gx <= reach; gx += pitch) {
+                        const x = cx + gx * cos - gy * sin;
+                        const y = cy + gx * sin + gy * cos;
+                        if (x < -pitch || y < -pitch || x > outW + pitch || y > outH + pitch) continue;
+
+                        const sx = Math.min(sw - 1, Math.max(0, Math.floor((x / outW) * sw)));
+                        const sy = Math.min(sh - 1, Math.max(0, Math.floor((y / outH) * sh)));
+                        const i = (sy * sw + sx) * 4;
+                        const lum = midShade(y) * (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+                        const r = maxR * Math.sqrt(1 - lum);
+                        if (r < 0.25 * dpr) continue;
+                        ctx.moveTo(x + r, y);
+                        ctx.arc(x, y, r, 0, Math.PI * 2);
+                    }
+                }
+                ctx.fill();
+
+                const blob = await new Promise((resolve) => out.toBlob(resolve));
+                if (!blob) throw new Error('Halftone could not be encoded');
+                const prev = target.dataset.halftoneUrl;
+                const url = URL.createObjectURL(blob);
+                target.removeAttribute('srcset');
+                target.dataset.halftoneUrl = url;
+                target.src = url;
+                await waitForImage(target).catch(() => {});
+                layer.classList.remove('is-fallback');
+                if (prev) URL.revokeObjectURL(prev);
+            };
+
+            const renderAll = () => Promise.all(layers.map((entry) => render(entry).catch(() => {
+                entry.sizeKey = null;
+                entry.layer.classList.add('is-fallback'); // faded grey photo if all else fails
+            })));
+
+            renderAll().then(() => {
+                document.documentElement.classList.add('halftone-ready');
+                document.dispatchEvent(new Event('halftone:ready'));
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(renderAll, 250);
+            });
+        });
+    </script>
 </body>
 
 </html>

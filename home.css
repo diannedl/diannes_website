@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Neue Montreal';
-    src: url('../Fonts/Neue Montreal/NeueMontreal-Regular.otf') format('opentype');
+    src: url('Fonts/Neue Montreal/NeueMontreal-Regular.otf') format('opentype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
     font-family: 'Neue Montreal';
-    src: url('../Fonts/Neue Montreal/NeueMontreal-Medium.otf') format('opentype');
+    src: url('Fonts/Neue Montreal/NeueMontreal-Medium.otf') format('opentype');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
     font-family: 'Neue Montreal';
-    src: url('../Fonts/Neue Montreal/NeueMontreal-Bold.otf') format('opentype');
+    src: url('Fonts/Neue Montreal/NeueMontreal-Bold.otf') format('opentype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -124,15 +124,6 @@ body {
     overflow: hidden;
 }
 
-.grid-column {
-    box-shadow: inset -1px 0 0 var(--divider);
-    transition: box-shadow var(--transition-smooth);
-}
-
-.grid-column:last-of-type {
-    box-shadow: none;
-}
-
 /* Hover Image Background Layer */
 .column-bg {
     position: absolute;
@@ -195,6 +186,72 @@ body {
     transform: scale(1);
 }
 
+/* Halftone resting state: visible beneath the full-color layer until the column is hovered.
+   The layer is a clone of .column-bg, so it inherits each column's image cropping. */
+.column-bg--halftone {
+    z-index: 0;
+    opacity: 1;
+    background-color: var(--cream);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cream fades at top and bottom keep the dark nav, hero and title text legible over the dots */
+.column-bg--halftone::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(250, 248, 244, 0.96) 0%,
+        rgba(250, 248, 244, 0.88) 14%,
+        rgba(250, 248, 244, 0.72) 22%,
+        rgba(250, 248, 244, 0.32) 32%,
+        rgba(250, 248, 244, 0) 44%,
+        rgba(250, 248, 244, 0) 66%,
+        rgba(250, 248, 244, 0.7) 84%,
+        rgba(250, 248, 244, 0.95) 100%
+    );
+}
+
+.column-bg--halftone img {
+    transform: scale(1);
+}
+
+/* Fallback when the halftone can't be generated (e.g. opened via file://) */
+.column-bg--halftone.is-fallback img {
+    filter: grayscale(1) contrast(1.1);
+    opacity: 0.35;
+}
+
+.grid-column.is-active .column-bg--halftone {
+    opacity: 0;
+}
+
+.column-title {
+    text-shadow: 0 0 18px rgba(250, 248, 244, 0.9);
+}
+
+.grid-column.is-active .column-title {
+    text-shadow: none;
+}
+
+/* Soft cream halo behind the dark top text, so it separates from dark halftone areas */
+.global-nav .brand-name,
+.global-nav .contact-nav {
+    text-shadow:
+        0 0 10px rgba(250, 248, 244, 0.95),
+        0 0 22px rgba(250, 248, 244, 0.8);
+    transition: color var(--transition-smooth), text-shadow var(--transition-smooth);
+}
+
+.hero-overlay .hero-subheader {
+    color: #46443F;
+}
+
+.global-nav.is-col1-active .brand-name,
+.global-nav.is-col2-active .contact-nav,
+.cursor-text-mirror .brand-name,
+.cursor-text-mirror .contact-nav {
+    text-shadow: none;
+}
+
 /* Full-column clickable link overlay (below top interactive links) */
 .column-hit-area {
     position: absolute;
@@ -224,7 +281,6 @@ body {
 .brand-name {
     display: inline-flex;
     align-items: center;
-    gap: 0.48em;
     pointer-events: auto;
     font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
     font-style: normal;
@@ -237,19 +293,14 @@ body {
     transition: color var(--transition-smooth);
 }
 
-.brand-star {
-    width: 1.18em;
-    height: 1.18em;
-    flex-shrink: 0;
-    display: block;
-    transform: rotate(20deg);
-}
-
+/* Each link reserves the width of its heavier (hover) weight up front, and its text sits
+   centred in that space, so the weight change grows evenly in place without shifting anything */
 .brand-text,
 .link-text {
     display: inline-flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     font-weight: 400;
     color: inherit;
     text-decoration: none;
@@ -263,7 +314,7 @@ body {
     overflow: hidden;
     user-select: none;
     pointer-events: none;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .brand-name:hover .brand-text,
@@ -272,14 +323,14 @@ body {
 .contact-link:hover .link-text,
 .contact-link:focus-visible .link-text,
 .contact-link.is-link-hovered .link-text {
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .contact-nav {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem 0.65rem;
+    gap: 0.4rem 1.1rem; /* no separators, so a little more room between links */
     pointer-events: auto;
     font-size: var(--meta-size);
     font-weight: 400;
@@ -397,6 +448,11 @@ body {
 }
 
 /* Clipped contrast-inverted text mirror rendered inside the circular cursor */
+/* Nothing in the mirror may catch the mouse: otherwise it steals hover/clicks from the real links */
+.cursor-text-mirror * {
+    pointer-events: none !important;
+}
+
 .cursor-text-mirror {
     position: absolute;
     top: 0;
@@ -413,7 +469,6 @@ body {
 
 .cursor-text-mirror .brand-name,
 .cursor-text-mirror .brand-text,
-.cursor-text-mirror .brand-star,
 .cursor-text-mirror .contact-nav,
 .cursor-text-mirror .contact-sep,
 .cursor-text-mirror .contact-link,
@@ -427,7 +482,6 @@ body {
 
 .cursor-text-mirror.is-dark-bg .brand-name,
 .cursor-text-mirror.is-dark-bg .brand-text,
-.cursor-text-mirror.is-dark-bg .brand-star,
 .cursor-text-mirror.is-dark-bg .contact-nav,
 .cursor-text-mirror.is-dark-bg .contact-sep,
 .cursor-text-mirror.is-dark-bg .contact-link,
@@ -436,6 +490,115 @@ body {
 .cursor-text-mirror.is-dark-bg .hero-subheader,
 .cursor-text-mirror.is-dark-bg .column-title {
     color: var(--dark-gray) !important;
+}
+
+/* ---------- Load-in animation ----------
+   html.intro        starting state (set in <head> before first paint)
+   html.intro-play   headline, nav, subheader animate in
+   html.intro-images photos reveal bottom-up column by column, then column titles rise
+   All three classes are removed once it has finished, leaving the normal page. */
+
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.intro-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* room for descenders inside the mask, without changing line spacing */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.intro-word-inner {
+    display: inline-block;
+}
+
+/* Headline rises word by word */
+.intro .hero-headline .intro-word-inner {
+    transform: translateY(110%);
+}
+
+.intro-play .hero-headline .intro-word-inner {
+    transform: none;
+    transition: transform 1.1s var(--ease-out-expo) calc(180ms + var(--i, 0) * 32ms);
+}
+
+/* Nav and subheader fade in */
+.intro .global-nav-left,
+.intro .global-nav-right,
+.intro .hero-subheader {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.intro-play .global-nav-left,
+.intro-play .global-nav-right,
+.intro-play .hero-subheader {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.9s ease, transform 1s var(--ease-out-expo);
+}
+
+.intro-play .global-nav-left { transition-delay: 420ms; }
+.intro-play .global-nav-right { transition-delay: 500ms; }
+.intro-play .hero-subheader { transition-delay: 760ms; }
+
+/* Photos reveal from the bottom, one column after another; the halftone settles from a slight zoom */
+.intro .column-bg {
+    clip-path: inset(100% 0 0 0);
+}
+
+.intro-images .column-bg {
+    clip-path: inset(0 0 0 0);
+    transition:
+        clip-path 1.4s var(--ease-in-out-quart) calc(var(--col, 0) * 150ms),
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro .column-bg--halftone img {
+    transform: scale(1.14);
+}
+
+.intro-images .column-bg--halftone img {
+    transform: scale(1);
+    transition: transform 2s var(--ease-out-expo) calc(var(--col, 0) * 150ms);
+}
+
+/* Column titles rise once their photo is mostly in */
+.intro .column-title .intro-word-inner {
+    transform: translateY(110%);
+}
+
+.intro-images .column-title .intro-word-inner {
+    transform: none;
+    transition: transform 1s var(--ease-out-expo) calc(700ms + var(--col, 0) * 150ms + var(--i, 0) * 45ms);
+}
+
+/* Desktop: lock the four columns to exactly the window, edge to edge, with no scrolling */
+@media (min-width: 961px) {
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .editorial-grid,
+    .cursor-text-mirror {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .grid-column,
+    .mirror-column {
+        height: 100%;
+        min-height: 0;
+    }
 }
 
 /* Responsive Tablet & Mobile Layout */
@@ -476,7 +639,7 @@ body {
 
     .contact-nav {
         justify-content: flex-end;
-        gap: 0.4rem 0.55rem;
+        gap: 0.4rem 1rem;
     }
 
     .hero-overlay {
@@ -494,17 +657,24 @@ body {
     .grid-column,
     .mirror-column {
         min-height: 300px;
-        box-shadow: inset 0 -1px 0 var(--divider);
         padding: 24px;
     }
 
-    .mirror-column {
-        box-shadow: none;
+    /* Halftone by default; the photo scrolled into focus fades to full colour (.is-active, set by
+       the scroll script, one column at a time). Slightly slower fade than desktop hover. */
+    .column-bg {
+        transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Show images by default on mobile/smaller screens */
-    .column-bg {
-        opacity: 1;
+    /* No headline over the photos here, so only fade the bottom, behind the title */
+    .column-bg--halftone::after {
+        background: linear-gradient(
+            to bottom,
+            rgba(250, 248, 244, 0) 0%,
+            rgba(250, 248, 244, 0) 50%,
+            rgba(250, 248, 244, 0.75) 82%,
+            rgba(250, 248, 244, 0.95) 100%
+        );
     }
 
     .column-bg img,
@@ -516,17 +686,48 @@ body {
         transform: scale(1);
     }
 
-    .grid-column[data-column="1"] .column-bg img {
-        object-position: 62% 58%;
+    /* Project photos: centre the phone horizontally, and a little above the middle so the
+       column title at the bottom doesn't cover it.
+       Each image is sized to its own aspect ratio (so no object-fit cropping) and placed so the
+       phone's centre (--fx, --fy: fractions of the image's width/height) lands --ty of the way
+       down the frame. Its height is --zoom × the frame height, or more if needed so the image
+       still covers the frame on every side (wide tablet frames). cqw/cqh: frame width/height. */
+    .grid-column[data-column="1"],
+    .grid-column[data-column="2"],
+    .grid-column[data-column="3"] {
+        --zoom: 1.3;
+        --ty: 0.4;
     }
 
+    .grid-column[data-column="1"] { --aspect: 1.5;    --fx: 0.64; --fy: 0.61; } /* Nibblet  */
+    .grid-column[data-column="2"] { --aspect: 1.4874; --fx: 0.48; --fy: 0.53; } /* Now What */
+    .grid-column[data-column="3"] { --aspect: 1.3152; --fx: 0.5;  --fy: 0.47; } /* Spotcha  */
+
+    .grid-column[data-column="1"] .column-bg,
+    .grid-column[data-column="2"] .column-bg,
+    .grid-column[data-column="3"] .column-bg {
+        container-type: size;
+    }
+
+    .grid-column[data-column="1"] .column-bg img,
     .grid-column[data-column="2"] .column-bg img,
     .grid-column[data-column="3"] .column-bg img {
-        object-position: center;
+        --h: max(
+            100cqh * var(--zoom),
+            100cqh * var(--ty) / var(--fy),
+            100cqh * (1 - var(--ty)) / (1 - var(--fy)),
+            50cqw / (var(--aspect) * min(var(--fx), 1 - var(--fx)))
+        );
+        position: absolute;
+        height: var(--h);
+        width: calc(var(--h) * var(--aspect));
+        max-width: none;
+        left: calc(50cqw - var(--fx) * var(--h) * var(--aspect));
+        top: calc(100cqh * var(--ty) - var(--fy) * var(--h));
+        object-fit: fill;
     }
 
     .column-title {
         font-size: 1.5rem;
-        color: var(--cream);
     }
 }
