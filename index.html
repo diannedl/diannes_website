@@ -762,6 +762,13 @@
                 const from = style.objectFit === 'fill' ? box : coverRect(box, aspect, parsePos(style.objectPosition));
                 const vw = window.innerWidth;
                 const vh = window.innerHeight;
+                // The case study's title sits above where the browser bar would be (100svh from the top),
+                // so on phones with the bar tucked away the column title lands that high too
+                const probe = document.createElement('div');
+                probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;';
+                document.body.append(probe);
+                const safeH = Math.min(probe.offsetHeight || vh, vh);
+                probe.remove();
                 let to = coverRect({ left: 0, top: 0, width: vw, height: vh }, aspect, parsePos(link.dataset.heroPos));
                 // The case study may zoom its hero further on wide screens (scale about an origin)
                 const zoom = parseFloat(link.dataset.heroZoom) || 1;
@@ -789,6 +796,7 @@
                 const textLayer = document.createElement('div');
                 textLayer.className = 'cs-expand-text';
                 textLayer.setAttribute('aria-hidden', 'true');
+                textLayer.style.bottom = `${vh - safeH}px`;
                 const brandSrc = document.querySelector('#globalNav .brand-text');
                 const titleSrc = col.querySelector('.column-title');
                 const heroSrc = document.querySelector('.hero-overlay');
