@@ -26,11 +26,7 @@
                 </a>
             </div>
             <div class="global-nav-right">
-                <nav class="contact-nav" aria-label="Contact links">
-                    <a href="mailto:deleondiannet@gmail.com" class="contact-link"><span class="link-text" data-text="Email">Email</span></a>
-                    <a href="#" class="contact-link"><span class="link-text" data-text="LinkedIn">LinkedIn</span></a>
-                    <a href="#" class="contact-link"><span class="link-text" data-text="Resume">Resume</span></a>
-                </nav>
+                <a href="about.html" class="nav-about">About</a>
             </div>
         </header>
 
@@ -62,6 +58,7 @@
                 <img src="Images/web/Now%20What.jpeg" alt="Now What? - Social Planning" loading="eager" decoding="async">
             </div>
             <a class="column-hit-area" href="now-what.html" aria-label="Now What? - Social Planning"></a>
+
 
             <div class="col-bottom">
                 <h2 class="column-title">NOW WHAT? <br>SOCIAL PLANNING</h2>
@@ -190,10 +187,7 @@
             const globalNav = document.getElementById('globalNav');
             const columns = Array.from(document.querySelectorAll('.grid-column'));
             const col1 = document.querySelector('.grid-column[data-column="1"]');
-            const col2 = document.querySelector('.grid-column[data-column="2"]');
             const brandLink = document.querySelector('.brand-name');
-            const contactNav = document.querySelector('.contact-nav');
-            const contactLinks = Array.from(document.querySelectorAll('.contact-nav a'));
 
             // Build contrast-inverted text mirror clipped strictly to the circular cursor
             const buildTextMirror = () => {
@@ -253,7 +247,6 @@
 
             const textMirror = buildTextMirror();
             const mirrorBrand = textMirror.querySelector('.brand-name');
-            const mirrorContactLinks = textMirror.querySelectorAll('.contact-link');
 
             let mouseX = -100;
             let mouseY = -100;
@@ -411,7 +404,6 @@
                 }
                 if (globalNav) {
                     globalNav.classList.toggle('is-col1-active', activeColumn === col1);
-                    globalNav.classList.toggle('is-col2-active', activeColumn === col2);
                 }
                 updateCursorAppearance();
             };
@@ -492,38 +484,6 @@
                 brandLink.addEventListener('focus', () => setBrandHover(true));
                 brandLink.addEventListener('blur', () => setBrandHover(false));
             }
-
-            if (contactNav && col2) {
-                const setContactNavHover = (state) => {
-                    if (isDesktop()) {
-                        hoveredNavCol = state ? col2 : (hoveredNavCol === col2 ? null : hoveredNavCol);
-                        syncActiveColumn();
-                    }
-                };
-                contactNav.addEventListener('mouseenter', () => setContactNavHover(true));
-                contactNav.addEventListener('mouseleave', () => setContactNavHover(false));
-                contactNav.addEventListener('focusin', () => setContactNavHover(true));
-                contactNav.addEventListener('focusout', (e) => {
-                    if (!contactNav.contains(e.relatedTarget)) {
-                        setContactNavHover(false);
-                    }
-                });
-            }
-
-            contactLinks.forEach((link, idx) => {
-                if (link.getAttribute('href') === '#') {
-                    link.addEventListener('click', (e) => e.preventDefault());
-                }
-                const mirrorLink = mirrorContactLinks[idx];
-                const setLinkHover = (state) => {
-                    link.classList.toggle('is-link-hovered', state);
-                    if (mirrorLink) mirrorLink.classList.toggle('is-link-hovered', state);
-                };
-                link.addEventListener('mouseenter', () => setLinkHover(true));
-                link.addEventListener('mouseleave', () => setLinkHover(false));
-                link.addEventListener('focus', () => setLinkHover(true));
-                link.addEventListener('blur', () => setLinkHover(false));
-            });
 
             document.addEventListener('mousemove', (e) => {
                 mouseX = e.clientX;

@@ -260,7 +260,7 @@ body {
 }
 
 .global-nav.is-col1-active .brand-name,
-.global-nav.is-col2-active .contact-nav,
+.global-nav.is-col4-active .contact-nav,
 .cursor-text-mirror .brand-name,
 .cursor-text-mirror .contact-nav {
     text-shadow: none;
@@ -274,14 +274,15 @@ body {
     text-decoration: none;
 }
 
-/* Global Top Nav: spans Columns 1 & 2 on desktop, becomes top-left/top-right bar on mobile */
+/* Global Top Nav: name top-left (Column 1) */
 .global-nav {
     position: absolute;
     top: 0;
     left: 0;
-    width: 50%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     z-index: 5;
     pointer-events: none;
 }
@@ -369,10 +370,10 @@ body {
 /* Turn nav text cream when its respective column is hovered on desktop */
 .global-nav.is-col1-active .brand-name,
 .global-nav.is-col1-active .brand-text,
-.global-nav.is-col2-active .contact-nav,
-.global-nav.is-col2-active .contact-sep,
-.global-nav.is-col2-active .contact-link,
-.global-nav.is-col2-active .link-text {
+.global-nav.is-col4-active .contact-nav,
+.global-nav.is-col4-active .contact-sep,
+.global-nav.is-col4-active .contact-link,
+.global-nav.is-col4-active .link-text {
     color: var(--cream);
 }
 
@@ -428,6 +429,11 @@ body {
 .hero-clip--col4 {
     left: -100%;
     width: 200%;
+}
+
+/* Mobile-only header "About" link */
+.nav-about {
+    display: none;
 }
 
 .hero-clip .hero-headline,
@@ -644,10 +650,10 @@ body {
 
     .global-nav.is-col1-active .brand-name,
     .global-nav.is-col1-active .brand-text,
-    .global-nav.is-col2-active .contact-nav,
-    .global-nav.is-col2-active .contact-sep,
-    .global-nav.is-col2-active .contact-link,
-    .global-nav.is-col2-active .link-text {
+    .global-nav.is-col4-active .contact-nav,
+    .global-nav.is-col4-active .contact-sep,
+    .global-nav.is-col4-active .contact-link,
+    .global-nav.is-col4-active .link-text {
         color: var(--dark-gray);
     }
 
@@ -656,10 +662,15 @@ body {
         gap: 0.4rem 1rem;
     }
 
-    /* Slightly larger header text on phones */
-    .brand-name,
-    .contact-nav {
-        font-size: 1rem;
+    /* On phones the header holds an About link */
+    .nav-about {
+        display: inline-block;
+        font-size: var(--meta-size);
+        font-weight: 400;
+        line-height: 1.3;
+        color: var(--dark-gray);
+        text-decoration: none;
+        pointer-events: auto;
     }
 
     .hero-overlay {
@@ -676,7 +687,7 @@ body {
 
     .grid-column,
     .mirror-column {
-        min-height: 300px;
+        min-height: 360px;
         padding: 24px;
     }
 
