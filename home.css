@@ -178,6 +178,20 @@ body {
     object-position: 50% 30%;
 }
 
+/* About title sits on the right, setting it apart from the project case studies */
+.grid-column[data-column="4"] .column-title,
+.cursor-text-mirror .mirror-column:last-child .column-title {
+    text-align: right;
+}
+
+/* About photo: zoomed in slightly and anchored to its bottom, so the crop sits lower
+   (less sky, more skyline and park) */
+.grid-column[data-column="4"] .column-bg img {
+    position: relative;
+    top: -25%;
+    height: 125%;
+}
+
 .grid-column.is-active .column-bg {
     opacity: 1;
 }
@@ -642,6 +656,12 @@ body {
         gap: 0.4rem 1rem;
     }
 
+    /* Slightly larger header text on phones */
+    .brand-name,
+    .contact-nav {
+        font-size: 1rem;
+    }
+
     .hero-overlay {
         position: static;
         width: 100%;
@@ -658,6 +678,11 @@ body {
     .mirror-column {
         min-height: 300px;
         padding: 24px;
+    }
+
+    /* Empty space below the last section, so it isn't flush with the bottom of the screen */
+    .editorial-grid {
+        padding-bottom: 96px;
     }
 
     /* Halftone by default; the photo scrolled into focus fades to full colour (.is-active, set by
@@ -683,6 +708,13 @@ body {
     .grid-column[data-column="3"] .column-bg img {
         top: 0;
         height: 100%;
+        transform: scale(1);
+    }
+
+    /* About photo: same lower crop as on desktop */
+    .grid-column[data-column="4"] .column-bg img {
+        top: -25%;
+        height: 125%;
         transform: scale(1);
     }
 
