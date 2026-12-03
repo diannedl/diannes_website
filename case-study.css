@@ -597,6 +597,11 @@ a {
         top: 20px;
     }
 
+    /* The name slides in from the left together with the back arrow (same motion and timing) */
+    .cs-hero-brand {
+        animation: cs-arrow-in 0.8s var(--ease) 0.1s both;
+    }
+
     /* Tags go bottom-left, under the title, and slide in from the left */
     .cs-hero-tags {
         left: 24px;
@@ -675,6 +680,7 @@ a {
     }
 
     .cs-back i,
+    .cs-hero-brand,
     .cs-hero-label,
     .cs-hero-tags {
         animation: none;

@@ -813,7 +813,9 @@
                         height: `${heroBox.height}px`,
                     });
                 }
-                textLayer.append(...[heroCopy, brand, title].filter(Boolean));
+                // On phones the name isn't carried over: the case study slides it in with the back arrow
+                const carryBrand = vw > 960;
+                textLayer.append(...[heroCopy, carryBrand && brand, title].filter(Boolean));
 
                 // Moves an element from where its source sits to its own (CSS) end position,
                 // growing from the source's text size, and fades its colour to cream
@@ -830,7 +832,7 @@
 
                 const start = () => {
                     document.body.append(overlay, textLayer);
-                    flip(brand, brandSrc);
+                    if (carryBrand) flip(brand, brandSrc);
                     flip(title, titleSrc);
                     if (heroCopy) {
                         heroCopy.animate([
