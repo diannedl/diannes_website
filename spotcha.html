@@ -6,12 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotcha - Dianne De Leon</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+    <link rel="preload" href="Fonts/Neue%20Montreal/NeueMontreal-Regular.otf" as="font" type="font/otf" crossorigin>
     <link rel="stylesheet" href="case-study.css">
+    <script>
+        // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
+        // label and tags) move in together, already in their final typeface. Capped at 1.2s.
+        (() => {
+            const root = document.documentElement;
+            root.classList.add('cs-loading');
+            const ready = () => root.classList.remove('cs-loading');
+            setTimeout(ready, 1200);
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load('400 1em "Neue Montreal"').then(ready, ready);
+            } else {
+                ready();
+            }
+        })();
+    </script>
 </head>
 
 <body>
     <a href="index.html" class="cs-back" id="csBack" aria-label="Back to all work">
-        <i class="iconoir-arrow-left" aria-hidden="true"></i>
+        <!-- iconoir arrow-left, inlined so it draws immediately (no wait for the icon stylesheet) -->
+        <svg class="cs-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
     </a>
 
     <!-- Full-bleed hero: the homepage photo expands into this (keep object-position in step
