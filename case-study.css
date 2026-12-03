@@ -38,6 +38,8 @@
     /* Back arrow: as tall as a line of the name, with a gap before the name */
     --arrow-size: calc(var(--meta-size) * 1.3);
     --arrow-gap: calc(var(--meta-size) * 0.6);
+    /* Padding around the arrow: the circle on mobile, and the tap/click area everywhere */
+    --back-pad: 8px;
     --top-row-h: calc(var(--col-pad-y) + var(--arrow-size));
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -91,37 +93,41 @@ a {
    set by the page script). ─── */
 .cs-back {
     position: fixed;
-    top: var(--col-pad-y);
-    left: var(--col-pad-x);
+    /* The link is the whole circle (arrow plus padding), so the circle is what you tap or click;
+       pulled out by the padding so the arrow itself stays on the column edge */
+    top: calc(var(--col-pad-y) - var(--back-pad));
+    left: calc(var(--col-pad-x) - var(--back-pad));
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--arrow-size);
-    height: var(--arrow-size);
+    width: calc(var(--arrow-size) + var(--back-pad) * 2);
+    height: calc(var(--arrow-size) + var(--back-pad) * 2);
+    border-radius: 50%;
     font-size: var(--arrow-size);
     color: var(--dark-gray);
     text-decoration: none;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s, transform 0.4s var(--ease);
+    transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s;
 }
 
 .cs-back.is-past-hero {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.4s var(--ease), visibility 0s, transform 0.4s var(--ease);
-}
-
-.cs-back:hover,
-.cs-back:focus-visible {
-    transform: translateX(-3px);
+    transition: opacity 0.4s var(--ease), visibility 0s;
 }
 
 .cs-back-icon {
     display: block;
     width: 1em;
     height: 1em;
+    transition: translate 0.4s var(--ease);
+}
+
+.cs-back:hover .cs-back-icon,
+.cs-back:focus-visible .cs-back-icon {
+    translate: -3px 0;
 }
 
 /* Waiting for the font (see the script in the page head): hold every slide-in at its start */
@@ -200,8 +206,11 @@ a {
 }
 
 .cs-hero-brand {
-    top: var(--col-pad-y);
-    left: var(--col-pad-x);
+    /* Padded like the fixed arrow so the arrow has the same tap area; pulled out by the padding so
+       the arrow and name stay where they were */
+    top: calc(var(--col-pad-y) - var(--back-pad));
+    left: calc(var(--col-pad-x) - var(--back-pad));
+    padding: var(--back-pad);
     display: flex;
     align-items: center;
     gap: var(--arrow-gap);
@@ -589,14 +598,14 @@ a {
     }
 
     .cs-back {
-        top: 20px;
+        top: calc(20px - var(--back-pad));
     }
 
     /* One column: text runs under the arrow, so give it a small cream backing once off the photo */
     .cs-back::before {
         content: "";
         position: absolute;
-        inset: -8px;
+        inset: 0;
         z-index: -1;
         border: 1px solid rgba(30, 30, 28, 0.22);
         border-radius: 50%;
@@ -612,9 +621,12 @@ a {
         grid-row: auto;
     }
 
-    .cs-hero-brand,
     .cs-hero-label {
         top: 20px;
+    }
+
+    .cs-hero-brand {
+        top: calc(20px - var(--back-pad));
     }
 
     /* The arrow and name slide in from the left as one row */
