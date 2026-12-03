@@ -395,8 +395,8 @@ body {
 .hero-headline {
     font-size: clamp(1.48rem, 2.24vw, 2.6rem);
     font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.32;
+    letter-spacing: -0.022em; /* 10% tighter than -0.02em */
     text-transform: uppercase;
     color: var(--dark-gray);
 }
@@ -431,8 +431,9 @@ body {
     width: 200%;
 }
 
-/* Mobile-only header "About" link */
-.nav-about {
+/* Mobile-only: header "About" link and footer contact links */
+.nav-about,
+.site-footer {
     display: none;
 }
 
@@ -664,13 +665,18 @@ body {
 
     /* On phones the header holds an About link */
     .nav-about {
-        display: inline-block;
-        font-size: var(--meta-size);
-        font-weight: 400;
-        line-height: 1.3;
-        color: var(--dark-gray);
-        text-decoration: none;
-        pointer-events: auto;
+        display: inline-flex;
+    }
+
+    /* Contact links in a row at the bottom right, with even space above and below */
+    .site-footer {
+        display: flex;
+        justify-content: flex-end;
+        padding: 24px; /* same as the image sections' padding */
+    }
+
+    .site-footer .contact-nav {
+        flex-wrap: nowrap;
     }
 
     .hero-overlay {
@@ -689,11 +695,6 @@ body {
     .mirror-column {
         min-height: 360px;
         padding: 24px;
-    }
-
-    /* Empty space below the last section, so it isn't flush with the bottom of the screen */
-    .editorial-grid {
-        padding-bottom: 96px;
     }
 
     /* Halftone by default; the photo scrolled into focus fades to full colour (.is-active, set by

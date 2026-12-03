@@ -26,7 +26,9 @@
                 </a>
             </div>
             <div class="global-nav-right">
-                <a href="about.html" class="nav-about">About</a>
+                <nav class="contact-nav nav-about" aria-label="About">
+                    <a href="about.html" class="contact-link"><span class="link-text" data-text="About">About</span></a>
+                </nav>
             </div>
         </header>
 
@@ -108,6 +110,15 @@
                 <h2 class="column-title">ABOUT THE <br>DESIGNER</h2>
             </div>
         </section>
+
+        <!-- Mobile only: contact links at the bottom of the page -->
+        <footer class="site-footer">
+            <nav class="contact-nav" aria-label="Contact links">
+                <a href="mailto:deleondiannet@gmail.com" class="contact-link"><span class="link-text" data-text="Email">Email</span></a>
+                <a href="#" class="contact-link"><span class="link-text" data-text="LinkedIn">LinkedIn</span></a>
+                <a href="#" class="contact-link"><span class="link-text" data-text="Resume">Resume</span></a>
+            </nav>
+        </footer>
     </main>
 
     <script>
@@ -188,6 +199,11 @@
             const columns = Array.from(document.querySelectorAll('.grid-column'));
             const col1 = document.querySelector('.grid-column[data-column="1"]');
             const brandLink = document.querySelector('.brand-name');
+
+            // Placeholder links (LinkedIn, Resume) shouldn't jump to the top of the page
+            document.querySelectorAll('.contact-link[href="#"]').forEach((link) => {
+                link.addEventListener('click', (e) => e.preventDefault());
+            });
 
             // Build contrast-inverted text mirror clipped strictly to the circular cursor
             const buildTextMirror = () => {
