@@ -1,4 +1,4 @@
-/* Project case study pages (now-what.html, spotcha.html).
+/* Project case study pages (now-what.html, spotcha.html) and the about page (about.html).
    Same type, colours and 4-column grid as the homepage (home.css): Neue Montreal, cream and dark
    gray, uppercase display type, sharp edges. Each grid column lines up with a homepage column. */
 
@@ -122,12 +122,6 @@ a {
     display: block;
     width: 1em;
     height: 1em;
-    transition: translate 0.4s var(--ease);
-}
-
-.cs-back:hover .cs-back-icon,
-.cs-back:focus-visible .cs-back-icon {
-    translate: -3px 0;
 }
 
 /* Waiting for the font (see the script in the page head): hold every slide-in at its start */
@@ -225,14 +219,8 @@ a {
     flex: none;
     width: var(--arrow-size);
     height: var(--arrow-size);
-    transition: transform 0.4s var(--ease);
     /* Slides in from the left as the name settles to its right */
     animation: cs-arrow-in 0.8s var(--ease) 0.1s both;
-}
-
-.cs-hero-brand:hover .cs-hero-arrow,
-.cs-hero-brand:focus-visible .cs-hero-arrow {
-    translate: -3px 0;
 }
 
 .cs-hero-label {
@@ -719,6 +707,141 @@ a {
     .cs-hero-brand,
     .cs-hero-label,
     .cs-hero-tags {
+        animation: none;
+    }
+}
+
+/* ─── About page (about.html): the case study system without the photo hero. A top row carries the
+   back arrow and name (dark, on cream), the text sits in columns 2–3 and brightens as it reaches the
+   middle of the screen. ─── */
+.ab-top {
+    position: relative;
+    height: calc(var(--col-pad-y) * 2 + var(--arrow-size));
+}
+
+.ab-top .cs-hero-brand {
+    color: var(--dark-gray);
+}
+
+.ab-top .cs-hero-label {
+    color: var(--muted-gray);
+}
+
+.ab-intro {
+    padding-top: var(--col-pad-y);
+    padding-bottom: calc(var(--col-pad-y) * 3);
+    border-top: 1px solid var(--divider);
+}
+
+/* Same size and tracking as the homepage headline, in sentence case */
+.ab-text {
+    grid-column: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    font-size: clamp(1.48rem, 2.24vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    /* Dark around the middle of the screen, light gray below it (--center-offset set by the script) */
+    color: transparent;
+    background-image: linear-gradient(
+        to bottom,
+        var(--dark-gray) calc(var(--center-offset, 48vh) - 150px),
+        #D4CFC5 calc(var(--center-offset, 48vh) + 150px)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ab-fade-up 1s var(--ease) 0.2s both;
+}
+
+.ab-text s {
+    color: #D4CFC5;
+}
+
+@keyframes ab-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.ab-image {
+    grid-column: 2 / 4;
+    aspect-ratio: 7 / 4;
+    overflow: hidden;
+    background-color: var(--placeholder);
+}
+
+.ab-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ab-contact-body {
+    grid-column: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.ab-contact-text {
+    font-size: clamp(1.3rem, 1.8vw, 2rem);
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    color: var(--dark-gray);
+}
+
+.ab-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1em;
+    font-size: clamp(1.48rem, 2.24vw, 2.6rem);
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    text-transform: uppercase;
+}
+
+.ab-contact-links a {
+    text-decoration: none;
+    transition: opacity 0.4s var(--ease);
+}
+
+.ab-contact-links a:hover,
+.ab-contact-links a:focus-visible {
+    opacity: 0.6;
+}
+
+@media (max-width: 960px) {
+    .ab-top {
+        height: calc(20px * 2 + var(--arrow-size));
+    }
+
+    .ab-intro {
+        padding-top: 24px;
+        padding-bottom: 56px;
+        row-gap: 20px;
+    }
+
+    .ab-text,
+    .ab-image,
+    .ab-contact-body {
+        grid-column: 1;
+    }
+
+    .ab-text {
+        font-size: 1.6rem;
+    }
+
+    .ab-image {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab-text {
         animation: none;
     }
 }
