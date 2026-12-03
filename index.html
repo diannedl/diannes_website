@@ -564,12 +564,6 @@
             const PAPER = '#FAF8F4';    // --cream
             const MID_DARKEN = 0.24;    // how much darker the vertical centre of each column gets
             const MID_SPREAD = 0.2;     // width of that centre band, as a fraction of column height
-            // Dot-size variety: each photo's tones are stretched to use the full light-to-dark range,
-            // given extra contrast, and mapped to a wider span of dot sizes (darkest dots merge).
-            const TONE_CLIP = 0.02;     // ignore the lightest/darkest 2% of each photo when stretching
-            const TONE_CONTRAST = 1.2;  // S-curve strength: 1 = none, higher = more tiny and big dots
-            const DOT_MAX = 0.66;       // largest dot radius, as a fraction of the dot spacing
-            const DOT_CURVE = 0.95;     // <1 grows mid-tone dots faster, widening the size range
             const SOURCES_SCRIPT = 'halftone-sources.js';
 
             const layers = Array.from(document.querySelectorAll('.grid-column .column-bg')).map((bg) => {
@@ -668,22 +662,6 @@
                 const sh = Math.max(1, Math.round(outH / pitch));
                 const data = await samplePixels(source, sw, sh);
 
-                // Luminance per sample, then this photo's tonal range (ignoring outliers)
-                const lums = new Float32Array(sw * sh);
-                for (let p = 0, i = 0; p < lums.length; p++, i += 4) {
-                    lums[p] = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
-                }
-                const sorted = Float32Array.from(lums).sort();
-                const lo = sorted[Math.floor(sorted.length * TONE_CLIP)];
-                const hi = sorted[Math.ceil(sorted.length * (1 - TONE_CLIP)) - 1];
-                const range = Math.max(hi - lo, 0.05);
-                const tone = (lum) => {
-                    const t = Math.min(1, Math.max(0, (lum - lo) / range));
-                    return t < 0.5
-                        ? 0.5 * Math.pow(2 * t, TONE_CONTRAST)
-                        : 1 - 0.5 * Math.pow(2 * (1 - t), TONE_CONTRAST);
-                };
-
                 const out = document.createElement('canvas');
                 out.width = outW;
                 out.height = outH;
@@ -697,7 +675,7 @@
                 const cx = outW / 2;
                 const cy = outH / 2;
                 const reach = Math.hypot(outW, outH) / 2;
-                const maxR = pitch * DOT_MAX;
+                const maxR = pitch * 0.6;
 
                 ctx.beginPath();
                 for (let gy = -reach; gy <= reach; gy += pitch) {
@@ -708,9 +686,10 @@
 
                         const sx = Math.min(sw - 1, Math.max(0, Math.floor((x / outW) * sw)));
                         const sy = Math.min(sh - 1, Math.max(0, Math.floor((y / outH) * sh)));
-                        const lightness = midShade(y) * tone(lums[sy * sw + sx]);
-                        const r = maxR * Math.pow(1 - lightness, DOT_CURVE);
-                        if (r < 0.3 * dpr) continue;
+                        const i = (sy * sw + sx) * 4;
+                        const lum = midShade(y) * (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+                        const r = maxR * Math.sqrt(1 - lum);
+                        if (r < 0.25 * dpr) continue;
                         ctx.moveTo(x + r, y);
                         ctx.arc(x, y, r, 0, Math.PI * 2);
                     }
