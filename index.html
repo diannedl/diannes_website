@@ -170,7 +170,10 @@
 
             const START_IMAGES_AFTER = 550;   // ms: let the headline lead
             const WAIT_FOR_HALFTONE_MAX = 2500;
-            const IMAGES_DURATION = 3400;     // ms from images starting to everything settled
+            // ms from images starting until hover switches on: the last column's photo finishes its
+            // reveal at 3 × 150ms delay + 1.4s wipe = 1850ms. The slower eased-out moves (halftone
+            // zoom, column titles) are ~99% settled by then, so ending the intro here doesn't jolt them.
+            const IMAGES_DURATION = 1900;
 
             const finish = () => {
                 root.classList.remove('intro', 'intro-play', 'intro-images');
