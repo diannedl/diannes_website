@@ -1,0 +1,682 @@
+/* Project case study pages (now-what.html, spotcha.html).
+   Same type, colours and 4-column grid as the homepage (home.css): Neue Montreal, cream and dark
+   gray, uppercase display type, sharp edges. Each grid column lines up with a homepage column. */
+
+@font-face {
+    font-family: 'Neue Montreal';
+    src: url('Fonts/Neue Montreal/NeueMontreal-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Neue Montreal';
+    src: url('Fonts/Neue Montreal/NeueMontreal-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Neue Montreal';
+    src: url('Fonts/Neue Montreal/NeueMontreal-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --cream: #FAF8F4;
+    --dark-gray: #1E1E1C;
+    --muted-gray: #5A5852;
+    --divider: #DFDBD2;
+    --placeholder: #ECE8E0;
+    --col-pad-x: clamp(20px, 2.2vw, 36px);
+    --col-pad-y: clamp(24px, 3vh, 40px);
+    --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
+    /* Back arrow: as tall as a line of the name, with a gap before the name */
+    --arrow-size: calc(var(--meta-size) * 1.3);
+    --arrow-gap: calc(var(--meta-size) * 0.6);
+    --top-row-h: calc(var(--col-pad-y) + var(--arrow-size));
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Names used by inline styles in the page markup */
+    --text-main: var(--dark-gray);
+    --text-mid: var(--dark-gray);
+    --text-muted: var(--muted-gray);
+    --text-subtle: var(--muted-gray);
+    --accent-color: var(--dark-gray);
+    --border-color: var(--divider);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--dark-gray);
+    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+}
+
+a {
+    color: inherit;
+}
+
+/* ─── Grid: four columns that line up with the homepage's. Container padding + a gap of twice
+   that puts each column's text exactly where the homepage's column padding puts it. ─── */
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: calc(var(--col-pad-x) * 2);
+    padding-inline: var(--col-pad-x);
+}
+
+/* ─── Back arrow: fixed in column 1's top corner, to the left of the name on the hero. Cream over
+   the photo, dark gray once the photo has scrolled away (.is-past-hero, set by the page script). ─── */
+.cs-back {
+    position: fixed;
+    top: var(--col-pad-y);
+    left: var(--col-pad-x);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    font-size: var(--arrow-size);
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.cs-back.is-past-hero {
+    color: var(--dark-gray);
+}
+
+.cs-back:hover,
+.cs-back:focus-visible {
+    transform: translateX(-3px);
+}
+
+.cs-back i {
+    display: block;
+    font-size: inherit;
+    /* Slides in from the left as the name settles to its right */
+    animation: cs-arrow-in 0.8s var(--ease) 0.1s both;
+}
+
+@keyframes cs-arrow-in {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
+/* ─── Hero: full-bleed photo filling the first screen (the homepage photo expands into it) ─── */
+.cs-hero-image {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--placeholder);
+}
+
+.cs-hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Optional extra zoom on wide screens, set per page with --hero-zoom / --hero-origin on the img
+   (Now What? uses it to crop a glass out from under the tags). Keep in step with data-hero-zoom
+   and data-hero-origin on the homepage link. */
+@media (min-width: 961px) {
+    .cs-hero-image img {
+        transform: scale(var(--hero-zoom, 1));
+        transform-origin: var(--hero-origin, 50% 50%);
+    }
+}
+
+/* Text on the hero. The homepage's click animation (home.css, .cs-expand-text) moves the name and
+   column title into exactly these spots, so keep the two in step. */
+.cs-hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 20, 18, 0.28) 0%,
+        rgba(20, 20, 18, 0) 22%,
+        rgba(20, 20, 18, 0) 62%,
+        rgba(20, 20, 18, 0.38) 100%
+    );
+    pointer-events: none;
+}
+
+.cs-hero-brand,
+.cs-hero-label,
+.cs-hero-title,
+.cs-hero-tags {
+    position: absolute;
+    z-index: 1;
+    color: var(--cream);
+    text-transform: uppercase;
+}
+
+.cs-hero-brand,
+.cs-hero-label,
+.cs-hero-tags {
+    font-size: var(--meta-size);
+    line-height: 1.3;
+}
+
+.cs-hero-brand {
+    top: var(--col-pad-y);
+    left: calc(var(--col-pad-x) + var(--arrow-size) + var(--arrow-gap)); /* room for the back arrow */
+    letter-spacing: -0.01em;
+    text-decoration: none;
+}
+
+.cs-hero-label {
+    top: var(--col-pad-y);
+    right: var(--col-pad-x);
+    letter-spacing: 0.04em;
+}
+
+.cs-hero-title {
+    left: var(--col-pad-x);
+    bottom: var(--col-pad-y);
+    font-size: clamp(1.6rem, 2.7vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.cs-hero-tags {
+    right: var(--col-pad-x);
+    bottom: var(--col-pad-y);
+    letter-spacing: 0.04em;
+    text-align: right;
+}
+
+/* "(Case study)" and the tags slide in from the right once the page is up */
+.cs-hero-label,
+.cs-hero-tags {
+    animation: cs-slide-in 0.9s var(--ease) 0.15s both;
+}
+
+.cs-hero-tags {
+    animation-delay: 0.25s;
+}
+
+@keyframes cs-slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+}
+
+@keyframes cs-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+/* Small uppercase labels, like the homepage's "(FEATURED WORKS)" */
+.cs-label,
+.cs-meta-title,
+.cs-section-title,
+.cs-image-caption {
+    font-size: var(--meta-size);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-gray);
+}
+
+.cs-label {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* ─── Facts: Role, Disciplines, Platform, Tools across the four columns ─── */
+.cs-meta {
+    padding-top: calc(var(--col-pad-y) * 2);
+    padding-bottom: calc(var(--col-pad-y) * 3);
+    row-gap: 2rem;
+}
+
+.cs-meta-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.cs-meta-list {
+    list-style: none;
+    font-size: 1rem;
+    color: var(--dark-gray);
+}
+
+.cs-meta-list li + li {
+    margin-top: 0.2rem;
+}
+
+/* ─── Sections: title in column 1, text across columns 2–3, images across columns 2–4 ─── */
+.cs-section {
+    padding-top: var(--col-pad-y);
+    padding-bottom: calc(var(--col-pad-y) * 3);
+    border-top: 1px solid var(--divider);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.cs-section.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.cs-section-title {
+    grid-column: 1;
+    position: sticky;
+    top: calc(var(--top-row-h) + var(--col-pad-y)); /* just below the back arrow */
+    align-self: start;
+    color: var(--dark-gray);
+}
+
+.cs-content {
+    grid-column: 2 / 5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    /* Text measure: two of the three columns this spans */
+    --measure: calc((100% - var(--col-pad-x) * 2) * 2 / 3 + var(--col-pad-x) * 2);
+}
+
+.cs-content > :not(.cs-image-content):not(.cs-image-row):not(.cs-stats-grid),
+.cs-content li > div > :not(.cs-image-content):not(.cs-image-row) {
+    max-width: var(--measure);
+}
+
+.cs-content h3 {
+    font-size: clamp(1.3rem, 1.8vw, 2rem);
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    color: var(--dark-gray);
+}
+
+.cs-content h3:not(:first-child) {
+    margin-top: 1.5rem;
+}
+
+.cs-content p,
+.cs-content ul,
+.cs-content ol {
+    color: var(--muted-gray);
+}
+
+/* Small headings inside a section ("Preliminary interviews", "Insights"…): all caps */
+.cs-subhead {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+}
+
+.cs-subhead + p,
+.cs-subhead + ul {
+    margin-top: -0.9rem !important;
+}
+
+/* Nothing heavier than Medium (500) */
+.cs-main strong,
+.cs-main b,
+.cs-main h1,
+.cs-main h2,
+.cs-main h3,
+.cs-main h4,
+.cs-main [style*="font-weight: 600"],
+.cs-main [style*="font-weight: 700"] {
+    font-weight: 500 !important;
+}
+
+.cs-main h1,
+.cs-main h2,
+.cs-main h3,
+.cs-main .cs-section-title,
+.cs-main .cs-next-title {
+    font-weight: 400 !important;
+}
+
+.cs-content p strong,
+.cs-content li strong {
+    color: var(--dark-gray);
+    font-weight: 500;
+}
+
+.cs-content ul,
+.cs-content ol {
+    padding-left: 1.25rem;
+    margin-top: -0.75rem;
+}
+
+.cs-content li + li {
+    margin-top: 0.35rem;
+}
+
+/* Icon-led list items: plain dark icons, no accent colour */
+.cs-content ul li[style*="flex"] {
+    align-items: flex-start;
+}
+
+.cs-content ul li[style*="flex"] i {
+    flex-shrink: 0;
+    color: var(--dark-gray) !important;
+    font-size: 1.25rem !important;
+    margin-top: 0.15em !important;
+}
+
+.cs-content ul li[style*="flex"] span {
+    font-weight: 400 !important;
+}
+
+.cs-content ul li[style*="flex"] span:first-child {
+    color: var(--dark-gray) !important;
+    font-weight: 500 !important;
+}
+
+/* Image placeholders: sharp, flat cream-gray blocks */
+.cs-image-content,
+.cs-image-half {
+    width: 100%;
+    background-color: var(--placeholder);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    overflow: hidden;
+    font-size: var(--meta-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-gray);
+}
+
+.cs-image-content {
+    aspect-ratio: 16 / 9;
+    margin: 0.5rem 0;
+}
+
+.cs-image-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--col-pad-x) * 2);
+    margin: 0.5rem 0;
+}
+
+.cs-image-half {
+    aspect-ratio: 1 / 1;
+}
+
+.cs-image-caption {
+    font-style: normal !important;
+    text-align: left !important;
+    font-size: var(--meta-size) !important;
+    color: var(--muted-gray) !important;
+}
+
+.cs-quote {
+    font-size: clamp(1.2rem, 1.5vw, 1.6rem) !important;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--dark-gray) !important;
+    font-style: normal;
+    border-left: 1px solid var(--dark-gray);
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 !important;
+}
+
+/* Spotcha's survey figures */
+.cs-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--col-pad-x) * 2);
+    margin: 0.5rem 0;
+}
+
+.cs-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dark-gray);
+}
+
+.cs-stat-number {
+    font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--dark-gray);
+}
+
+.cs-stat-text {
+    font-size: 0.95rem !important;
+    color: var(--muted-gray) !important;
+}
+
+/* ─── Next project ─── */
+.cs-next {
+    padding-top: var(--col-pad-y);
+    padding-bottom: calc(var(--col-pad-y) * 3);
+    border-top: 1px solid var(--divider);
+    text-decoration: none;
+    color: var(--dark-gray);
+}
+
+.cs-next .cs-label {
+    color: var(--dark-gray);
+}
+
+.cs-next-title {
+    grid-column: 2 / 5;
+    font-size: clamp(2.6rem, 6vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    transition: opacity 0.4s var(--ease);
+}
+
+.cs-next-text {
+    grid-column: 2 / 5;
+    margin-top: clamp(18px, 2.6vh, 30px);
+    max-width: 40em;
+    color: var(--muted-gray);
+}
+
+.cs-next:hover .cs-next-title,
+.cs-next:focus-visible .cs-next-title {
+    opacity: 0.6;
+}
+
+/* ─── Footer ─── */
+.cs-footer {
+    padding-top: var(--col-pad-y);
+    padding-bottom: var(--col-pad-y);
+    border-top: 1px solid var(--divider);
+    font-size: var(--meta-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-gray);
+}
+
+.cs-footer p:last-child {
+    grid-column: 3 / 5;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.1rem;
+}
+
+.cs-footer a {
+    text-decoration: none;
+}
+
+.cs-footer a:hover {
+    color: var(--dark-gray);
+}
+
+/* ─── Phones & tablets: one column, like the homepage ─── */
+@media (max-width: 960px) {
+    :root {
+        --col-pad-x: 24px;
+        --top-row-h: calc(20px + var(--arrow-size));
+    }
+
+    .cs-grid {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    .cs-back {
+        top: 20px;
+    }
+
+    /* One column: text runs under the arrow, so give it a small cream backing once off the photo */
+    .cs-back::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        z-index: -1;
+        border: 1px solid rgba(30, 30, 28, 0.22);
+        border-radius: 50%;
+        background-color: var(--cream);
+        opacity: 0;
+        transition: opacity 0.4s var(--ease);
+    }
+
+    .cs-back.is-past-hero::before {
+        opacity: 1;
+    }
+
+    .cs-label,
+    .cs-section-title,
+    .cs-content,
+    .cs-next-title,
+    .cs-next-text {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .cs-hero-brand,
+    .cs-hero-label {
+        top: 20px;
+    }
+
+    /* Tags go bottom-left, under the title, and slide in from the left */
+    .cs-hero-tags {
+        left: 24px;
+        right: auto;
+        bottom: 24px;
+        text-align: left;
+        animation-name: cs-slide-in-left;
+    }
+
+    .cs-hero-title {
+        font-size: 2rem;
+        /* tags sit underneath on narrow screens */
+        bottom: calc(24px + var(--meta-size) * 1.3 + 12px);
+    }
+
+    .cs-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+        padding-top: 32px;
+        padding-bottom: 48px;
+    }
+
+    .cs-section {
+        padding-top: 24px;
+        padding-bottom: 56px;
+        row-gap: 20px;
+    }
+
+    .cs-section-title {
+        position: static;
+    }
+
+    .cs-content > :not(.cs-image-content):not(.cs-image-row):not(.cs-stats-grid),
+    .cs-content li > div > :not(.cs-image-content):not(.cs-image-row) {
+        max-width: none;
+    }
+
+    .cs-image-row,
+    .cs-stats-grid {
+        gap: 16px;
+    }
+
+    .cs-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-next {
+        padding-top: 24px;
+        padding-bottom: 56px;
+        row-gap: 20px;
+    }
+
+    .cs-next-text {
+        margin-top: 0;
+    }
+
+    /* Links in a row on the right (as on the homepage's mobile footer), copyright under them */
+    .cs-footer {
+        row-gap: 12px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+        text-align: right;
+    }
+
+    .cs-footer p:last-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .cs-back i,
+    .cs-hero-label,
+    .cs-hero-tags {
+        animation: none;
+    }
+}

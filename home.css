@@ -792,3 +792,103 @@ body {
         font-size: 1.5rem;
     }
 }
+
+/* ─── Opening a project: the photo expands to full screen (see the script at the end of index.html) ─── */
+.cs-expand {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cs-expand img {
+    position: absolute;
+    display: block;
+    max-width: none;
+}
+
+.cs-expand-shade {
+    position: absolute;
+    inset: 0;
+    /* Same shading as the case study hero (case-study.css, .cs-hero-image::after) */
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 20, 18, 0.28) 0%,
+        rgba(20, 20, 18, 0) 22%,
+        rgba(20, 20, 18, 0) 62%,
+        rgba(20, 20, 18, 0.38) 100%
+    );
+}
+
+/* Text riding above the expanding photo: the name stays put and the column title grows into the
+   bottom-left corner. These end positions copy the case study hero's (.cs-hero-brand,
+   .cs-hero-title in case-study.css), so the next page picks up exactly where this leaves off. */
+.cs-expand-text {
+    position: fixed;
+    inset: 0;
+    z-index: 9600;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cs-x-brand,
+.cs-x-title {
+    position: absolute;
+    color: var(--cream);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform-origin: 0 0;
+}
+
+.cs-x-brand {
+    top: var(--col-pad-y);
+    /* Shifts right to leave room for the case study's back arrow (1.3em arrow + 0.6em gap) */
+    left: calc(var(--col-pad-x) + var(--meta-size) * 1.9);
+    font-size: var(--meta-size);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.cs-x-title {
+    left: var(--col-pad-x);
+    bottom: var(--col-pad-y);
+    font-size: clamp(1.6rem, 2.7vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+/* The headline (a copy of it) slides off to the right */
+.cs-expand-text .hero-overlay {
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .cs-x-brand {
+        top: 20px;
+        left: calc(24px + var(--meta-size) * 1.9);
+    }
+
+    .cs-x-title {
+        left: 24px;
+        bottom: calc(24px + var(--meta-size) * 1.3 + 12px);
+        font-size: 2rem;
+    }
+}
+
+/* The originals hide under their moving copies */
+.is-leaving .global-nav-left,
+.is-leaving .hero-overlay:not(.cs-expand-text .hero-overlay),
+.is-leaving .grid-column.is-leaving-col .column-title {
+    visibility: hidden;
+}
+
+.is-leaving .custom-cursor,
+.is-leaving .cursor-text-mirror {
+    opacity: 0 !important;
+}
+
+.is-leaving body {
+    pointer-events: none;
+}

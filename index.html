@@ -59,7 +59,7 @@
             <div class="column-bg">
                 <img src="Images/web/Now%20What.jpeg" alt="Now What? - Social Planning" loading="eager" decoding="async">
             </div>
-            <a class="column-hit-area" href="now-what.html" aria-label="Now What? - Social Planning"></a>
+            <a class="column-hit-area" href="now-what.html" data-hero-pos="48.5% 50%" data-hero-zoom="1.55" data-hero-origin="44% 55%" aria-label="Now What? - Social Planning"></a>
 
             <!-- Cream copy of the subheader for when Column 2 is active (the hero box spans Columns 3 & 4) -->
             <div class="hero-clip hero-clip--col2" aria-hidden="true">
@@ -78,7 +78,7 @@
             <div class="column-bg">
                 <img src="Images/web/Spotcha.jpeg" alt="Spotcha - Parking Platform" loading="eager" decoding="async">
             </div>
-            <a class="column-hit-area" href="spotcha.html" aria-label="Spotcha - Parking Platform"></a>
+            <a class="column-hit-area" href="spotcha.html" data-hero-pos="50% 40%" aria-label="Spotcha - Parking Platform"></a>
 
             <!-- Cream copy of hero clipped strictly to Column 3 when active -->
             <div class="hero-clip hero-clip--col3" aria-hidden="true">
@@ -709,6 +709,189 @@
                 resizeTimer = setTimeout(renderAll, 250);
             });
         });
+    </script>
+    <script>
+        // Opening a project: the column's photo grows from its crop in the column to fill the
+        // screen, then the case study opens on the same photo as a full-bleed hero (same size and
+        // object-position, so the hand-off is seamless). data-hero-pos must match the hero's
+        // object-position on the case study page.
+        (() => {
+            const root = document.documentElement;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const DURATION = 900;
+            const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+            let leaving = false;
+
+            // "48.5% 50%" → [0.485, 0.5]
+            const parsePos = (value) => {
+                const parts = (value || '50% 50%').trim().split(/\s+/);
+                return [0, 1].map((i) => {
+                    const p = parts[i] || '50%';
+                    return p.endsWith('%') ? parseFloat(p) / 100 : 0.5;
+                });
+            };
+
+            // Where an image of this aspect ratio is drawn with object-fit: cover inside a box
+            const coverRect = (box, aspect, [px, py]) => {
+                let width = box.width;
+                let height = width / aspect;
+                if (height < box.height) {
+                    height = box.height;
+                    width = height * aspect;
+                }
+                return {
+                    left: box.left + (box.width - width) * px,
+                    top: box.top + (box.height - height) * py,
+                    width,
+                    height,
+                };
+            };
+
+            const toCss = (r) => ({
+                left: `${r.left}px`,
+                top: `${r.top}px`,
+                width: `${r.width}px`,
+                height: `${r.height}px`,
+            });
+
+            const expandInto = (link, col, source) => {
+                leaving = true;
+                const aspect = source.naturalWidth / source.naturalHeight;
+                const style = getComputedStyle(source);
+                const box = source.getBoundingClientRect(); // includes the hover zoom
+                const from = style.objectFit === 'fill' ? box : coverRect(box, aspect, parsePos(style.objectPosition));
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                let to = coverRect({ left: 0, top: 0, width: vw, height: vh }, aspect, parsePos(link.dataset.heroPos));
+                // The case study may zoom its hero further on wide screens (scale about an origin)
+                const zoom = parseFloat(link.dataset.heroZoom) || 1;
+                if (zoom !== 1 && vw > 960) {
+                    const [ox, oy] = parsePos(link.dataset.heroOrigin).map((f, i) => f * (i ? vh : vw));
+                    to = {
+                        left: ox + (to.left - ox) * zoom,
+                        top: oy + (to.top - oy) * zoom,
+                        width: to.width * zoom,
+                        height: to.height * zoom,
+                    };
+                }
+                const c = col.getBoundingClientRect();
+
+                const overlay = document.createElement('div');
+                overlay.className = 'cs-expand';
+                const img = document.createElement('img');
+                img.src = source.currentSrc || source.src;
+                img.alt = '';
+                const shade = document.createElement('div');
+                shade.className = 'cs-expand-shade';
+                overlay.append(img, shade);
+
+                // Text layer above the photo (not clipped by it): name, column title, headline
+                const textLayer = document.createElement('div');
+                textLayer.className = 'cs-expand-text';
+                textLayer.setAttribute('aria-hidden', 'true');
+                const brandSrc = document.querySelector('#globalNav .brand-text');
+                const titleSrc = col.querySelector('.column-title');
+                const heroSrc = document.querySelector('.hero-overlay');
+
+                const brand = document.createElement('span');
+                brand.className = 'cs-x-brand';
+                brand.textContent = brandSrc ? brandSrc.dataset.text || brandSrc.textContent : '';
+                const title = document.createElement('span');
+                title.className = 'cs-x-title';
+                title.innerHTML = titleSrc ? titleSrc.innerHTML : '';
+                let heroCopy = null;
+                let heroBox = null;
+                if (heroSrc) {
+                    heroBox = heroSrc.getBoundingClientRect();
+                    heroCopy = heroSrc.cloneNode(true);
+                    heroCopy.removeAttribute('aria-label');
+                    Object.assign(heroCopy.style, {
+                        position: 'absolute',
+                        left: `${heroBox.left}px`,
+                        top: `${heroBox.top}px`,
+                        width: `${heroBox.width}px`,
+                        height: `${heroBox.height}px`,
+                    });
+                }
+                textLayer.append(...[heroCopy, brand, title].filter(Boolean));
+
+                // Moves an element from where its source sits to its own (CSS) end position,
+                // growing from the source's text size, and fades its colour to cream
+                const flip = (el, srcEl) => {
+                    if (!srcEl) return;
+                    const s = srcEl.getBoundingClientRect();
+                    const f = el.getBoundingClientRect();
+                    const k = parseFloat(getComputedStyle(srcEl).fontSize) / parseFloat(getComputedStyle(el).fontSize);
+                    el.animate([
+                        { transform: `translate(${s.left - f.left}px, ${s.top - f.top}px) scale(${k})`, color: getComputedStyle(srcEl).color },
+                        { transform: 'none', color: getComputedStyle(el).color },
+                    ], { duration: DURATION, easing: EASE, fill: 'both' });
+                };
+
+                const start = () => {
+                    document.body.append(overlay, textLayer);
+                    flip(brand, brandSrc);
+                    flip(title, titleSrc);
+                    if (heroCopy) {
+                        heroCopy.animate([
+                            { transform: 'none', opacity: 1 },
+                            { transform: `translateX(${vw - heroBox.left + 40}px)`, opacity: 0.4 },
+                        ], { duration: DURATION * 0.75, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' });
+                    }
+                    col.classList.add('is-leaving-col');
+                    root.classList.add('is-leaving');
+                    overlay.animate([
+                        { clipPath: `inset(${c.top}px ${vw - c.right}px ${vh - c.bottom}px ${c.left}px)` },
+                        { clipPath: 'inset(0px 0px 0px 0px)' },
+                    ], { duration: DURATION, easing: EASE, fill: 'forwards' });
+                    img.animate([toCss(from), toCss(to)], { duration: DURATION, easing: EASE, fill: 'forwards' });
+                    shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: EASE, fill: 'forwards' });
+                    // A halftone column (e.g. tapped on a phone before it came into focus) eases into colour
+                    if (!col.classList.contains('is-active')) {
+                        img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'backwards' });
+                    }
+                    setTimeout(() => { window.location.href = link.href; }, DURATION);
+                };
+                (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(start);
+            };
+
+            document.querySelectorAll('.column-hit-area[data-hero-pos]').forEach((link) => {
+                const col = link.closest('.grid-column');
+
+                // Fetch the case study early, so it's ready by the time the photo has expanded
+                let prefetched = false;
+                const prefetch = () => {
+                    if (prefetched) return;
+                    prefetched = true;
+                    const hint = document.createElement('link');
+                    hint.rel = 'prefetch';
+                    hint.href = link.href;
+                    document.head.appendChild(hint);
+                };
+                link.addEventListener('pointerenter', prefetch);
+                link.addEventListener('touchstart', prefetch, { passive: true });
+                link.addEventListener('focus', prefetch);
+
+                link.addEventListener('click', (e) => {
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (leaving) { e.preventDefault(); return; }
+                    if (reduceMotion.matches || root.classList.contains('intro')) return; // plain navigation
+                    const source = col.querySelector('.column-bg:not(.column-bg--halftone) img');
+                    if (!source || !source.naturalWidth) return;
+                    e.preventDefault();
+                    expandInto(link, col, source);
+                });
+            });
+
+            // Coming back with the browser's back button can restore this page as it was left
+            window.addEventListener('pageshow', (e) => {
+                if (!e.persisted) return;
+                document.querySelectorAll('.cs-expand, .cs-expand-text').forEach((el) => el.remove());
+                document.querySelectorAll('.is-leaving-col').forEach((el) => el.classList.remove('is-leaving-col'));
+                root.classList.remove('is-leaving');
+                leaving = false;
+            });
+        })();
     </script>
 </body>
 

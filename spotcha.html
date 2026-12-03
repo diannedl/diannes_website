@@ -6,32 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotcha - Dianne De Leon</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="case-study.css">
 </head>
 
 <body>
-    <nav class="navbar">
-        <div class="logo">
-            <a href="index.html">Dianne De Leon</a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Work,</a></li>
-            <li><a href="about.html">About,</a></li>
-            <li><a href="about.html#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <a href="index.html" class="cs-back" id="csBack" aria-label="Back to all work">
+        <i class="iconoir-arrow-left" aria-hidden="true"></i>
+    </a>
 
-    <main class="cs-main" style="padding: 0 16px; max-width: 1600px; margin: 0 auto;">
-        <div class="cs-image-full" style="border-radius: 0; margin-top: 64px;">
-            Spotcha Hero Image Placeholder
-        </div>
+    <!-- Full-bleed hero: the homepage photo expands into this (keep object-position in step
+         with data-hero-pos on the homepage link) -->
+    <div class="cs-hero-image">
+        <img src="Images/web/Spotcha.jpeg" alt="Spotcha app on a phone" style="object-position: 50% 40%;" fetchpriority="high">
+        <a href="index.html" class="cs-hero-brand">Dianne De Leon</a>
+        <p class="cs-hero-label">(Case study)</p>
+        <h1 class="cs-hero-title">Spotcha <br>Parking Platform</h1>
+        <p class="cs-hero-tags">Solo Project / Fall 2024</p>
+    </div>
 
-        <section class="cs-hero" style="padding-top: 64px; margin-bottom: 24px;">
-            <h1>Spotcha</h1>
-            <p class="cs-hero-subtitle">Solo Project / Fall 2024</p>
-        </section>
+    <main class="cs-main">
 
-        <section class="cs-meta">
+        <section class="cs-meta cs-grid">
             <div class="cs-meta-col">
                 <span class="cs-meta-title">Role</span>
                 <ul class="cs-meta-list">
@@ -63,7 +58,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Context</h2>
             <div class="cs-content">
                 <h3>Nearly everyone experiences issues finding parking.</h3>
@@ -71,7 +66,7 @@
                     became curious if other drivers shared a similar attitude, and wanted to know what specific concerns
                     they might have. So I hit the internet to do some research.</p>
 
-                <p><strong>Secondary research</strong></p>
+                <h4 class="cs-subhead">Secondary research</h4>
                 <p style="margin-top: -1rem;">I came across the 2023 Global Driver Survey by Parkopedia conducted by
                     Borderless Access. The survey was completed in May 2023 and included 2,010 respondents from the USA.
                     It was a great start to learning about drivers' attitudes towards parking.</p>
@@ -96,7 +91,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Problem</h2>
             <div class="cs-content">
                 <h3>Drivers, particularly in American urban cities, need useful and timely parking information in order
@@ -105,7 +100,7 @@
                     parking experience. Unfortunately, drivers typically don't know the details until they arrive at a
                     parking site.</p>
 
-                <p><strong>Top 3 parking concerns for American drivers*</strong></p>
+                <h4 class="cs-subhead">Top 3 parking concerns for American drivers*</h4>
                 <ul
                     style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-main);">
                     <li style="display: flex; gap: 0.5rem; align-items: center;"><i class="iconoir-map"
@@ -120,7 +115,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Solution Highlights</h2>
             <div class="cs-content">
                 <h3>Users contribute information via reviews, photos, and Q&A</h3>
@@ -139,7 +134,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Preliminary Interviews</h2>
             <div class="cs-content">
                 <h3>Drivers have parking preferences, but can't always fulfill them.</h3>
@@ -147,7 +142,7 @@
                     some of the patterns from the survey. Participants consisted of 2 male and 3 female drivers, aged 23
                     - 50, from various urban cities.</p>
 
-                <p><strong>Drivers' preferences</strong></p>
+                <h4 class="cs-subhead">Drivers' preferences</h4>
                 <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
                     <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-wallet"
                             style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i>
@@ -172,7 +167,7 @@
                     </li>
                 </ul>
 
-                <p><strong>Outcomes of bad experiences</strong></p>
+                <h4 class="cs-subhead">Outcomes of bad experiences</h4>
                 <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
                     <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-calendar"
                             style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i>
@@ -197,14 +192,14 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Competitive Audit</h2>
             <div class="cs-content">
                 <h3>Apps that people use to find parking either have good UX but lack information, or they have specific
                     information but poor UX.</h3>
                 <p>Because of these issues, none of these apps are viable solutions to our problem.</p>
 
-                <p><strong>Top insights</strong></p>
+                <h4 class="cs-subhead">Top insights</h4>
                 <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
                     <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-map"
                             style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i>
@@ -227,7 +222,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Wireframes</h2>
             <div class="cs-content">
                 <h3>Informed by the interviews and competitive audit, I began designing "Yelp, but for parking".</h3>
@@ -240,7 +235,7 @@
                 <div class="cs-image-content">Before Testing Wireframes Placeholder</div>
                 <div class="cs-image-content">After Testing Wireframes Placeholder</div>
 
-                <p><strong>Ideation techniques used</strong></p>
+                <h4 class="cs-subhead">Ideation techniques used</h4>
                 <ol>
                     <li>Performed How Might We exercises</li>
                     <li>Created a user journey map of an urban driver and looked for improvement opportunities</li>
@@ -249,7 +244,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Usability Tests</h2>
             <div class="cs-content">
                 <h3>Context is king!</h3>
@@ -262,7 +257,7 @@
                 <p>Luckily, the most valuable UX & product insights were gathered in the first round, and changes were
                     validated in the second round.</p>
 
-                <p><strong>Top insights</strong></p>
+                <h4 class="cs-subhead">Top insights</h4>
                 <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
                     <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-gps"
                             style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i>
@@ -295,7 +290,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Next Steps</h2>
             <div class="cs-content">
                 <h3>If I were to continue working on this…</h3>
@@ -331,7 +326,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">Learnings</h2>
             <div class="cs-content">
                 <h3>Design for a lot of content.</h3>
@@ -352,7 +347,7 @@
             </div>
         </section>
 
-        <section class="cs-section">
+        <section class="cs-section cs-grid">
             <h2 class="cs-section-title">The End</h2>
             <div class="cs-content">
                 <h3>Thank you so much for reading.</h3>
@@ -364,42 +359,50 @@
             </div>
         </section>
 
-        <section class="cs-section"
-            style="margin-top: 120px; border-top: 1px solid #D0CAC0; padding-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <h2 style="font-size: 1.125rem; font-weight: 600; color: var(--text-muted); margin-bottom: 2rem;">Next
-                Project</h2>
-            <a href="now-what.html" style="text-decoration: none; transition: opacity 0.3s ease;"
-                onmouseover="this.style.opacity=0.7" onmouseout="this.style.opacity=1">
-                <h3
-                    style="font-size: 4rem; font-weight: 400; color: var(--text-main); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem;">
-                    Now What?</h3>
-                <p style="font-size: 1.125rem; color: var(--text-muted);">Helping people combat choice paralysis & plan
-                    their free time efficiently<br><br>Solo / Startup / Spring 2025</p>
-            </a>
-        </section>
+        <a class="cs-next cs-grid" href="now-what.html">
+            <p class="cs-label">(Next project)</p>
+            <h2 class="cs-next-title">Now What?</h2>
+            <p class="cs-next-text">Helping people combat choice paralysis & plan their free time efficiently<br>Solo / Startup / Spring 2025</p>
+        </a>
 
     </main>
 
-    <footer class="site-footer" style="padding-left: 16px; padding-right: 16px;">
-        <p>&copy; 2026 Dianne De Leon. All Rights Reserved.</p>
+    <footer class="cs-footer cs-grid">
+        <p>&copy; 2026 Dianne De Leon</p>
+        <p>
+            <a href="mailto:deleondiannet@gmail.com">Email</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Resume</a>
+        </p>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.cs-section');
+        // Back arrow: cream over the photo, dark gray once the photo has scrolled up past it
+        (() => {
+            const back = document.getElementById('csBack');
+            const hero = document.querySelector('.cs-hero-image');
+            if (!back || !hero) return;
+            const update = () => {
+                const arrowMid = back.getBoundingClientRect().top + back.offsetHeight / 2;
+                back.classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom < arrowMid);
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            sections.forEach(section => {
-                observer.observe(section);
-            });
+        // Placeholder links (LinkedIn, Resume) shouldn't jump to the top of the page
+        document.querySelectorAll('a[href="#"]').forEach((link) => {
+            link.addEventListener('click', (e) => e.preventDefault());
         });
+
+        // Sections fade up as they come into view
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.cs-section').forEach((section) => sectionObserver.observe(section));
     </script>
 </body>
 
