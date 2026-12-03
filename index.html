@@ -762,18 +762,18 @@
                 const from = style.objectFit === 'fill' ? box : coverRect(box, aspect, parsePos(style.objectPosition));
                 const vw = window.innerWidth;
                 const vh = window.innerHeight;
-                // The case study's title sits above where the browser bar would be (100svh from the top),
-                // so on phones with the bar tucked away the column title lands that high too
+                // The case study hero is 100svh tall: on phones that's shorter than the screen once the
+                // browser bar has collapsed, so the photo stops at that height (cream below, like the page)
                 const probe = document.createElement('div');
                 probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;';
                 document.body.append(probe);
-                const safeH = Math.min(probe.offsetHeight || vh, vh);
+                const heroH = Math.min(probe.offsetHeight || vh, vh);
                 probe.remove();
-                let to = coverRect({ left: 0, top: 0, width: vw, height: vh }, aspect, parsePos(link.dataset.heroPos));
+                let to = coverRect({ left: 0, top: 0, width: vw, height: heroH }, aspect, parsePos(link.dataset.heroPos));
                 // The case study may zoom its hero further on wide screens (scale about an origin)
                 const zoom = parseFloat(link.dataset.heroZoom) || 1;
                 if (zoom !== 1 && vw > 960) {
-                    const [ox, oy] = parsePos(link.dataset.heroOrigin).map((f, i) => f * (i ? vh : vw));
+                    const [ox, oy] = parsePos(link.dataset.heroOrigin).map((f, i) => f * (i ? heroH : vw));
                     to = {
                         left: ox + (to.left - ox) * zoom,
                         top: oy + (to.top - oy) * zoom,
@@ -790,13 +790,14 @@
                 img.alt = '';
                 const shade = document.createElement('div');
                 shade.className = 'cs-expand-shade';
+                shade.style.height = `${heroH}px`;
                 overlay.append(img, shade);
 
                 // Text layer above the photo (not clipped by it): name, column title, headline
                 const textLayer = document.createElement('div');
                 textLayer.className = 'cs-expand-text';
                 textLayer.setAttribute('aria-hidden', 'true');
-                textLayer.style.bottom = `${vh - safeH}px`;
+                textLayer.style.bottom = `${vh - heroH}px`; // column title lands on the hero's bottom edge
                 const brandSrc = document.querySelector('#globalNav .brand-text');
                 const titleSrc = col.querySelector('.column-title');
                 const heroSrc = document.querySelector('.hero-overlay');

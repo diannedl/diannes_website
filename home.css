@@ -800,6 +800,8 @@ body {
     z-index: 9500;
     overflow: hidden;
     pointer-events: none;
+    /* The case study's page colour shows under the photo where its hero is shorter than the screen */
+    background-color: var(--cream);
 }
 
 .cs-expand img {
@@ -810,7 +812,10 @@ body {
 
 .cs-expand-shade {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%; /* set to the hero's height by the script */
     /* Same shading as the case study hero (case-study.css, .cs-hero-image::after) */
     background: linear-gradient(
         to bottom,
