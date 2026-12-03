@@ -86,8 +86,9 @@ a {
     padding-inline: var(--col-pad-x);
 }
 
-/* ─── Back arrow: fixed in column 1's top corner, to the left of the name on the hero. Cream over
-   the photo, dark gray once the photo has scrolled away (.is-past-hero, set by the page script). ─── */
+/* ─── Back arrow: fixed in column 1's top corner. Hidden while the photo is on screen (the hero has
+   its own arrow, in a row with the name); appears once the photo has scrolled away (.is-past-hero,
+   set by the page script). ─── */
 .cs-back {
     position: fixed;
     top: var(--col-pad-y);
@@ -99,13 +100,17 @@ a {
     width: var(--arrow-size);
     height: var(--arrow-size);
     font-size: var(--arrow-size);
-    color: var(--cream);
+    color: var(--dark-gray);
     text-decoration: none;
-    transition: color 0.4s var(--ease), transform 0.4s var(--ease);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s, transform 0.4s var(--ease);
 }
 
 .cs-back.is-past-hero {
-    color: var(--dark-gray);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s var(--ease), visibility 0s, transform 0.4s var(--ease);
 }
 
 .cs-back:hover,
@@ -117,12 +122,10 @@ a {
     display: block;
     width: 1em;
     height: 1em;
-    /* Slides in from the left as the name settles to its right */
-    animation: cs-arrow-in 0.8s var(--ease) 0.1s both;
 }
 
 /* Waiting for the font (see the script in the page head): hold every slide-in at its start */
-.cs-loading .cs-back-icon,
+.cs-loading .cs-hero-arrow,
 .cs-loading .cs-hero-brand,
 .cs-loading .cs-hero-label,
 .cs-loading .cs-hero-tags {
@@ -198,9 +201,29 @@ a {
 
 .cs-hero-brand {
     top: var(--col-pad-y);
-    left: calc(var(--col-pad-x) + var(--arrow-size) + var(--arrow-gap)); /* room for the back arrow */
+    left: var(--col-pad-x);
+    display: flex;
+    align-items: center;
+    gap: var(--arrow-gap);
     letter-spacing: -0.01em;
     text-decoration: none;
+}
+
+/* The hero's back arrow sits in the same row as the name, so the two always line up. The name
+   still starts where the homepage's click animation puts it (arrow + gap in from the edge). */
+.cs-hero-arrow {
+    display: block;
+    flex: none;
+    width: var(--arrow-size);
+    height: var(--arrow-size);
+    transition: transform 0.4s var(--ease);
+    /* Slides in from the left as the name settles to its right */
+    animation: cs-arrow-in 0.8s var(--ease) 0.1s both;
+}
+
+.cs-hero-brand:hover .cs-hero-arrow,
+.cs-hero-brand:focus-visible .cs-hero-arrow {
+    translate: -3px 0;
 }
 
 .cs-hero-label {
@@ -290,7 +313,8 @@ a {
     margin-top: 0.2rem;
 }
 
-/* ─── Sections: title in column 1, text across columns 2–3, images across columns 2–4 ─── */
+/* ─── Sections: title in column 1, everything else (text and images) in columns 2–3. Column 4
+   stays empty from here down. ─── */
 .cs-section {
     padding-top: var(--col-pad-y);
     padding-bottom: calc(var(--col-pad-y) * 3);
@@ -314,17 +338,10 @@ a {
 }
 
 .cs-content {
-    grid-column: 2 / 5;
+    grid-column: 2 / 4;
     display: flex;
     flex-direction: column;
     gap: 1.75rem;
-    /* Text measure: two of the three columns this spans */
-    --measure: calc((100% - var(--col-pad-x) * 2) * 2 / 3 + var(--col-pad-x) * 2);
-}
-
-.cs-content > :not(.cs-image-content):not(.cs-image-row):not(.cs-stats-grid),
-.cs-content li > div > :not(.cs-image-content):not(.cs-image-row) {
-    max-width: var(--measure);
 }
 
 .cs-content h3 {
@@ -512,7 +529,7 @@ a {
 }
 
 .cs-next-title {
-    grid-column: 2 / 5;
+    grid-column: 2 / 4;
     font-size: clamp(2.6rem, 6vw, 6.5rem);
     font-weight: 400;
     line-height: 1;
@@ -522,7 +539,7 @@ a {
 }
 
 .cs-next-text {
-    grid-column: 2 / 5;
+    grid-column: 2 / 4;
     margin-top: clamp(18px, 2.6vh, 30px);
     max-width: 40em;
     color: var(--muted-gray);
@@ -584,12 +601,6 @@ a {
         border: 1px solid rgba(30, 30, 28, 0.22);
         border-radius: 50%;
         background-color: var(--cream);
-        opacity: 0;
-        transition: opacity 0.4s var(--ease);
-    }
-
-    .cs-back.is-past-hero::before {
-        opacity: 1;
     }
 
     .cs-label,
@@ -606,9 +617,13 @@ a {
         top: 20px;
     }
 
-    /* The name slides in from the left together with the back arrow (same motion and timing) */
+    /* The arrow and name slide in from the left as one row */
     .cs-hero-brand {
         animation: cs-arrow-in 0.8s var(--ease) 0.1s both;
+    }
+
+    .cs-hero-arrow {
+        animation: none;
     }
 
     /* Tags go bottom-left, under the title, and slide in from the left */
@@ -688,7 +703,7 @@ a {
         transition: none;
     }
 
-    .cs-back-icon,
+    .cs-hero-arrow,
     .cs-hero-brand,
     .cs-hero-label,
     .cs-hero-tags {
