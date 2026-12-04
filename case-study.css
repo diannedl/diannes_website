@@ -766,8 +766,21 @@ a {
     }
 }
 
+/* The photo runs edge to edge, with no dividers above or below it */
+.ab-photo {
+    padding-top: 0;
+    padding-bottom: calc(var(--col-pad-y) * 3);
+    padding-inline: 0;
+    border-top: none;
+}
+
+.ab-contact {
+    padding-top: 0;
+    border-top: none;
+}
+
 .ab-image {
-    grid-column: 2 / 4;
+    grid-column: 1 / -1;
     aspect-ratio: 7 / 4;
     overflow: hidden;
     background-color: var(--placeholder);
@@ -826,9 +839,12 @@ a {
     }
 
     .ab-text,
-    .ab-image,
     .ab-contact-body {
         grid-column: 1;
+    }
+
+    .ab-photo {
+        padding-bottom: 56px;
     }
 
     .ab-text {
