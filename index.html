@@ -136,6 +136,9 @@
             const root = document.documentElement;
             if (!root.classList.contains('intro')) return;
 
+            // The headline's closing phrase rises in as symbols, then decodes letter by letter into the words
+            const SCRAMBLE_WORDS = ['promote', 'joy', 'and', 'minimize', 'stress'];
+
             // Wrap each word in a mask so it can rise into view
             const splitWords = (el) => {
                 let i = 0;
@@ -154,8 +157,13 @@
                             word.className = 'intro-word';
                             const inner = document.createElement('span');
                             inner.className = 'intro-word-inner';
-                            inner.style.setProperty('--i', i++);
+                            inner.style.setProperty('--i', i);
                             inner.textContent = part;
+                            if (el.matches('.hero-headline') && SCRAMBLE_WORDS.includes(part.replace(/\W/g, '').toLowerCase())) {
+                                inner.dataset.scramble = part;
+                                inner.dataset.i = i;
+                            }
+                            i++;
                             word.appendChild(inner);
                             frag.appendChild(word);
                         });
@@ -165,6 +173,8 @@
                 walk(el);
             };
 
+            // The real headline for screen readers, while its words are scrambled
+            document.querySelectorAll('h1.hero-headline').forEach((h) => h.setAttribute('aria-label', h.textContent.trim()));
             document.querySelectorAll('.hero-headline, .column-title').forEach(splitWords);
             document.querySelectorAll('.grid-column').forEach((col, idx) => col.style.setProperty('--col', idx));
 
@@ -186,8 +196,49 @@
                 setTimeout(finish, IMAGES_DURATION);
             };
 
+            // Scramble: the words cycle through symbols while they rise, then settle left to right.
+            // All copies of the headline (incl. the cursor's mirror, cloned later) are updated together.
+            const SCRAMBLE_CHARS = '#$&*+=?/<>!0123456789';
+            const RISE_DELAY = (i) => 180 + i * 32;  // matches the headline's CSS transition delay
+            const SETTLE_AFTER_RISE = 520;           // ms after a word starts rising before it decodes
+            const LETTER_STEP = 60;                  // ms between letters settling
+            const TICK = 55;                         // ms between symbol changes
+            const scramble = () => {
+                const all = () => document.querySelectorAll('.hero-headline [data-scramble]');
+                // Fix each word's width at its real size, so the symbols don't reflow the headline
+                all().forEach((el) => {
+                    const w = el.getBoundingClientRect().width;
+                    if (w) el.style.width = `${w}px`;
+                });
+                const start = performance.now();
+                const randomChar = () => SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+                const tick = () => {
+                    const t = performance.now() - start;
+                    let done = true;
+                    // Same symbols for every copy of a word
+                    const frames = {};
+                    all().forEach((el) => {
+                        const word = el.dataset.scramble;
+                        const key = el.dataset.i;
+                        if (!frames[key]) {
+                            const settleAt = RISE_DELAY(+key) + SETTLE_AFTER_RISE;
+                            frames[key] = Array.from(word, (ch, n) =>
+                                (!/[a-z]/i.test(ch) || t >= settleAt + n * LETTER_STEP) ? ch : randomChar()
+                            ).join('');
+                        }
+                        el.textContent = frames[key];
+                        if (frames[key] !== word) done = false;
+                    });
+                    if (!done) return setTimeout(tick, TICK);
+                    all().forEach((el) => { el.style.width = ''; });
+                };
+                tick();
+            };
+
             requestAnimationFrame(() => requestAnimationFrame(() => {
                 root.classList.add('intro-play');
+                // Measure the real word widths once the font is in (words are still hidden below their masks)
+                Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(scramble);
                 const started = performance.now();
                 const goWhenReady = () => {
                     const wait = Math.max(0, START_IMAGES_AFTER - (performance.now() - started));
