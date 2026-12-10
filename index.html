@@ -542,11 +542,21 @@
         // Clones each .column-bg into a halftone layer underneath, so the cropping CSS applies to both.
         // Fires a 'halftone:ready' event on document once the first render has finished (or given up).
         document.addEventListener('DOMContentLoaded', () => {
-            const DOT_PITCH = 4;        // on-screen distance between dot centres, in CSS px
-            const ANGLE = Math.PI / 4;  // classic 45° screen
+            const CELL = 1.5;           // size of one dither pixel, in CSS px
             const INK = '30, 30, 28';   // --dark-gray
             const INK_ALPHA = 0.7;      // softer ink keeps dark text readable on top
-            const OVERSAMPLE = 2;       // photo samples per dot, each way (smoother tones and edges)
+            // 8×8 Bayer matrix: ordered dithering, so mid tones become a checkerboard / crosshatch
+            // and darker tones fill in with denser ink pixels (like a 1-bit screen)
+            const BAYER = [
+                 0, 32,  8, 40,  2, 34, 10, 42,
+                48, 16, 56, 24, 50, 18, 58, 26,
+                12, 44,  4, 36, 14, 46,  6, 38,
+                60, 28, 52, 20, 62, 30, 54, 22,
+                 3, 35, 11, 43,  1, 33,  9, 41,
+                51, 19, 59, 27, 49, 17, 57, 25,
+                15, 47,  7, 39, 13, 45,  5, 37,
+                63, 31, 55, 23, 61, 29, 53, 21,
+            ];
             const LEVELS_CLIP = 0.01;   // share of darkest / lightest samples clipped when stretching tones
             const SHARPEN = 0.8;        // unsharp-mask strength, so outlines and UI details read
             const GAMMA = 1.15;         // > 1 opens up the light tones (screens, highlights)
@@ -670,12 +680,12 @@
                 if (entry.sizeKey === sizeKey) return;
                 entry.sizeKey = sizeKey;
 
-                // Match the object-fit: cover scale, so dots land at DOT_PITCH on screen
+                // Match the object-fit: cover scale, so dither pixels land at CELL on screen
                 const coverScale = Math.max(box.width / source.naturalWidth, box.height / source.naturalHeight);
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 const outW = Math.round(source.naturalWidth * coverScale * dpr);
                 const outH = Math.round(source.naturalHeight * coverScale * dpr);
-                const pitch = DOT_PITCH * dpr;
+                const cell = Math.max(1, Math.round(CELL * dpr)); // whole device px, so edges stay crisp
 
                 // Where the drawn image sits vertically, so dot rows can be mapped to column height
                 const drawH = source.naturalHeight * coverScale;
@@ -690,22 +700,34 @@
                     return 1 - MID_DARKEN * Math.exp(-(rel * rel) / (2 * MID_SPREAD * MID_SPREAD));
                 };
 
-                // Luminance sample, a few pixels per dot
-                const sw = Math.max(1, Math.round((outW / pitch) * OVERSAMPLE));
-                const sh = Math.max(1, Math.round((outH / pitch) * OVERSAMPLE));
+                // Luminance sample, one per dither pixel
+                const sw = Math.max(1, Math.ceil(outW / cell));
+                const sh = Math.max(1, Math.ceil(outH / cell));
                 const data = await samplePixels(source, sw, sh);
                 const lumGrid = toneMap(data, sw, sh);
-                // Bilinear read of the tone-mapped grid at an output pixel
-                const lumAt = (x, y) => {
-                    const fx = Math.min(sw - 1, Math.max(0, (x / outW) * sw - 0.5));
-                    const fy = Math.min(sh - 1, Math.max(0, (y / outH) * sh - 0.5));
-                    const x0 = Math.floor(fx), y0 = Math.floor(fy);
-                    const x1 = Math.min(sw - 1, x0 + 1), y1 = Math.min(sh - 1, y0 + 1);
-                    const tx = fx - x0, ty = fy - y0;
-                    const top = lumGrid[y0 * sw + x0] * (1 - tx) + lumGrid[y0 * sw + x1] * tx;
-                    const bottom = lumGrid[y1 * sw + x0] * (1 - tx) + lumGrid[y1 * sw + x1] * tx;
-                    return top * (1 - ty) + bottom * ty;
-                };
+
+                // Dither at one canvas pixel per cell, then scale up without smoothing
+                const small = document.createElement('canvas');
+                small.width = sw;
+                small.height = sh;
+                const sctx = small.getContext('2d');
+                const pixels = sctx.createImageData(sw, sh);
+                const [ir, ig, ib] = INK.split(',').map(Number);
+                const alpha = Math.round(INK_ALPHA * 255);
+                for (let y = 0; y < sh; y++) {
+                    const shade = midShade((y + 0.5) * cell);
+                    for (let x = 0; x < sw; x++) {
+                        const lum = shade * lumGrid[y * sw + x];
+                        const threshold = (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
+                        if (lum >= threshold) continue;
+                        const k = (y * sw + x) * 4;
+                        pixels.data[k] = ir;
+                        pixels.data[k + 1] = ig;
+                        pixels.data[k + 2] = ib;
+                        pixels.data[k + 3] = alpha;
+                    }
+                }
+                sctx.putImageData(pixels, 0, 0);
 
                 const out = document.createElement('canvas');
                 out.width = outW;
@@ -713,30 +735,8 @@
                 const ctx = out.getContext('2d');
                 ctx.fillStyle = PAPER;
                 ctx.fillRect(0, 0, outW, outH);
-                ctx.fillStyle = `rgba(${INK}, ${INK_ALPHA})`;
-
-                const cos = Math.cos(ANGLE);
-                const sin = Math.sin(ANGLE);
-                const cx = outW / 2;
-                const cy = outH / 2;
-                const reach = Math.hypot(outW, outH) / 2;
-                const maxR = pitch * 0.6;
-
-                ctx.beginPath();
-                for (let gy = -reach; gy <= reach; gy += pitch) {
-                    for (let gx = -reach; gx <= reach; gx += pitch) {
-                        const x = cx + gx * cos - gy * sin;
-                        const y = cy + gx * sin + gy * cos;
-                        if (x < -pitch || y < -pitch || x > outW + pitch || y > outH + pitch) continue;
-
-                        const lum = midShade(y) * lumAt(x, y);
-                        const r = maxR * Math.sqrt(1 - lum);
-                        if (r < 0.25 * dpr) continue;
-                        ctx.moveTo(x + r, y);
-                        ctx.arc(x, y, r, 0, Math.PI * 2);
-                    }
-                }
-                ctx.fill();
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(small, 0, 0, sw * cell, sh * cell);
 
                 const blob = await new Promise((resolve) => out.toBlob(resolve));
                 if (!blob) throw new Error('Halftone could not be encoded');

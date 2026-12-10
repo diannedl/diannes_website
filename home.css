@@ -226,6 +226,7 @@ body {
 
 .column-bg--halftone img {
     transform: scale(1);
+    image-rendering: pixelated; /* keep the dither pixels crisp */
 }
 
 /* Fallback when the halftone can't be generated (e.g. opened via file://) */
