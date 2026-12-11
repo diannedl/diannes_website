@@ -4,12 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#58181F" media="(max-width: 960px)">
     <title>Dianne De Leon - Product Designer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=34">
+    <link rel="stylesheet" href="home.css?v=35">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -51,7 +50,8 @@
                 </a>
             </div>
             <div class="global-nav-right">
-                <nav class="contact-nav nav-about" aria-label="About">
+                <nav class="contact-nav nav-about" aria-label="Site">
+                    <a href="#work" class="contact-link"><span class="link-text" data-text="Work">Work</span></a>
                     <a href="about.html" class="contact-link"><span class="link-text" data-text="About">About</span></a>
                 </nav>
             </div>
@@ -68,7 +68,7 @@
         </section>
 
         <!-- Column 1: Nibblet -->
-        <section class="grid-column" data-column="1">
+        <section class="grid-column" data-column="1" id="work">
             <div class="column-bg">
                 <img src="Images/web/Nibblet.jpeg" alt="Nibblet - Recipe Saver" loading="eager" decoding="async">
             </div>

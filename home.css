@@ -5,6 +5,7 @@
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
     --cherry: #58181F; /* deep cherry / burgundy accent */
+    --mobile-nav-h: 45px; /* height of the fixed cherry header on phones */
     --col-pad-x: clamp(20px, 2.2vw, 36px);
     --col-pad-y: clamp(24px, 3vh, 40px);
     --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
@@ -666,8 +667,28 @@ body {
         min-height: auto;
     }
 
+    /* The cherry header stays fixed at the top; the grid starts below it */
+    .editorial-grid {
+        padding-top: var(--mobile-nav-h);
+    }
+
+    /* "Work" in the header scrolls to the first project, just below the header */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    #work {
+        scroll-margin-top: var(--mobile-nav-h);
+    }
+
     .global-nav {
-        position: static;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--mobile-nav-h);
+        box-sizing: border-box;
+        z-index: 50;
         width: 100%;
         order: -2;
         display: flex;
@@ -678,17 +699,6 @@ body {
         padding: 12px 24px;
         border-bottom: 0;
         background-color: var(--cherry); /* the accent bar at the top of the page */
-    }
-
-    /* The page itself is cherry on its top half (cream below) and all content sits on the
-       cream grid, so cherry only shows in the header. Browsers that tint their toolbar from the page colour (Safari's glass
-       address bar on iPhone) then match the header. */
-    html {
-        background: var(--cream) linear-gradient(to bottom, var(--cherry) 50%, var(--cream) 50%) no-repeat;
-    }
-
-    body {
-        background: transparent;
     }
 
     .global-nav-left,
@@ -727,7 +737,7 @@ body {
     .site-footer {
         display: flex;
         justify-content: flex-end;
-        padding: 40px 24px; /* 50% taller than with the image sections' 24px */
+        padding: 27px 24px 53px; /* top padding half the bottom; same overall height as before */
     }
 
     .site-footer .contact-nav {
