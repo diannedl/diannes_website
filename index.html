@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=54">
+    <link rel="stylesheet" href="home.css?v=69">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -498,11 +498,14 @@
             const isIntroRunning = () => document.documentElement.classList.contains('intro');
 
             // Phones/tablets have no hover: the photo scrolled into focus gets the full-colour treatment.
-            // A photo takes focus once its centre rises above FOCUS_LINE (fraction of the screen height,
-            // from the top: inside the top two-thirds, a little before the middle). The lowest such photo
-            // wins, so focus passes from one to the next and only one photo is ever in colour.
+            // Scrolling down, a photo takes focus once its centre rises above FOCUS_LINE (fraction of the
+            // screen height, from the top: a little below the middle); the lowest such photo wins. Scrolling
+            // up mirrors this, so focus only moves on once the current photo has left the middle either way.
+            // Only one photo is ever in colour.
             const FOCUS_LINE = 0.62;
             let scrollFocusCol = null;
+            let lastFocusScrollY = window.scrollY;
+            let scrollingUp = false;
 
             const syncActiveColumn = () => {
                 const pointerCol = isDesktop() ? (hoveredNavCol || hoveredGridCol) : scrollFocusCol;
@@ -521,11 +524,27 @@
             const updateScrollFocus = () => {
                 let next = null;
                 if (!isDesktop()) {
-                    const line = window.innerHeight * FOCUS_LINE;
-                    columns.forEach((col) => {
+                    const h = window.innerHeight;
+                    const centre = (col) => {
                         const rect = col.getBoundingClientRect();
-                        if (rect.top + rect.height / 2 <= line) next = col;
-                    });
+                        return rect.top + rect.height / 2;
+                    };
+                    const y = window.scrollY;
+                    if (y !== lastFocusScrollY) scrollingUp = y < lastFocusScrollY;
+                    lastFocusScrollY = y;
+                    if (scrollingUp) {
+                        // Scrolling up, mirrored: the photo above takes focus once its centre comes down
+                        // past (1 - FOCUS_LINE), so the current one keeps it until it has left the middle
+                        // (focus only ever moves up while scrolling up)
+                        let i = columns.indexOf(scrollFocusCol);
+                        while (i > 0 && centre(columns[i - 1]) >= h * (1 - FOCUS_LINE)) i--;
+                        next = i >= 0 ? columns[i] : null;
+                        if (i === 0 && centre(next) > h * FOCUS_LINE) next = null; // back under the headline
+                    } else {
+                        columns.forEach((col) => {
+                            if (centre(col) <= h * FOCUS_LINE) next = col;
+                        });
+                    }
                     // The last photo may never climb past the line on a short screen: give it focus at the bottom
                     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
                     if (atBottom) next = columns[columns.length - 1];
