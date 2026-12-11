@@ -416,7 +416,7 @@ body {
 .hero-headline {
     font-size: clamp(1.48rem, 2.24vw, 2.6rem);
     font-weight: 500;
-    line-height: 1.32;
+    line-height: 1.19; /* about 10% tighter than 1.32 */
     letter-spacing: -0.022em; /* 10% tighter than -0.02em */
     text-transform: uppercase;
     color: var(--dark-gray);
