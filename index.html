@@ -622,7 +622,7 @@
         // Clones each .column-bg into a halftone layer underneath, so the cropping CSS applies to both.
         // Fires a 'halftone:ready' event on document once the first render has finished (or given up).
         document.addEventListener('DOMContentLoaded', () => {
-            const CELL = 1.25;          // size of one dither pixel, in CSS px (rounded to whole device px: 3 on retina)
+            const CELL = 1;             // size of one dither pixel, in CSS px (2 device px on retina)
             const INK = '30, 30, 28';   // --dark-gray
             const INK_ALPHA = 0.82;     // near-solid ink for crisper dots (the cream fades keep text readable)
             // 8×8 Bayer matrix: ordered dithering, so mid tones become a checkerboard / crosshatch
@@ -771,7 +771,8 @@
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 const outW = Math.round(source.naturalWidth * coverScale * dpr);
                 const outH = Math.round(source.naturalHeight * coverScale * dpr);
-                const cell = Math.max(1, Math.round(CELL * dpr)); // whole device px, so edges stay crisp
+                // Device px per dither pixel: always a whole number, so every dot is the same size
+                const cell = Math.max(1, Math.round(CELL * dpr));
 
                 // Where the drawn image sits vertically, so dot rows can be mapped to column height
                 const drawH = source.naturalHeight * coverScale;
