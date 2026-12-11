@@ -9,6 +9,11 @@
     --divider: #DFDBD2;
     --placeholder: #ECE8E0;
     --cherry: #581824; /* accent, as on the homepage */
+    /* Silvery chrome for the phone header: a bright top, a darker band through the middle like a
+       reflected horizon, and a soft diagonal sheen */
+    --chrome:
+        linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.45) 48%, rgba(255, 255, 255, 0) 66%),
+        linear-gradient(180deg, #F8F8F9 0%, #E1E3E6 34%, #B8BBC1 52%, #CDD0D4 68%, #EEEFF1 100%);
     --mobile-nav-h: 48px; /* the About page's cherry header on phones (same as the homepage's) */
     /* Spacing follows a 4/8 px grid (same column padding as the homepage) */
     --col-pad-x: 32px;
@@ -851,8 +856,14 @@ a {
     }
 }
 
-/* Phones: the homepage's cherry header, fixed at the top, in place of the arrow row */
+/* Phones: the homepage's header, fixed at the top, in place of the arrow row */
 .ab-mnav {
+    display: none;
+}
+
+/* Photo caption and the Connect title: phones only */
+.ab-caption,
+.ab-connect-title {
     display: none;
 }
 
@@ -885,8 +896,9 @@ a {
         justify-content: space-between;
         align-items: center;
         padding: 12px 24px;
-        background-color: var(--cherry);
-        color: var(--cream);
+        background: var(--chrome);
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        color: var(--cherry);
         font-family: 'Geist Mono', 'Geist', monospace;
         font-size: var(--meta-size);
         line-height: 1.3;
@@ -924,7 +936,24 @@ a {
     }
 
     .ab-photo {
-        padding-bottom: 56px;
+        padding-bottom: 16px; /* the caption sits 8px under the photo, 16px above Connect */
+        row-gap: 8px;
+    }
+
+    .ab-caption {
+        display: block;
+        grid-column: 1;
+        margin: 0;
+        padding: 0 var(--col-pad-x);
+        font-size: 0.8125rem;
+        font-style: italic;
+        line-height: 1.4;
+        color: var(--muted-gray);
+    }
+
+    .ab-connect-title {
+        display: block;
+        margin: 0 0 -8px; /* 20px to the text below, as under the About title */
     }
 
     .ab-contact {

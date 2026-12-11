@@ -5,6 +5,11 @@
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
     --cherry: #581824; /* deep cherry / burgundy accent */
+    /* Silvery chrome for the phone header: a bright top, a darker band through the middle like a
+       reflected horizon, and a soft diagonal sheen */
+    --chrome:
+        linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.45) 48%, rgba(255, 255, 255, 0) 66%),
+        linear-gradient(180deg, #F8F8F9 0%, #E1E3E6 34%, #B8BBC1 52%, #CDD0D4 68%, #EEEFF1 100%);
     --mobile-nav-h: 48px; /* height of the fixed cherry header on phones */
     /* Spacing follows a 4/8 px grid */
     --col-pad-x: 32px;
@@ -712,7 +717,8 @@ body {
         gap: 12px 20px;
         padding: 12px 24px;
         border-bottom: 0;
-        background-color: var(--cherry); /* the accent bar at the top of the page */
+        background: var(--chrome); /* silvery chrome bar at the top of the page */
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .global-nav-left,
@@ -720,7 +726,7 @@ body {
         padding: 0;
     }
 
-    /* Cream text on the cherry bar (no cream halo: that's for the photos on wide screens) */
+    /* Cherry text on the chrome bar (no cream halo: that's for the photos on wide screens) */
     .global-nav .brand-name,
     .global-nav .contact-nav {
         text-shadow: none;
@@ -734,7 +740,7 @@ body {
     .global-nav.is-col4-active .contact-sep,
     .global-nav.is-col4-active .contact-link,
     .global-nav.is-col4-active .link-text {
-        color: var(--cream);
+        color: var(--cherry);
     }
 
     .contact-nav {
