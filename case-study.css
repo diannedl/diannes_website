@@ -9,11 +9,13 @@
     --divider: #DFDBD2;
     --placeholder: #ECE8E0;
     --cherry: #581824; /* accent, as on the homepage */
-    /* Silvery chrome for the phone header: a bright top, a darker band through the middle like a
-       reflected horizon, and a soft diagonal sheen */
+    /* Brushed stainless steel for the phone header, like a refrigerator door: fine vertical grain
+       (stretched noise), broad soft reflections across it, and a cool gray that darkens gently
+       toward the bottom */
     --chrome:
-        linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.45) 48%, rgba(255, 255, 255, 0) 66%),
-        linear-gradient(180deg, #F8F8F9 0%, #E1E3E6 34%, #B8BBC1 52%, #CDD0D4 68%, #EEEFF1 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85 0.008' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.2'/%3E%3C/svg%3E"),
+        linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.32) 22%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.24) 72%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(180deg, #E3E5E7 0%, #D2D5D8 50%, #C3C6CA 100%);
     --mobile-nav-h: 48px; /* the About page's cherry header on phones (same as the homepage's) */
     /* Spacing follows a 4/8 px grid (same column padding as the homepage) */
     --col-pad-x: 32px;
