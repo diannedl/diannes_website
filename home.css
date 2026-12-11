@@ -4,7 +4,7 @@
     --dark-gray: #1E1E1C;
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
-    --cherry: #58181F; /* deep cherry / burgundy accent */
+    --cherry: #581824; /* deep cherry / burgundy accent */
     --mobile-nav-h: 48px; /* height of the fixed cherry header on phones */
     /* Spacing follows a 4/8 px grid */
     --col-pad-x: 32px;
@@ -565,9 +565,16 @@ body {
     display: inline-block;
 }
 
+/* Until the script has wrapped their words in masks, the headline and column titles stay hidden,
+   so they can't flash in place before the load-in starts */
+.intro .hero-headline:not(.is-split),
+.intro .column-title:not(.is-split) {
+    visibility: hidden;
+}
+
 /* Headline rises word by word */
 .intro .hero-headline .intro-word-inner {
-    transform: translateY(110%);
+    transform: translateY(125%); /* fully below the mask, with no sliver of the letters showing */
 }
 
 .intro-play .hero-headline .intro-word-inner {
@@ -618,7 +625,7 @@ body {
 
 /* Column titles rise once their photo is mostly in */
 .intro .column-title .intro-word-inner {
-    transform: translateY(110%);
+    transform: translateY(125%); /* fully below the mask, with no sliver of the letters showing */
 }
 
 .intro-images .column-title .intro-word-inner {
