@@ -680,21 +680,12 @@ body {
         background-color: var(--cherry); /* the accent bar at the top of the page */
     }
 
-    /* iPhone Safari's glass toolbar takes its tint from a fixed bar at the top edge, not from
-       the (static) header, so a thin fixed cherry strip turns the area behind the address bar
-       and status bar cherry. Limited to iOS, which is the only browser that reads it. */
-    @supports (-webkit-touch-callout: none) {
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 8px;
-            background-color: var(--cherry);
-            z-index: 100;
-            pointer-events: none;
-        }
+    /* The page itself is cherry and all content sits on the cream grid, so cherry only shows
+       in the header. Browsers that tint their toolbar from the page colour (Safari's glass
+       address bar on iPhone) then match the header. */
+    html,
+    body {
+        background-color: var(--cherry);
     }
 
     .global-nav-left,
