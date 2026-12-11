@@ -724,6 +724,10 @@ body {
         border-bottom: 1px solid var(--divider);
     }
 
+    .hero-overlay .hero-subheader {
+        margin-top: 42px; /* double the desktop-derived gap (21px at phone heights) */
+    }
+
     .hero-clip {
         display: none;
     }
