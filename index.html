@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=25">
+    <link rel="stylesheet" href="home.css?v=27">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -641,6 +641,9 @@
             const SHARPEN = 0.7;        // broad unsharp mask (radius 2), so outlines read
             const SHARPEN_FINE = 0.9;   // fine unsharp mask (radius 1), so small details like UI text read
             const CONTRAST = 0.3;       // S-curve after levels: separates shadows from highlights (0 = none)
+            const FLATTEN = 0.06;       // tone differences smaller than this are smoothed away, so near-flat
+                                        // areas (a plain screen colour) don't break into busy dot patterns
+            const TONE_STEPS = 24;      // tones snap to this many levels, so a flat area gets one clean pattern
             const GAMMA = 1.15;         // > 1 opens up the light tones (screens, highlights)
             const PAPER = '#FAF8F4';    // --cream
             const MID_DARKEN = 0.14;    // how much darker the vertical centre of each column gets
@@ -733,10 +736,21 @@
                     }
                     return dst;
                 };
+                // Surface blur first: small variations (photo grain, JPEG noise, faint gradients) are
+                // smoothed out, while real edges, which differ by more than FLATTEN, are kept
+                const local = blur(blur(lum, true, 2), false, 2);
+                for (let i = 0; i < n; i++) {
+                    if (Math.abs(lum[i] - local[i]) < FLATTEN) lum[i] = local[i];
+                }
+                // Then sharpen, with a threshold (as in Photoshop's Unsharp Mask) so only edges are
+                // boosted, never the leftover texture of flat areas
                 const soft = blur(blur(lum, true, 2), false, 2);
                 const fine = blur(blur(lum, true, 1), false, 1);
                 for (let i = 0; i < n; i++) {
-                    lum[i] += SHARPEN * (lum[i] - soft[i]) + SHARPEN_FINE * (lum[i] - fine[i]);
+                    const broad = lum[i] - soft[i];
+                    const small = lum[i] - fine[i];
+                    lum[i] += (Math.abs(broad) > FLATTEN ? SHARPEN * broad : 0)
+                        + (Math.abs(small) > FLATTEN ? SHARPEN_FINE * small : 0);
                 }
 
                 // Levels: map the 1st..99th percentile onto 0..1
@@ -747,7 +761,8 @@
                 for (let i = 0; i < n; i++) {
                     const v = Math.pow(Math.min(1, Math.max(0, (lum[i] - lo) / span)), 1 / GAMMA);
                     // S-curve (smoothstep blend): darker shadows, cleaner highlights, same mid-point
-                    lum[i] = v + CONTRAST * (v * v * (3 - 2 * v) - v);
+                    const curved = v + CONTRAST * (v * v * (3 - 2 * v) - v);
+                    lum[i] = Math.round(curved * TONE_STEPS) / TONE_STEPS;
                 }
                 return lum;
             };
