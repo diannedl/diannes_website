@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=20">
+    <link rel="stylesheet" href="case-study.css?v=26">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -89,7 +89,7 @@
                     they might have. So I hit the internet to do some research.</p>
 
                 <h4 class="cs-subhead">Secondary research</h4>
-                <p style="margin-top: -1rem;">I came across the 2023 Global Driver Survey by Parkopedia conducted by
+                <p>I came across the 2023 Global Driver Survey by Parkopedia conducted by
                     Borderless Access. The survey was completed in May 2023 and included 2,010 respondents from the USA.
                     It was a great start to learning about drivers' attitudes towards parking.</p>
 
@@ -123,17 +123,13 @@
                     parking site.</p>
 
                 <h4 class="cs-subhead">Top 3 parking concerns for American drivers*</h4>
-                <ul
-                    style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-main);">
-                    <li style="display: flex; gap: 0.5rem; align-items: center;"><i class="iconoir-map"
-                            style="font-size: 1.25rem; color: var(--accent-color);"></i> Availability of spots</li>
-                    <li style="display: flex; gap: 0.5rem; align-items: center;"><i class="iconoir-walking"
-                            style="font-size: 1.25rem; color: var(--accent-color);"></i> Distance from destination</li>
-                    <li style="display: flex; gap: 0.5rem; align-items: center;"><i class="iconoir-label"
-                            style="font-size: 1.25rem; color: var(--accent-color);"></i> Cost</li>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-map" aria-hidden="true"></i> Availability of spots</li>
+                    <li><i class="iconoir-walking" aria-hidden="true"></i> Distance from destination</li>
+                    <li><i class="iconoir-label" aria-hidden="true"></i> Cost</li>
                 </ul>
-                <p style="font-size: 0.875rem;"><em>* based on driver survey results and interviews with 5 drivers in
-                        urban cities</em></p>
+                <p class="cs-note">* based on driver survey results and interviews with 5 drivers in
+                        urban cities</p>
             </div>
         </section>
 
@@ -165,46 +161,38 @@
                     - 50, from various urban cities.</p>
 
                 <h4 class="cs-subhead">Drivers' preferences</h4>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-wallet"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-wallet" aria-hidden="true"></i>
                         <div><strong>Typically willing to pay up to $8/hr for parking:</strong> This varies slightly
                             with the cost of living in their cities.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-walking"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-walking" aria-hidden="true"></i>
                         <div><strong>Prefer to park within a 10 minute walk from their destination:</strong> Proximity
                             matters, but they're willing to walk a reasonable distance if parking is easier or cheaper.
                         </div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-clock"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-clock" aria-hidden="true"></i>
                         <div><strong>Tolerant of circling for up to 15 minutes to find parking:</strong> Beyond that,
                             frustration sets in and they may abandon the area entirely.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-parking"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-parking" aria-hidden="true"></i>
                         <div><strong>Prefer garages and lots:</strong> The type of parking appears to be a common
                             concern. Drivers don't like street parking.</div>
                     </li>
                 </ul>
 
                 <h4 class="cs-subhead">Outcomes of bad experiences</h4>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-calendar"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-calendar" aria-hidden="true"></i>
                         <div><strong>Drivers feel most frustrated about parking when it causes them to miss
                                 appointments.</strong> A lack of information available online means they can't predict
                             the parking situation.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i
-                            class="iconoir-warning-triangle"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-warning-triangle" aria-hidden="true"></i>
                         <div><strong>Drivers will actively avoid an area if they've had bad experiences parking
                                 there.</strong> One participant stated, "I avoid Ktown LA like the plague."</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-phone"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-phone" aria-hidden="true"></i>
                         <div><strong>Drivers try to find parking in advance using GPS apps.</strong> To avoid troubles,
                             they do this about half of the time when going somewhere new.</div>
                     </li>
@@ -222,15 +210,13 @@
                 <p>Because of these issues, none of these apps are viable solutions to our problem.</p>
 
                 <h4 class="cs-subhead">Top insights</h4>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-map"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-map" aria-hidden="true"></i>
                         <div><strong>Navigation apps like Google Maps and Apple Maps are easy to use but lack specific
                                 parking information.</strong> Drivers are very familiar with these apps, but parking
                             locations are hardly listed on them.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-view-grid"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-view-grid" aria-hidden="true"></i>
                         <div><strong>Parking apps like ParkWhiz and Parkopedia are either confusing or
                                 expensive.</strong> Many are biased towards expensive parking options due to business
                             partnerships that allow users to book parking in advance, but drivers don't usually have a
@@ -280,9 +266,8 @@
                     validated in the second round.</p>
 
                 <h4 class="cs-subhead">Top insights</h4>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-gps"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-gps" aria-hidden="true"></i>
                         <div><strong>The app should adapt to the users' context whenever possible.</strong> All
                             participants stated that they wanted to know the distance from nearby parking locations to
                             their destination. Upon discussing further, I realized that they cared more to know how long
@@ -292,16 +277,14 @@
                 </ul>
                 <p class="cs-quote">I think a button like that could save me in an emergency, like when I've driven to a
                     full parking lot and need another option quick. <br>— Jude, a driver in San Diego</p>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-app-window"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-app-window" aria-hidden="true"></i>
                         <div><strong>Visual hierarchy is incredibly necessary in a text-heavy app.</strong> Some
                             participants had difficulty scanning for important information. It took one participant over
                             20 seconds to find the parking spot availability when it was at the top of the details
                             screen.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-filter-list"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-filter-list" aria-hidden="true"></i>
                         <div><strong>Users' needs can change depending on the occasion, so they require various parking
                                 options — and ways to filter and sort them.</strong> For example, one participant
                             mentioned that they sometimes require overnight parking when visiting family in a downtown
@@ -317,29 +300,25 @@
             <div class="cs-content">
                 <h3>If I were to continue working on this…</h3>
                 <p>There would be a lot to do from a product & design POV.</p>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-user-plus"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-user-plus" aria-hidden="true"></i>
                         <div><strong>Consider how the app looks and feels from a contributor's POV.</strong> What does
                             it look like when a user suggests an edit (and how do we evaluate edits)? Is there a way to
                             incentivize people to contribute? Further testing and designing is necessary to round out
                             the app experience.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-flask"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-flask" aria-hidden="true"></i>
                         <div><strong>Test the Park Now button in-context.</strong> In order to measure the effectiveness
                             of the Park Now button, we would need to test it with drivers in scenarios where they are
                             most likely to use it. That way, we can diagnose any issues and make improvements.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-cpu"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-cpu" aria-hidden="true"></i>
                         <div><strong>Explore an AI-powered voice feature to help with instant parking.</strong> For
                             example, a user could ask “Give me the nearest parking garage that costs less than $10 per
                             hour.” Users would be able to quickly filter and find parking — which would be especially
                             helpful on the road.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-graph-up"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-graph-up" aria-hidden="true"></i>
                         <div><strong>Strategies to increase user engagement and encourage “buzz” should be thoughtfully
                                 planned and executed.</strong> The app benefits from network economies since most of the
                             information is user-contributed. Growing the userbase is extremely important.</div>
@@ -493,6 +472,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.cs-section').forEach((section) => sectionObserver.observe(section));
     </script>
+    <script src="cursor.js"></script>
 </body>
 
 </html>

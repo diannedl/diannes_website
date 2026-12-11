@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=20">
+    <link rel="stylesheet" href="case-study.css?v=26">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -90,8 +90,7 @@
                     interviews and collected insights.</p>
 
                 <h4 class="cs-subhead">Preliminary interviews</h4>
-                <ul
-                    style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-subtle); list-style-type: disc; margin-bottom: 1.5rem;">
+                <ul>
                     <li>6 participants</li>
                     <li>23 - 30 years old</li>
                     <li>Employed</li>
@@ -99,36 +98,33 @@
                 </ul>
 
                 <h4 class="cs-subhead">Insights</h4>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1.25rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
-                        <i class="iconoir-map"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li>
+                        <i class="iconoir-map" aria-hidden="true"></i>
                         <div>
-                            <span style="color: var(--text-muted); font-weight: 600;">People commonly use Google Maps to
+                            <span>People commonly use Google Maps to
                                 save places they're interested in visiting, but rarely make specific plans to go.</span>
-                            <span style="color: var(--text-main);"> They find these places on social media or by
+                            <span> They find these places on social media or by
                                 friends' recommendations.</span>
                         </div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
-                        <i class="iconoir-filter-list"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li>
+                        <i class="iconoir-filter-list" aria-hidden="true"></i>
                         <div>
-                            <span style="color: var(--text-muted); font-weight: 600;">Lists of saved places can be so
+                            <span>Lists of saved places can be so
                                 large that it becomes intimidating to go through.</span>
-                            <span style="color: var(--text-main);"> <em>"I am not scrolling through this unorganized
+                            <span> <em>"I am not scrolling through this unorganized
                                     list to find a coffee shop…"</em> Because of this, two participants mentioned that
                                 they often end up on social media again to try to find a trendy place to go for the day,
                                 rendering their saved lists useless in-the-moment.</span>
                         </div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
-                        <i class="iconoir-clock"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li>
+                        <i class="iconoir-clock" aria-hidden="true"></i>
                         <div>
-                            <span style="color: var(--text-muted); font-weight: 600;">People often put off deciding
+                            <span>People often put off deciding
                                 where to go until it's most urgent.</span>
-                            <span style="color: var(--text-main);"> They tend to go to new places about once a week, and
+                            <span> They tend to go to new places about once a week, and
                                 they decide on a place just one day before or the morning of their free day. This can be
                                 stressful, since it can take up to 30 minutes to research + decide because of the desire
                                 to make an optimal choice.</span>
@@ -185,7 +181,7 @@
                 <div class="cs-image-content">Optimizers vs. Free Spirits Archetypes Placeholder</div>
 
                 <h4 class="cs-subhead">Opportunities</h4>
-                <p style="margin-top: -1rem;">After synthesizing my research, I identified some pain points that could
+                <p>After synthesizing my research, I identified some pain points that could
                     become fruitful areas of opportunity. This exercise helped me begin to visualize the product
                     features.</p>
                 <div class="cs-image-content">Opportunity & Feature Mapping Diagram</div>
@@ -206,7 +202,7 @@
                 </div>
 
                 <h4 class="cs-subhead">User Flow Diagram for Ideation</h4>
-                <p style="margin-top: -1rem;">Drafting a user flow diagram helped me identify some necessary screens for
+                <p>Drafting a user flow diagram helped me identify some necessary screens for
                     users to accomplish their goal.</p>
                 <div class="cs-image-content">User Flow Diagram Placeholder</div>
             </div>
@@ -226,32 +222,27 @@
                     filtering for and accepting an idea into their “plans", adding a group plan, importing pins, and
                     providing feedback.</p>
 
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
-                        <i class="iconoir-warning-triangle"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li>
+                        <i class="iconoir-warning-triangle" aria-hidden="true"></i>
                         <div>
                             <p><strong>Implementing the group planning feature would require a lot of logic design, edge
                                     case consideration, and testing — for little reward.</strong> The premise of the
                                 group planning feature was to let users plan an outing with friends on the app.</p>
 
-                            <div class="cs-image-content" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Group
+                            <div class="cs-image-content">Group
                                 Planning Initial Concept Screens Placeholder</div>
-                            <div class="cs-image-caption"
-                                style="font-size: 0.875rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem; font-style: italic;">
+                            <div class="cs-image-caption">
                                 Initial interface concepts for collaborative group coordination</div>
 
-                            <p
-                                style="margin-top: 1.5rem; margin-bottom: 1.5rem; font-weight: 600; color: var(--text-muted);">
-                                However, when testing it with users, they brought up a lot of really good questions.</p>
+                            <p><strong>However, when testing it with users, they brought up a lot of really good questions.</strong></p>
 
-                            <div class="cs-image-content" style="margin-bottom: 0.5rem;">Group Planning Scrapped User
+                            <div class="cs-image-content">Group Planning Scrapped User
                                 Flow Placeholder</div>
-                            <div class="cs-image-caption"
-                                style="font-size: 0.875rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem; font-style: italic;">
+                            <div class="cs-image-caption">
                                 Complex edge-case logic diagram before the feature was scrapped</div>
 
-                            <p style="margin-top: 1.5rem;">Thankfully, participants also described how they currently
+                            <p>Thankfully, participants also described how they currently
                                 plan outings with friends, which is that they usually find ideas individually and
                                 suggest them in a group chat. They found this method to be convenient, and didn't feel
                                 like they needed to force equal control over the group plan. It hit me that I was
@@ -263,13 +254,12 @@
 
                 <p class="cs-quote">"If I’m with my best friends or my partner, picking something to do is faster
                     because we trust each other’s opinions." <br>— Jeong Inn, 25, EMT</p>
-                <p class="cs-quote" style="margin-top: -1rem;">"I take a while to decide for myself, but I usually agree
+                <p class="cs-quote">"I take a while to decide for myself, but I usually agree
                     to go anywhere the group suggests. It always works out anyway." <br>— Sam, 26, paralegal</p>
 
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
-                        <i class="iconoir-activity"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li>
+                        <i class="iconoir-activity" aria-hidden="true"></i>
                         <div>
                             <p><strong>Animations should clarify rather than distract.</strong> 4 out of 5 participants
                                 felt overwhelmed by the animation produced by tapping the "Let's do it!" button. For
@@ -281,19 +271,17 @@
                                 animation occurs near the CTA, keeping the user's focus in one area. This reshuffling
                                 actually helped address another critical insight, described below.</p>
 
-                            <div class="cs-image-row" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+                            <div class="cs-image-row">
                                 <div class="cs-image-half">Before: Tapping "Let's do it!" triggers animation away from
                                     focus placeholder</div>
                                 <div class="cs-image-half">After: Animation occurs near the CTA placeholder</div>
                             </div>
-                            <div class="cs-image-caption"
-                                style="font-size: 0.875rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem; font-style: italic;">
+                            <div class="cs-image-caption">
                                 Relocating animation closer to user's optical focus zone to reduce split-attention</div>
                         </div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;">
-                        <i class="iconoir-app-window"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li>
+                        <i class="iconoir-app-window" aria-hidden="true"></i>
                         <div>
                             <p><strong>Effective information architecture helps users understand relationships between
                                     features.</strong> When users accept an idea, it moves into the Plans tab, where
@@ -303,14 +291,13 @@
                                 bottom navbar makes it more accessible and communicates an equal relationship with both
                                 the Idea and Pins tabs.</p>
 
-                            <div class="cs-image-row" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
+                            <div class="cs-image-row">
                                 <div class="cs-image-half">Before: Plans tab nested in the header of the Idea tab
                                     placeholder</div>
                                 <div class="cs-image-half">After: Plans tab moved to the prominent bottom navbar
                                     placeholder</div>
                             </div>
-                            <div class="cs-image-caption"
-                                style="font-size: 0.875rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem; font-style: italic;">
+                            <div class="cs-image-caption">
                                 Restructuring the navigation hierarchy to elevate Plans to a top-level tab</div>
                         </div>
                     </li>
@@ -323,24 +310,21 @@
             <div class="cs-content">
                 <h3>The app is in the beginning stages of development!</h3>
                 <p>Here are some of the things we plan to do.</p>
-                <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-import"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                <ul class="cs-icon-list">
+                    <li><i class="iconoir-import" aria-hidden="true"></i>
                         <div><strong>Allow users to import pins from multiple sources.</strong> As a team, we've
                             considered that most people have places of interest saved across many social media apps. We
                             researched ways we can process and refine various content data into our pin format, and
                             we're working on implementation.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-user-plus"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-user-plus" aria-hidden="true"></i>
                         <div><strong>Design onboarding screens.</strong> As my dev works on the step above, I realized
                             that it may be necessary to teach users how to import from the very beginning so that they
                             get the most out of the app. To this effect, I am currently working on designs for
                             onboarding. My goal is to make the tutorial portion as simple as possible so that users
                             aren't turned away by an overcomplicated process.</div>
                     </li>
-                    <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-map"
-                            style="font-size: 1.5rem; color: var(--accent-color); margin-top: 4px;"></i>
+                    <li><i class="iconoir-map" aria-hidden="true"></i>
                         <div><strong>Consider adding a map view for pins.</strong> Having a map view could be really
                             helpful to users for making decisions, especially after they're able to consolidate pins
                             across apps in Now What. For example, let's say a user has dinner somewhere and decides to
@@ -496,6 +480,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.cs-section').forEach((section) => sectionObserver.observe(section));
     </script>
+    <script src="cursor.js"></script>
 </body>
 
 </html>

@@ -8,8 +8,9 @@
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
     --placeholder: #ECE8E0;
-    --cherry: #581824; /* accent, as on the homepage */
-    --mobile-nav-h: 48px; /* the About page's cherry header on phones (same as the homepage's) */
+    --accent: #BFD2E3; /* pale blue accent, as on the homepage */
+    --accent-ink: #3D678F; /* the same blue, deep enough to read as text on cream */
+    --mobile-nav-h: 48px; /* the About page's blue header on phones (same as the homepage's) */
     /* Spacing follows a 4/8 px grid (same column padding as the homepage) */
     --col-pad-x: 32px;
     --col-pad-y: 28px;
@@ -106,9 +107,47 @@ a {
 /* Waiting for the font (see the script in the page head): hold every slide-in at its start */
 .cs-loading .cs-hero-arrow,
 .cs-loading .cs-hero-brand,
+.cs-loading .cs-hero-brand > span,
 .cs-loading .cs-hero-label,
 .cs-loading .cs-hero-tags {
     animation-play-state: paused;
+}
+
+/* Circle cursor (cursor.js): mouse and trackpad only, in place of the system pointer */
+.has-site-cursor,
+.has-site-cursor body,
+.has-site-cursor a,
+.has-site-cursor button {
+    cursor: none !important;
+}
+
+.site-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background-color: var(--cream);
+    mix-blend-mode: difference; /* dark on cream, light on dark photos */
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    will-change: transform;
+}
+
+.site-cursor.is-visible {
+    opacity: 1;
+}
+
+/* The name links back home, so it's underlined like the other links */
+.cs-hero-brand > span,
+.ab-mnav-brand {
+    text-decoration: underline dotted;
+    text-decoration-thickness: max(1px, 0.06em);
+    text-underline-offset: 0.22em;
 }
 
 @keyframes cs-arrow-in {
@@ -187,11 +226,18 @@ a {
     line-height: 1.3;
 }
 
-/* Name, "(Case study)", the tags, the section titles and the footer are set in Geist Mono (as on the homepage) */
+/* Every small uppercase label is set in Geist Mono (as on the homepage): the name, "(Case study)",
+   the tags, section titles, fact titles, captions, image placeholders and the footer */
 .cs-hero-brand,
 .cs-hero-label,
 .cs-hero-tags,
 .cs-section-title,
+.cs-label,
+.cs-meta-title,
+.cs-image-caption,
+.cs-note,
+.cs-image-content,
+.cs-image-half,
 .cs-footer {
     font-family: 'Geist Mono', 'Geist', monospace;
 }
@@ -266,11 +312,17 @@ a {
     }
 }
 
-/* Small uppercase labels, like the homepage's "(FEATURED WORKS)" */
+/* ─── Type: four styles, plus the two display sizes (next project, survey figures) ───
+   Label    Geist Mono, meta size, uppercase (titles, captions, notes)
+   Heading  h3 and quotes
+   Body     17px; Medium (500) and dark for emphasis
+   Spacing: 8px steps. Within a section, blocks sit 24px apart; a heading or small heading pulls
+   its own text in closer (16px / 8px), and images, figures and quotes get 8px more room (32px). */
 .cs-label,
 .cs-meta-title,
 .cs-section-title,
-.cs-image-caption {
+.cs-image-caption,
+.cs-note {
     font-size: var(--meta-size);
     font-weight: 400;
     line-height: 1.3;
@@ -288,7 +340,7 @@ a {
 .cs-meta {
     padding-top: calc(var(--col-pad-y) * 2);
     padding-bottom: calc(var(--col-pad-y) * 3);
-    row-gap: 2rem;
+    row-gap: 32px;
 }
 
 .cs-meta-col {
@@ -299,7 +351,6 @@ a {
 
 .cs-meta-list {
     list-style: none;
-    font-size: 1rem;
     color: var(--dark-gray);
 }
 
@@ -332,10 +383,11 @@ a {
 }
 
 .cs-content {
+    --flow: 24px; /* space between blocks */
     grid-column: 2 / 4;
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: var(--flow);
 }
 
 .cs-content h3 {
@@ -346,8 +398,27 @@ a {
     color: var(--dark-gray);
 }
 
+/* A new heading starts a new group: 48px above it, its text 16px below */
 .cs-content h3:not(:first-child) {
-    margin-top: 1.5rem;
+    margin-top: 24px;
+}
+
+/* After an image, figure or quote (which already has 8px more room), headings keep the same gaps */
+.cs-content > :is(.cs-image-content, .cs-image-row, .cs-stats-grid, .cs-image-caption) + h3 {
+    margin-top: 16px;
+}
+
+.cs-content > :is(.cs-image-content, .cs-image-row, .cs-stats-grid, .cs-image-caption) + .cs-subhead {
+    margin-top: 0;
+}
+
+/* Two images in a row: 24px apart, like other blocks */
+.cs-content > :is(.cs-image-content, .cs-image-row) + :is(.cs-image-content, .cs-image-row) {
+    margin-top: -8px;
+}
+
+.cs-content h3 + :is(p, ul, ol) {
+    margin-top: calc(16px - var(--flow));
 }
 
 .cs-content p,
@@ -356,19 +427,21 @@ a {
     color: var(--muted-gray);
 }
 
-/* Small headings inside a section ("Preliminary interviews", "Insights"…): all caps */
+/* Small headings inside a section ("Preliminary interviews", "Insights"…): body size in Medium,
+   32px above, 8px to their text */
 .cs-subhead {
-    font-size: 1rem;
+    font-size: inherit;
     font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    line-height: inherit;
     color: var(--dark-gray);
 }
 
-.cs-subhead + p,
-.cs-subhead + ul {
-    margin-top: -16px !important;
+.cs-subhead:not(:first-child) {
+    margin-top: 8px;
+}
+
+.cs-subhead + * {
+    margin-top: calc(8px - var(--flow));
 }
 
 /* Nothing heavier than Medium (500) */
@@ -400,32 +473,75 @@ a {
 .cs-content ul,
 .cs-content ol {
     padding-left: 1.25rem;
-    margin-top: -0.75rem;
+}
+
+/* A plain list that follows a paragraph belongs to it */
+.cs-content p + :is(ul, ol):not(.cs-icon-list) {
+    margin-top: calc(8px - var(--flow));
 }
 
 .cs-content li + li {
     margin-top: 4px;
 }
 
-/* Icon-led list items: plain dark icons, no accent colour */
-.cs-content ul li[style*="flex"] {
+/* Icon-led lists (insights, findings, next steps): 16px between items, 12px from icon to text */
+.cs-content .cs-icon-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cs-icon-list li {
+    display: flex;
+    gap: 12px;
     align-items: flex-start;
 }
 
-.cs-content ul li[style*="flex"] i {
+.cs-icon-list li + li {
+    margin-top: 0;
+}
+
+.cs-icon-list i {
     flex-shrink: 0;
-    color: var(--dark-gray) !important;
-    font-size: 1.25rem !important;
-    margin-top: 0.15em !important;
+    font-size: 24px;
+    margin-top: 1px; /* centred on the first line of text */
+    color: var(--dark-gray);
 }
 
-.cs-content ul li[style*="flex"] span {
-    font-weight: 400 !important;
+.cs-icon-list li > div {
+    min-width: 0;
 }
 
-.cs-content ul li[style*="flex"] span:first-child {
-    color: var(--dark-gray) !important;
-    font-weight: 500 !important;
+/* A headline at the start of an item: dark Medium; the rest reads as body text */
+.cs-icon-list li > div > span:first-child {
+    color: var(--dark-gray);
+    font-weight: 500;
+}
+
+/* Blocks inside an item: 16px apart, 24px around images, captions 8px under them */
+.cs-icon-list li > div > * + * {
+    margin-top: 16px;
+}
+
+.cs-icon-list li > div > :is(.cs-image-content, .cs-image-row) {
+    margin: 24px 0 0;
+}
+
+.cs-icon-list li > div > :is(.cs-image-content, .cs-image-row) + :not(.cs-image-caption),
+.cs-icon-list li > div > .cs-image-caption + * {
+    margin-top: 24px;
+}
+
+.cs-icon-list li > div > :is(.cs-image-content, .cs-image-row) + .cs-image-caption {
+    margin-top: 8px;
+}
+
+/* An item that ends in an image or caption gets 40px before the next item (not 16px), so the next
+   finding doesn't read as part of its caption */
+.cs-icon-list li:has(> div > :is(.cs-image-content, .cs-image-row, .cs-image-caption):last-child) + li {
+    margin-top: 24px;
 }
 
 /* Image placeholders: sharp, flat cream-gray blocks */
@@ -437,7 +553,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
+    padding: 24px;
     text-align: center;
     overflow: hidden;
     font-size: var(--meta-size);
@@ -448,36 +564,52 @@ a {
 
 .cs-image-content {
     aspect-ratio: 16 / 9;
-    margin: 0.5rem 0;
+    margin: 8px 0;
 }
 
 .cs-image-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: calc(var(--col-pad-x) * 2);
-    margin: 0.5rem 0;
+    margin: 8px 0;
 }
 
 .cs-image-half {
     aspect-ratio: 1 / 1;
 }
 
-.cs-image-caption {
-    font-style: normal !important;
-    text-align: left !important;
-    font-size: var(--meta-size) !important;
-    color: var(--muted-gray) !important;
+/* Captions sit 8px under their image, with the image's 32px after them */
+.cs-content > :is(.cs-image-content, .cs-image-row) + .cs-image-caption {
+    margin-top: calc(-1 * var(--flow));
+    margin-bottom: 8px;
 }
 
+/* Footnotes: label style, in sentence case so a full sentence stays readable */
+.cs-note {
+    text-transform: none;
+}
+
+/* Quotes: heading size, set off by a rule */
 .cs-quote {
-    font-size: clamp(1.2rem, 1.5vw, 1.6rem) !important;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.3rem, 1.8vw, 2rem);
+    line-height: 1.32;
+    letter-spacing: -0.022em;
     color: var(--dark-gray) !important;
-    font-style: normal;
     border-left: 1px solid var(--dark-gray);
-    padding-left: 1.25rem;
-    margin: 0.5rem 0 !important;
+    padding-left: 24px;
+    margin: 24px 0; /* 48px above and below */
+}
+
+.cs-quote + .cs-quote {
+    margin-top: calc(-1 * var(--flow)); /* 24px between two quotes */
+}
+
+.cs-content > .cs-quote + h3 {
+    margin-top: 0;
+}
+
+.cs-content > .cs-quote + .cs-subhead {
+    margin-top: -16px;
 }
 
 /* Spotcha's survey figures */
@@ -485,14 +617,14 @@ a {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: calc(var(--col-pad-x) * 2);
-    margin: 0.5rem 0;
+    margin: 8px 0;
 }
 
 .cs-stat-item {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding-top: 1rem;
+    gap: 16px;
+    padding-top: 16px;
     border-top: 1px solid var(--dark-gray);
 }
 
@@ -505,8 +637,7 @@ a {
 }
 
 .cs-stat-text {
-    font-size: 0.95rem !important;
-    color: var(--muted-gray) !important;
+    color: var(--muted-gray);
 }
 
 /* ─── Next project ─── */
@@ -539,9 +670,22 @@ a {
     color: var(--muted-gray);
 }
 
+/* Links turn blue on hover: the deep blue, so text stays readable on cream */
+a {
+    transition: color 0.3s var(--ease);
+}
+
+a:hover,
+a:focus-visible,
 .cs-next:hover .cs-next-title,
 .cs-next:focus-visible .cs-next-title {
-    opacity: 0.6;
+    color: var(--accent-ink) !important;
+    text-decoration-color: currentColor; /* the dotted underline turns blue with the text */
+}
+
+/* On the project pages the name sits on the hero photo, so it takes the pale blue */
+.cs-hero-brand:not(.ab-brand):is(:hover, :focus-visible) {
+    color: var(--accent) !important;
 }
 
 /* ─── Footer ─── */
@@ -566,10 +710,6 @@ a {
     text-decoration: underline dotted;
     text-decoration-thickness: max(1px, 0.06em);
     text-underline-offset: 0.22em;
-}
-
-.cs-footer a:hover {
-    color: var(--dark-gray);
 }
 
 /* ─── Phones & tablets: one column, like the homepage ─── */
@@ -702,9 +842,6 @@ a {
         display: none;
     }
 
-    .cs-footer a:hover {
-        color: inherit;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -732,6 +869,18 @@ a {
 
 .ab-top .cs-hero-brand {
     color: var(--dark-gray);
+}
+
+/* Arriving from the homepage: the name starts where it sits there (at the column edge) and moves
+   over to make room for the back arrow, which slides in from the left */
+.ab-top .cs-hero-brand > span {
+    animation: ab-name-over 0.8s var(--ease) 0.1s both;
+}
+
+@keyframes ab-name-over {
+    from {
+        transform: translateX(calc(-1 * (var(--arrow-size) + var(--arrow-gap))));
+    }
 }
 
 .ab-top .cs-hero-label {
@@ -836,12 +985,6 @@ a {
     text-decoration: underline dotted;
     text-decoration-thickness: max(1px, 0.06em);
     text-underline-offset: 0.22em;
-    transition: opacity 0.4s var(--ease);
-}
-
-.ab-contact-links a:hover,
-.ab-contact-links a:focus-visible {
-    opacity: 0.6;
 }
 
 /* Hidden until scrolled into view, then they decode like the homepage headline (see about.html) */
@@ -851,7 +994,7 @@ a {
 
 @media (min-width: 961px) {
     .scramble-char {
-        color: var(--cherry);
+        color: var(--accent-ink);
     }
 }
 
@@ -910,8 +1053,8 @@ a {
         justify-content: space-between;
         align-items: center;
         padding: 12px 24px;
-        background-color: var(--cherry);
-        color: var(--cream);
+        background-color: var(--accent);
+        color: var(--dark-gray);
         font-family: 'Geist Mono', 'Geist', monospace;
         font-size: var(--meta-size);
         line-height: 1.3;
@@ -921,6 +1064,11 @@ a {
     .ab-mnav a {
         color: inherit;
         text-decoration: none;
+    }
+
+    /* On the blue bar, hovered links stay dark (blue on blue wouldn't show) */
+    .ab-mnav a:is(:hover, :focus-visible) {
+        color: var(--dark-gray) !important;
     }
 
     .ab-mnav-brand {
@@ -937,7 +1085,7 @@ a {
     }
 
     .ab-intro {
-        border-top: 0; /* the cherry header sits right above it */
+        border-top: 0; /* the blue header sits right above it */
         padding-top: 24px;
         padding-bottom: 56px;
         row-gap: 20px;
@@ -971,7 +1119,8 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
     .ab-text,
-    .ab-intro .cs-section-title {
+    .ab-intro .cs-section-title,
+    .ab-top .cs-hero-brand > span {
         animation: none;
     }
 }
