@@ -380,6 +380,13 @@ body {
     transition: color var(--transition-smooth);
 }
 
+/* Footer contact links get a dotted underline (header links stay plain) */
+.site-footer .contact-link .link-text {
+    text-decoration: underline dotted;
+    text-decoration-thickness: max(1px, 0.06em);
+    text-underline-offset: 0.22em;
+}
+
 /* Turn nav text cream when its respective column is hovered on desktop */
 .global-nav.is-col1-active .brand-name,
 .global-nav.is-col1-active .brand-text,
@@ -671,6 +678,23 @@ body {
         padding: 12px 24px;
         border-bottom: 0;
         background-color: var(--cherry); /* the accent bar at the top of the page */
+    }
+
+    /* iPhone Safari's glass toolbar takes its tint from a fixed bar at the top edge, not from
+       the (static) header, so a thin fixed cherry strip turns the area behind the address bar
+       and status bar cherry. Limited to iOS, which is the only browser that reads it. */
+    @supports (-webkit-touch-callout: none) {
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background-color: var(--cherry);
+            z-index: 100;
+            pointer-events: none;
+        }
     }
 
     .global-nav-left,

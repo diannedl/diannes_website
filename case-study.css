@@ -560,7 +560,9 @@ a {
 }
 
 .cs-footer a {
-    text-decoration: none;
+    text-decoration: underline dotted;
+    text-decoration-thickness: max(1px, 0.06em);
+    text-underline-offset: 0.22em;
 }
 
 .cs-footer a:hover {
@@ -812,7 +814,9 @@ a {
 }
 
 .ab-contact-links a {
-    text-decoration: none;
+    text-decoration: underline dotted;
+    text-decoration-thickness: max(1px, 0.06em);
+    text-underline-offset: 0.22em;
     transition: opacity 0.4s var(--ease);
 }
 
