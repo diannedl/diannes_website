@@ -4,7 +4,7 @@
     --dark-gray: #1E1E1C;
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
-    --cherry: #4C1223; /* deep cherry / burgundy accent */
+    --cherry: #58181F; /* deep cherry / burgundy accent */
     --col-pad-x: clamp(20px, 2.2vw, 36px);
     --col-pad-y: clamp(24px, 3vh, 40px);
     --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
