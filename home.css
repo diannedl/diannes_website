@@ -760,7 +760,7 @@ body {
     }
 
     .hero-overlay .hero-headline {
-        font-size: calc(1.48rem + 8px); /* 8px larger than the base size at phone widths */
+        font-size: calc(1.48rem - 8px); /* 8px smaller than the base size at phone widths */
     }
 
     .hero-overlay .hero-subheader {
