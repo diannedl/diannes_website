@@ -1,30 +1,6 @@
 /* Project case study pages (now-what.html, spotcha.html) and the about page (about.html).
-   Same type, colours and 4-column grid as the homepage (home.css): Neue Montreal, cream and dark
+   Same type, colours and 4-column grid as the homepage (home.css): Geist, cream and dark
    gray, uppercase display type, sharp edges. Each grid column lines up with a homepage column. */
-
-@font-face {
-    font-family: 'Neue Montreal';
-    src: url('Fonts/Neue Montreal/NeueMontreal-Regular.otf') format('opentype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Neue Montreal';
-    src: url('Fonts/Neue Montreal/NeueMontreal-Medium.otf') format('opentype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Neue Montreal';
-    src: url('Fonts/Neue Montreal/NeueMontreal-Bold.otf') format('opentype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
 
 :root {
     --cream: #FAF8F4;
@@ -67,7 +43,7 @@ html {
 body {
     background-color: var(--cream);
     color: var(--dark-gray);
-    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -197,6 +173,15 @@ a {
 .cs-hero-tags {
     font-size: var(--meta-size);
     line-height: 1.3;
+}
+
+/* Name, "(Case study)", the tags, the section titles and the footer are set in Geist Mono (as on the homepage) */
+.cs-hero-brand,
+.cs-hero-label,
+.cs-hero-tags,
+.cs-section-title,
+.cs-footer {
+    font-family: 'Geist Mono', 'Geist', monospace;
 }
 
 .cs-hero-brand {

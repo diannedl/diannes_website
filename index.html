@@ -5,12 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dianne De Leon - Product Designer</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="home.css?v=16">
     <script>
-        // Set the load-in animation's starting state before first paint (skipped for reduced motion)
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('intro');
-        }
+        // Set the load-in animation's starting state before first paint (skipped for reduced motion).
+        // Coming back from a case study's back arrow skips it instead: the case study's photo is
+        // painted full-screen straight away, then shrinks back into its column (see the last script).
+        (() => {
+            const root = document.documentElement;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            let ret = null;
+            try {
+                ret = JSON.parse(sessionStorage.getItem('cs-return'));
+                sessionStorage.removeItem('cs-return');
+            } catch (e) { /* storage unavailable */ }
+            // A note left as a case study closed only counts when this load is a back/forward one
+            const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (ret && ret.via === 'history' && !(nav && nav.type === 'back_forward')) ret = null;
+            if (ret && ret.src && Date.now() - ret.t < 15000) {
+                window.__csReturn = ret;
+                root.classList.add('is-returning');
+                root.style.setProperty('--return-src', `url("${ret.src}")`);
+                root.style.setProperty('--return-pos', ret.pos || '50% 50%');
+                root.style.setProperty('--return-zoom', ret.zoom || 1);
+                root.style.setProperty('--return-origin', ret.origin || '50% 50%');
+            } else {
+                root.classList.add('intro');
+            }
+        })();
     </script>
 </head>
 
@@ -38,7 +62,7 @@
                 <h1 class="hero-headline">
                     Product designer with an affinity for mobile apps that promote joy and minimize stress.
                 </h1>
-                <p class="hero-subheader">(FEATURED WORKS)</p>
+                <p class="hero-subheader">(SELECTED WORKS)</p>
             </div>
         </section>
 
@@ -47,7 +71,7 @@
             <div class="column-bg">
                 <img src="Images/web/Nibblet.jpeg" alt="Nibblet - Recipe Saver" loading="eager" decoding="async">
             </div>
-            <a class="column-hit-area" href="#nibblet" aria-label="Nibblet - Recipe Saver"></a>
+            <a class="column-hit-area" href="nibblet.html" data-hero-pos="70% 61%" data-hero-zoom="1.3" data-hero-origin="100% 97%" aria-label="Nibblet - Recipe Saver"></a>
 
             <div class="col-bottom">
                 <h2 class="column-title">NIBBLET <br>RECIPE SAVER</h2>
@@ -64,7 +88,7 @@
             <!-- Cream copy of the subheader for when Column 2 is active (the hero box spans Columns 3 & 4) -->
             <div class="hero-clip hero-clip--col2" aria-hidden="true">
                 <div class="hero-content">
-                    <p class="hero-subheader">(FEATURED WORKS)</p>
+                    <p class="hero-subheader">(SELECTED WORKS)</p>
                 </div>
             </div>
 
@@ -86,7 +110,7 @@
                     <p class="hero-headline">
                         Product designer with an affinity for mobile apps that promote joy and minimize stress.
                     </p>
-                    <p class="hero-subheader">(FEATURED WORKS)</p>
+                    <p class="hero-subheader">(SELECTED WORKS)</p>
                 </div>
             </div>
 
@@ -108,7 +132,7 @@
                     <p class="hero-headline">
                         Product designer with an affinity for mobile apps that promote joy and minimize stress.
                     </p>
-                    <p class="hero-subheader">(FEATURED WORKS)</p>
+                    <p class="hero-subheader">(SELECTED WORKS)</p>
                 </div>
             </div>
 
@@ -209,6 +233,7 @@
                 all().forEach((el) => {
                     const w = el.getBoundingClientRect().width;
                     if (w) el.style.width = `${w}px`;
+                    el.style.whiteSpace = 'nowrap'; // a symbol like "/" or "?" must not wrap onto its own line
                 });
                 const start = performance.now();
                 const randomChar = () => SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
@@ -230,7 +255,7 @@
                         if (frames[key] !== word) done = false;
                     });
                     if (!done) return setTimeout(tick, TICK);
-                    all().forEach((el) => { el.style.width = ''; });
+                    all().forEach((el) => { el.style.width = ''; el.style.whiteSpace = ''; });
                 };
                 tick();
             };
@@ -540,9 +565,6 @@
                             syncActiveColumn();
                         }
                     });
-                    if (hitArea.getAttribute('href') === '#nibblet') {
-                        hitArea.addEventListener('click', (e) => e.preventDefault());
-                    }
                 }
             });
 
@@ -593,7 +615,7 @@
         // Clones each .column-bg into a halftone layer underneath, so the cropping CSS applies to both.
         // Fires a 'halftone:ready' event on document once the first render has finished (or given up).
         document.addEventListener('DOMContentLoaded', () => {
-            const CELL = 1.5;           // size of one dither pixel, in CSS px
+            const CELL = 1;             // size of one dither pixel, in CSS px
             const INK = '30, 30, 28';   // --dark-gray
             const INK_ALPHA = 0.7;      // softer ink keeps dark text readable on top
             // 8×8 Bayer matrix: ordered dithering, so mid tones become a checkerboard / crosshatch
@@ -827,6 +849,7 @@
             const root = document.documentElement;
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
             const DURATION = 900;
+            const RETURN_DURATION = 620; // going back to the homepage is quicker than opening a project
             const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
             let leaving = false;
 
@@ -862,12 +885,13 @@
                 height: `${r.height}px`,
             });
 
-            const expandInto = (link, col, source) => {
-                leaving = true;
+            // Builds the full-screen photo (sized and cropped exactly like the case study's hero) and
+            // the text copies that travel between the two pages: name, column title, headline
+            const buildLayers = (link, col, source) => {
                 const aspect = source.naturalWidth / source.naturalHeight;
                 const style = getComputedStyle(source);
                 const box = source.getBoundingClientRect(); // includes the hover zoom
-                const from = style.objectFit === 'fill' ? box : coverRect(box, aspect, parsePos(style.objectPosition));
+                const inCol = style.objectFit === 'fill' ? box : coverRect(box, aspect, parsePos(style.objectPosition));
                 const vw = window.innerWidth;
                 const vh = window.innerHeight;
                 // The case study hero is 100svh tall: on phones that's shorter than the screen once the
@@ -877,19 +901,20 @@
                 document.body.append(probe);
                 const heroH = Math.min(probe.offsetHeight || vh, vh);
                 probe.remove();
-                let to = coverRect({ left: 0, top: 0, width: vw, height: heroH }, aspect, parsePos(link.dataset.heroPos));
+                let full = coverRect({ left: 0, top: 0, width: vw, height: heroH }, aspect, parsePos(link.dataset.heroPos));
                 // The case study may zoom its hero further on wide screens (scale about an origin)
                 const zoom = parseFloat(link.dataset.heroZoom) || 1;
                 if (zoom !== 1 && vw > 960) {
                     const [ox, oy] = parsePos(link.dataset.heroOrigin).map((f, i) => f * (i ? heroH : vw));
-                    to = {
-                        left: ox + (to.left - ox) * zoom,
-                        top: oy + (to.top - oy) * zoom,
-                        width: to.width * zoom,
-                        height: to.height * zoom,
+                    full = {
+                        left: ox + (full.left - ox) * zoom,
+                        top: oy + (full.top - oy) * zoom,
+                        width: full.width * zoom,
+                        height: full.height * zoom,
                     };
                 }
                 const c = col.getBoundingClientRect();
+                const colClip = `inset(${c.top}px ${vw - c.right}px ${vh - c.bottom}px ${c.left}px)`;
 
                 const overlay = document.createElement('div');
                 overlay.className = 'cs-expand';
@@ -916,9 +941,12 @@
                 const title = document.createElement('span');
                 title.className = 'cs-x-title';
                 title.innerHTML = titleSrc ? titleSrc.innerHTML : '';
+                // On phones the headline and "(Selected works)" stay put: the photo grows over them.
+                // On wide screens they sit over the other columns, so they slide aside instead.
+                const carryBrand = vw > 960;
                 let heroCopy = null;
                 let heroBox = null;
-                if (heroSrc) {
+                if (heroSrc && carryBrand) {
                     heroBox = heroSrc.getBoundingClientRect();
                     heroCopy = heroSrc.cloneNode(true);
                     heroCopy.removeAttribute('aria-label');
@@ -930,48 +958,144 @@
                         height: `${heroBox.height}px`,
                     });
                 }
-                // On phones the name isn't carried over: the case study slides it in with the back arrow
-                const carryBrand = vw > 960;
+                // On phones the name isn't carried over either: the case study slides it in with the back arrow
                 textLayer.append(...[heroCopy, carryBrand && brand, title].filter(Boolean));
 
-                // Moves an element from where its source sits to its own (CSS) end position,
-                // growing from the source's text size, and fades its colour to cream
-                const flip = (el, srcEl) => {
-                    if (!srcEl) return;
+                // The offset (and text-size ratio) from an element's own (CSS) position to its source
+                const offsetTo = (el, srcEl) => {
                     const s = srcEl.getBoundingClientRect();
                     const f = el.getBoundingClientRect();
                     const k = parseFloat(getComputedStyle(srcEl).fontSize) / parseFloat(getComputedStyle(el).fontSize);
-                    el.animate([
-                        { transform: `translate(${s.left - f.left}px, ${s.top - f.top}px) scale(${k})`, color: getComputedStyle(srcEl).color },
-                        { transform: 'none', color: getComputedStyle(el).color },
-                    ], { duration: DURATION, easing: EASE, fill: 'both' });
+                    return {
+                        transform: `translate(${s.left - f.left}px, ${s.top - f.top}px) scale(${k})`,
+                        color: getComputedStyle(srcEl).color,
+                    };
+                };
+                // Moves a copy between where its source sits on this page and its case-study position.
+                // forward: homepage → case study; otherwise the reverse
+                const move = (el, srcEl, forward, duration = DURATION) => {
+                    if (!srcEl) return;
+                    const atSource = offsetTo(el, srcEl);
+                    const atCaseStudy = { transform: 'none', color: getComputedStyle(el).color };
+                    el.animate(forward ? [atSource, atCaseStudy] : [atCaseStudy, atSource],
+                        { duration, easing: EASE, fill: 'both' });
                 };
 
+                return {
+                    overlay, img, shade, textLayer, brand, brandSrc, title, titleSrc, heroCopy, heroBox,
+                    carryBrand, inCol, full, colClip, vw, move,
+                };
+            };
+
+            const expandInto = (link, col, source) => {
+                leaving = true;
+                const L = buildLayers(link, col, source);
                 const start = () => {
-                    document.body.append(overlay, textLayer);
-                    if (carryBrand) flip(brand, brandSrc);
-                    flip(title, titleSrc);
-                    if (heroCopy) {
-                        heroCopy.animate([
+                    document.body.append(L.overlay, L.textLayer);
+                    if (L.carryBrand) L.move(L.brand, L.brandSrc, true);
+                    L.move(L.title, L.titleSrc, true);
+                    if (L.heroCopy) {
+                        L.heroCopy.animate([
                             { transform: 'none', opacity: 1 },
-                            { transform: `translateX(${vw - heroBox.left + 40}px)`, opacity: 0.4 },
+                            { transform: `translateX(${L.vw - L.heroBox.left + 40}px)`, opacity: 0.4 },
                         ], { duration: DURATION * 0.75, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' });
                     }
                     col.classList.add('is-leaving-col');
                     root.classList.add('is-leaving');
-                    overlay.animate([
-                        { clipPath: `inset(${c.top}px ${vw - c.right}px ${vh - c.bottom}px ${c.left}px)` },
+                    L.overlay.animate([
+                        { clipPath: L.colClip },
                         { clipPath: 'inset(0px 0px 0px 0px)' },
                     ], { duration: DURATION, easing: EASE, fill: 'forwards' });
-                    img.animate([toCss(from), toCss(to)], { duration: DURATION, easing: EASE, fill: 'forwards' });
-                    shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: EASE, fill: 'forwards' });
+                    L.img.animate([toCss(L.inCol), toCss(L.full)], { duration: DURATION, easing: EASE, fill: 'forwards' });
+                    L.shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: EASE, fill: 'forwards' });
                     // A halftone column (e.g. tapped on a phone before it came into focus) eases into colour
                     if (!col.classList.contains('is-active')) {
-                        img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'backwards' });
+                        L.img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'backwards' });
                     }
                     setTimeout(() => { window.location.href = link.href; }, DURATION);
                 };
-                (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(start);
+                (L.img.decode ? L.img.decode() : Promise.resolve()).catch(() => {}).then(start);
+            };
+
+            // Coming back from a case study (its back arrow): the reverse. The page opens on the
+            // case study's photo, full-screen, which shrinks back into its column as the name and
+            // column title return to their places and the headline slides back in from the right.
+            const retreatInto = async (link, col, source) => {
+                leaving = true;
+                const D = RETURN_DURATION;
+                // On phones, bring the project's column into view first, so the photo has a place to go
+                if (window.innerWidth <= 960) {
+                    col.scrollIntoView({ block: 'center', behavior: 'instant' });
+                }
+                // Hold the column still in its in-focus state, then measure where its photo rests
+                col.classList.add('is-return-col', 'is-leaving-col');
+                const L = buildLayers(link, col, source);
+                // Only swap in the moving photo once it can paint (no blank frame in between)
+                if (L.img.decode) await L.img.decode().catch(() => {});
+                // A page restored from the back/forward cache still shows the photo it expanded: swap it
+                document.querySelectorAll('.cs-expand, .cs-expand-text').forEach((el) => el.remove());
+                root.classList.add('is-leaving');
+                document.body.append(L.overlay, L.textLayer);
+                root.classList.remove('is-returning'); // the placeholder photo hands over to the overlay
+
+                if (L.carryBrand) L.move(L.brand, L.brandSrc, false, D);
+                L.move(L.title, L.titleSrc, false, D);
+                if (L.heroCopy) {
+                    L.heroCopy.animate([
+                        { transform: `translateX(${L.vw - L.heroBox.left + 40}px)`, opacity: 0.4 },
+                        { transform: 'none', opacity: 1 },
+                    ], { duration: D * 0.8, delay: D * 0.2, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' });
+                }
+                L.overlay.animate([
+                    { clipPath: 'inset(0px 0px 0px 0px)' },
+                    { clipPath: L.colClip },
+                ], { duration: D, easing: EASE, fill: 'forwards' });
+                L.img.animate([toCss(L.full), toCss(L.inCol)], { duration: D, easing: EASE, fill: 'forwards' });
+                L.shade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D, easing: EASE, fill: 'forwards' });
+
+                setTimeout(() => {
+                    // Hand back to the page: the text originals reappear in place, and the photo fades
+                    // into the column (into its halftone, if the column isn't the one in focus)
+                    L.textLayer.remove();
+                    col.classList.remove('is-leaving-col');
+                    root.classList.remove('is-leaving');
+                    leaving = false;
+                    // The column's own (identical) photo is right under the overlay, so it just dissolves
+                    // into it; then the column is let go, easing into its halftone if it isn't hovered
+                    const release = () => {
+                        L.overlay.remove();
+                        col.classList.remove('is-return-col');
+                    };
+                    L.overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' })
+                        .finished.then(release, release);
+                }, D);
+            };
+
+            const startReturn = (ret = window.__csReturn) => {
+                if (!ret || !root.classList.contains('is-returning')) return;
+                const done = () => root.classList.remove('is-returning');
+                const link = [...document.querySelectorAll('.column-hit-area[data-hero-pos]')]
+                    .find((a) => a.getAttribute('href') === ret.href);
+                const col = link && link.closest('.grid-column');
+                const source = col && col.querySelector('.column-bg:not(.column-bg--halftone) img');
+                if (!source) return done();
+                const ready = source.complete
+                    ? Promise.resolve()
+                    : new Promise((r) => { source.addEventListener('load', r, { once: true }); source.addEventListener('error', r, { once: true }); });
+                // The other columns' halftones must be drawn before the photo shrinks to reveal them
+                // (and drawing them mid-animation would stutter it). The photo covers the page meanwhile.
+                const halftones = root.classList.contains('halftone-ready')
+                    ? Promise.resolve()
+                    : new Promise((r) => {
+                        document.addEventListener('halftone:ready', r, { once: true });
+                        setTimeout(r, 1500);
+                    });
+                Promise.all([ready, halftones]).then(() => {
+                    if (!source.naturalWidth) return done();
+                    // One frame for the halftones to paint before anything moves
+                    requestAnimationFrame(() => requestAnimationFrame(() => retreatInto(link, col, source)));
+                });
+                setTimeout(() => { if (root.classList.contains('is-returning')) done(); }, 3500); // never get stuck
             };
 
             document.querySelectorAll('.column-hit-area[data-hero-pos]').forEach((link) => {
@@ -1002,9 +1126,22 @@
                 });
             });
 
+            startReturn();
+
             // Coming back with the browser's back button can restore this page as it was left
             window.addEventListener('pageshow', (e) => {
                 if (!e.persisted) return;
+                // Back from a case study: retreat into the column from the photo still on screen
+                let ret = null;
+                try {
+                    ret = JSON.parse(sessionStorage.getItem('cs-return'));
+                    sessionStorage.removeItem('cs-return');
+                } catch (err) { /* storage unavailable */ }
+                if (ret && ret.src && Date.now() - ret.t < 15000 && !reduceMotion.matches) {
+                    root.classList.add('is-returning');
+                    startReturn(ret);
+                    return;
+                }
                 document.querySelectorAll('.cs-expand, .cs-expand-text').forEach((el) => el.remove());
                 document.querySelectorAll('.is-leaving-col').forEach((el) => el.classList.remove('is-leaving-col'));
                 root.classList.remove('is-leaving');

@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotcha - Dianne De Leon</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
-    <link rel="preload" href="Fonts/Neue%20Montreal/NeueMontreal-Regular.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="case-study.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="case-study.css?v=7">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -17,7 +19,7 @@
             const ready = () => root.classList.remove('cs-loading');
             setTimeout(ready, 1200);
             if (document.fonts && document.fonts.load) {
-                document.fonts.load('400 1em "Neue Montreal"').then(ready, ready);
+                Promise.all([document.fonts.load('400 1em "Geist"'), document.fonts.load('400 1em "Geist Mono"')]).then(ready, ready);
             } else {
                 ready();
             }
@@ -409,6 +411,71 @@
             window.addEventListener('scroll', update, { passive: true });
             window.addEventListener('resize', update);
             update();
+        })();
+
+        // Back to the homepage: the photo retreats into its column there. This page fades its hero
+        // labels, scrolls back up to the photo if needed, and leaves a note for the homepage
+        // saying which photo to start from (and how it's cropped).
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const heroImg = document.querySelector('.cs-hero-image img');
+            if (!heroImg) return;
+            const page = location.pathname.split('/').pop() || '';
+            let going = false;
+            const leaveNote = (via) => {
+                const style = getComputedStyle(heroImg);
+                try {
+                    sessionStorage.setItem('cs-return', JSON.stringify({
+                        via,
+                        href: page,
+                        src: heroImg.currentSrc || heroImg.src,
+                        pos: style.objectPosition,
+                        zoom: heroImg.style.getPropertyValue('--hero-zoom').trim() || 1,
+                        origin: heroImg.style.getPropertyValue('--hero-origin').trim() || '50% 50%',
+                        t: Date.now(),
+                    }));
+                } catch (err) { /* no storage: plain navigation */ }
+            };
+            // A note from an earlier page doesn't apply here
+            try { sessionStorage.removeItem('cs-return'); } catch (err) { /* ignore */ }
+            // Leaving any other way (e.g. the browser's back button): the homepage plays the
+            // return only if it was reached by back/forward
+            window.addEventListener('pagehide', () => { if (!going) leaveNote('history'); });
+            document.querySelectorAll('#csBack, .cs-hero-brand').forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    if (going) return;
+                    going = true;
+                    leaveNote('arrow');
+                    // The labels that have no counterpart on the homepage fade out on the way
+                    document.querySelectorAll('.cs-hero-label, .cs-hero-tags, .cs-hero-arrow, #csBack').forEach((el) => {
+                        el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }],
+                            { duration: 160, easing: 'ease-out', fill: 'forwards' });
+                    });
+                    const go = () => { window.location.href = link.href; };
+                    const minWait = new Promise((r) => setTimeout(r, 160));
+                    const atTop = new Promise((r) => {
+                        if (window.scrollY <= 0) return r();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        const t0 = performance.now();
+                        const check = () => (window.scrollY <= 1 || performance.now() - t0 > 1000) ? r() : requestAnimationFrame(check);
+                        requestAnimationFrame(check);
+                    });
+                    Promise.all([minWait, atTop]).then(() => {
+                        window.scrollTo(0, 0);
+                        go();
+                    });
+                });
+            });
+            // Coming back to this page with the browser's back button can restore it mid-exit
+            window.addEventListener('pageshow', (e) => {
+                if (!e.persisted) return;
+                going = false;
+                try { sessionStorage.removeItem('cs-return'); } catch (err) { /* ignore */ }
+                document.querySelectorAll('.cs-hero-label, .cs-hero-tags, .cs-hero-arrow, #csBack')
+                    .forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+            });
         })();
 
         // Placeholder links (LinkedIn, Resume) shouldn't jump to the top of the page

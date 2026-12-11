@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Dianne De Leon</title>
-    <link rel="preload" href="Fonts/Neue%20Montreal/NeueMontreal-Regular.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="case-study.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="case-study.css?v=7">
     <script>
         // Hold the top row's slide-ins until the font has loaded, so the arrow and name move in
         // together, already in their final typeface. Capped at 1.2s.
@@ -16,7 +18,7 @@
             const ready = () => root.classList.remove('cs-loading');
             setTimeout(ready, 1200);
             if (document.fonts && document.fonts.load) {
-                document.fonts.load('400 1em "Neue Montreal"').then(ready, ready);
+                Promise.all([document.fonts.load('400 1em "Geist"'), document.fonts.load('400 1em "Geist Mono"')]).then(ready, ready);
             } else {
                 ready();
             }

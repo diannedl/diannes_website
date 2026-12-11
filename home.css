@@ -1,27 +1,3 @@
-@font-face {
-    font-family: 'Neue Montreal';
-    src: url('Fonts/Neue Montreal/NeueMontreal-Regular.otf') format('opentype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Neue Montreal';
-    src: url('Fonts/Neue Montreal/NeueMontreal-Medium.otf') format('opentype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Neue Montreal';
-    src: url('Fonts/Neue Montreal/NeueMontreal-Bold.otf') format('opentype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
 :root {
     /* Soft off-white cream & very dark gray for comfortable contrast */
     --cream: #FAF8F4;
@@ -48,7 +24,7 @@ body {
     position: relative;
     background-color: var(--cream);
     color: var(--dark-gray);
-    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
@@ -213,15 +189,43 @@ body {
 .column-bg--halftone::after {
     background: linear-gradient(
         to bottom,
-        rgba(250, 248, 244, 0.96) 0%,
-        rgba(250, 248, 244, 0.88) 14%,
-        rgba(250, 248, 244, 0.72) 22%,
-        rgba(250, 248, 244, 0.32) 32%,
-        rgba(250, 248, 244, 0) 44%,
-        rgba(250, 248, 244, 0) 66%,
-        rgba(250, 248, 244, 0.7) 84%,
-        rgba(250, 248, 244, 0.95) 100%
+        rgba(250, 248, 244, 1) 0%,
+        rgba(250, 248, 244, 0.96) 14%,
+        rgba(250, 248, 244, 0.86) 22%,
+        rgba(250, 248, 244, 0.52) 32%,
+        rgba(250, 248, 244, 0.16) 40%,
+        rgba(250, 248, 244, 0) 48%,
+        rgba(250, 248, 244, 0) 60%,
+        rgba(250, 248, 244, 0.5) 74%,
+        rgba(250, 248, 244, 0.88) 86%,
+        rgba(250, 248, 244, 1) 100%
     );
+}
+
+/* Columns 1-2 only carry the small name and subheader at the top, so their top fade stays strong
+   just behind that text (top ~6%), then eases out gradually, without reaching as far down as it
+   does under the headline (columns 3-4) */
+@media (min-width: 961px) {
+    .grid-column[data-column="1"] .column-bg--halftone::after,
+    .grid-column[data-column="2"] .column-bg--halftone::after {
+        background: linear-gradient(
+            to bottom,
+            rgba(250, 248, 244, 0.97) 0%,
+            rgba(250, 248, 244, 0.94) 4%,
+            rgba(250, 248, 244, 0.87) 8%,
+            rgba(250, 248, 244, 0.76) 11%,
+            rgba(250, 248, 244, 0.61) 14.5%,
+            rgba(250, 248, 244, 0.45) 18%,
+            rgba(250, 248, 244, 0.3) 21.5%,
+            rgba(250, 248, 244, 0.17) 25%,
+            rgba(250, 248, 244, 0.07) 28.5%,
+            rgba(250, 248, 244, 0) 32%,
+            rgba(250, 248, 244, 0) 60%,
+            rgba(250, 248, 244, 0.5) 74%,
+            rgba(250, 248, 244, 0.88) 86%,
+            rgba(250, 248, 244, 1) 100%
+        );
+    }
 }
 
 .column-bg--halftone img {
@@ -298,7 +302,7 @@ body {
     display: inline-flex;
     align-items: center;
     pointer-events: auto;
-    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Geist Mono', 'Geist', monospace;
     font-style: normal;
     font-weight: 400;
     font-size: var(--meta-size);
@@ -362,6 +366,11 @@ body {
     transition: color var(--transition-smooth);
 }
 
+/* Header links (name, About) and the subheader are set in Geist Mono */
+.global-nav .contact-link {
+    font-family: 'Geist Mono', 'Geist', monospace;
+}
+
 .contact-link {
     display: inline-block;
     text-transform: uppercase;
@@ -397,7 +406,7 @@ body {
 
 .hero-headline {
     font-size: clamp(1.48rem, 2.24vw, 2.6rem);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.32;
     letter-spacing: -0.022em; /* 10% tighter than -0.02em */
     text-transform: uppercase;
@@ -406,6 +415,7 @@ body {
 
 .hero-subheader {
     margin-top: clamp(18px, 2.6vh, 30px);
+    font-family: 'Geist Mono', 'Geist', monospace;
     font-size: var(--meta-size);
     font-weight: 400;
     letter-spacing: 0.04em;
@@ -726,9 +736,10 @@ body {
         background: linear-gradient(
             to bottom,
             rgba(250, 248, 244, 0) 0%,
-            rgba(250, 248, 244, 0) 50%,
-            rgba(250, 248, 244, 0.75) 82%,
-            rgba(250, 248, 244, 0.95) 100%
+            rgba(250, 248, 244, 0) 42%,
+            rgba(250, 248, 244, 0.45) 62%,
+            rgba(250, 248, 244, 0.86) 80%,
+            rgba(250, 248, 244, 1) 100%
         );
     }
 
@@ -848,6 +859,7 @@ body {
 }
 
 .cs-x-brand {
+    font-family: 'Geist Mono', 'Geist', monospace; /* same as the name on both pages */
     top: var(--col-pad-y);
     /* Shifts right to leave room for the case study's back arrow (1.3em arrow + 0.6em gap) */
     left: calc(var(--col-pad-x) + var(--meta-size) * 1.9);
@@ -883,11 +895,52 @@ body {
     }
 }
 
+/* While the photo retreats into it, its column holds its in-focus state with no transitions, so
+   the photo lands exactly where the column's own copy rests (hover zoom can't move it mid-way) */
+.grid-column.is-return-col .column-bg {
+    opacity: 1;
+    transition: none;
+}
+
+.grid-column.is-return-col .column-bg img {
+    transform: scale(1);
+    transition: none;
+}
+
+.grid-column.is-return-col .column-bg--halftone {
+    opacity: 0;
+}
+
+/* Coming back from a case study: its photo covers the page from the first paint, until the
+   return animation's overlay (same photo, same crop) takes over */
+.is-returning::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9400;
+    pointer-events: none;
+    background: var(--return-src) var(--return-pos) / cover no-repeat;
+    background-color: var(--cream);
+}
+
+@media (min-width: 961px) {
+    .is-returning::after {
+        transform: scale(var(--return-zoom, 1));
+        transform-origin: var(--return-origin, 50% 50%);
+    }
+}
+
 /* The originals hide under their moving copies */
-.is-leaving .global-nav-left,
-.is-leaving .hero-overlay:not(.cs-expand-text .hero-overlay),
 .is-leaving .grid-column.is-leaving-col .column-title {
     visibility: hidden;
+}
+
+/* The name and headline only have moving copies on wide screens (on phones the photo just covers them) */
+@media (min-width: 961px) {
+    .is-leaving .global-nav-left,
+    .is-leaving .hero-overlay:not(.cs-expand-text .hero-overlay) {
+        visibility: hidden;
+    }
 }
 
 .is-leaving .custom-cursor,

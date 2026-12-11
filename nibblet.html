@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nibblet - Dianne De Leon</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="case-study.css?v=7">
+    <script>
+        // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
+        // label and tags) move in together, already in their final typeface. Capped at 1.2s.
+        (() => {
+            const root = document.documentElement;
+            root.classList.add('cs-loading');
+            const ready = () => root.classList.remove('cs-loading');
+            setTimeout(ready, 1200);
+            if (document.fonts && document.fonts.load) {
+                Promise.all([document.fonts.load('400 1em "Geist"'), document.fonts.load('400 1em "Geist Mono"')]).then(ready, ready);
+            } else {
+                ready();
+            }
+        })();
+    </script>
+</head>
+
+<body>
+    <a href="index.html" class="cs-back" id="csBack" aria-label="Back to all work">
+        <!-- iconoir arrow-left, inlined so it draws immediately (no wait for the icon stylesheet) -->
+        <svg class="cs-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
+    </a>
+
+    <!-- Full-bleed hero: the homepage photo expands into this (keep object-position in step
+         with data-hero-pos on the homepage link) -->
+    <div class="cs-hero-image">
+        <img src="Images/web/Nibblet.jpeg" alt="Nibblet app on a phone" style="object-position: 70% 61%; --hero-zoom: 1.3; --hero-origin: 100% 97%;" fetchpriority="high">
+        <a href="index.html" class="cs-hero-brand" aria-label="Back to all work">
+            <svg class="cs-hero-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
+            <span>Dianne De Leon</span>
+        </a>
+        <p class="cs-hero-label">(Case study)</p>
+        <h1 class="cs-hero-title">Nibblet <br>Recipe Saver</h1>
+        <p class="cs-hero-tags">[Team] / [Context] / [Season Year]</p>
+    </div>
+
+    <main class="cs-main">
+
+        <section class="cs-meta cs-grid">
+        <div class="cs-meta-col"><span class="cs-meta-title">Role</span>
+        <ul class="cs-meta-list"><li>[Your role]</li></ul></div>
+        <div class="cs-meta-col"><span class="cs-meta-title">Disciplines</span>
+        <ul class="cs-meta-list"><li>[Discipline]</li><li>[Discipline]</li><li>[Discipline]</li></ul></div>
+        <div class="cs-meta-col"><span class="cs-meta-title">Platform</span>
+        <ul class="cs-meta-list"><li>[Platform]</li></ul></div>
+        <div class="cs-meta-col"><span class="cs-meta-title">Tools</span>
+        <ul class="cs-meta-list"><li>[Tool]</li><li>[Tool]</li><li>[Tool]</li></ul></div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Context</h2>
+        <div class="cs-content">
+        <h3>[One-sentence framing of who struggles with what, and why it matters.]</h3>
+        <p>[A short personal hook: what you noticed about saving and cooking from recipes, and the question it raised. Then how you set out to learn more.]</p>
+        <h4 class="cs-subhead">Preliminary interviews</h4>
+        <ul><li>[Number] participants</li><li>[Age range]</li><li>[Shared trait]</li><li>[Shared trait]</li></ul>
+        <h4 class="cs-subhead">Insights</h4>
+        <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1.25rem;">
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-book" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div><span style="color: var(--text-muted); font-weight: 600;">[Insight headline.]</span><span style="color: var(--text-main);"> [Supporting detail or quote from an interview.]</span></div></li>
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-bookmark" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div><span style="color: var(--text-muted); font-weight: 600;">[Insight headline.]</span><span style="color: var(--text-main);"> [Supporting detail or quote from an interview.]</span></div></li>
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-clock" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div><span style="color: var(--text-muted); font-weight: 600;">[Insight headline.]</span><span style="color: var(--text-main);"> [Supporting detail or quote from an interview.]</span></div></li>
+        </ul>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Problem</h2>
+        <div class="cs-content">
+        <h3>[The core problem, stated in one line.]</h3>
+        <p>[Two or three sentences on what people need, what gets in the way today, and the cost of that friction.]</p>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Solution Highlights</h2>
+        <div class="cs-content">
+        <h3>[Nibblet is an app that… one-line pitch.]</h3>
+        <p>[Who it's for and what they no longer have to do.]</p>
+        <h3>[Feature 1 headline]</h3>
+        <p>[What the feature does and the need it answers.]</p>
+        <div class="cs-image-content">Feature 1 Placeholder</div>
+        <h3>[Feature 2 headline]</h3>
+        <p>[What the feature does and the need it answers.]</p>
+        <div class="cs-image-content">Feature 2 Placeholder</div>
+        <h3>[Feature 3 headline]</h3>
+        <p>[What the feature does and the need it answers.]</p>
+        <div class="cs-image-content">Feature 3 Placeholder</div>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Archetypes</h2>
+        <div class="cs-content">
+        <h3>[Who you designed for, in one line.]</h3>
+        <p>[What these users share, and how they differ in needs and behaviours.]</p>
+        <div class="cs-image-content">Archetypes Placeholder</div>
+        <h4 class="cs-subhead">Opportunities</h4>
+        <p>[Pain points from the research that became opportunity areas.]</p>
+        <div class="cs-image-content">Opportunity Mapping Placeholder</div>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Wireframes</h2>
+        <div class="cs-content">
+        <h3>[How the opportunity areas shaped the first screens.]</h3>
+        <p>[What you built at low fidelity and how you tested it.]</p>
+        <div class="cs-image-row"><div class="cs-image-half">Before Testing Wireframes</div><div class="cs-image-half">After Testing Wireframes</div></div>
+        <h4 class="cs-subhead">User Flow</h4>
+        <p>[What the flow diagram helped you identify.]</p>
+        <div class="cs-image-content">User Flow Diagram Placeholder</div>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Usability Tests</h2>
+        <div class="cs-content">
+        <h3>[The biggest takeaway from testing, in one line.]</h3>
+        <p>[Number of rounds, participants and who they were.]</p>
+        <ul><li>Round 1: [Prototype fidelity]</li><li>Round 2: [Prototype fidelity]</li></ul>
+        <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-warning-triangle" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div>
+        <p><strong>[Finding 1.]</strong> [What participants did or said, and what you changed in response.]</p>
+        <div class="cs-image-row" style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><div class="cs-image-half">Before Placeholder</div><div class="cs-image-half">After Placeholder</div></div>
+        <div class="cs-image-caption">[Caption describing the change]</div>
+        </div></li>
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-app-window" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div>
+        <p><strong>[Finding 2.]</strong> [What participants did or said, and what you changed in response.]</p>
+        <div class="cs-image-row" style="margin-top: 1.5rem; margin-bottom: 0.5rem;"><div class="cs-image-half">Before Placeholder</div><div class="cs-image-half">After Placeholder</div></div>
+        <div class="cs-image-caption">[Caption describing the change]</div>
+        </div></li>
+        </ul>
+        <p class="cs-quote">"[A memorable participant quote.]" <br>— [Name, age, occupation]</p>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Next Steps</h2>
+        <div class="cs-content">
+        <h3>[Where the project stands now.]</h3>
+        <p>[Short lead-in to what's next.]</p>
+        <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-import" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div><strong>[Next step.]</strong> [Why it matters and how you'd approach it.]</div></li>
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-user-plus" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div><strong>[Next step.]</strong> [Why it matters and how you'd approach it.]</div></li>
+        <li style="display: flex; gap: 0.75rem; align-items: flex-start;"><i class="iconoir-search" style="font-size: 1.5rem; color: var(--accent-color); margin-top: 2px;"></i><div><strong>[Next step.]</strong> [Why it matters and how you'd approach it.]</div></li>
+        </ul>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">Learnings</h2>
+        <div class="cs-content">
+        <h3>[Learning 1.]</h3>
+        <p>[What happened and what you'd carry forward.]</p>
+        <h3>[Learning 2.]</h3>
+        <p>[What happened and what you'd carry forward.]</p>
+        <h3>[Learning 3.]</h3>
+        <p>[What happened and what you'd carry forward.]</p>
+        </div>
+        </section>
+        <section class="cs-section cs-grid">
+        <h2 class="cs-section-title">The End</h2>
+        <div class="cs-content">
+        <h3>Thank you so much for reading.</h3>
+        <p>If you're interested in hearing more about this project or others, please reach out and I'd be happy to chat.</p>
+        <p><a href="mailto:deleondiannet@gmail.com" style="color: var(--text-main); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;">deleondiannet@gmail.com</a></p>
+        </div>
+        </section>
+        <a class="cs-next cs-grid" href="now-what.html">
+        <p class="cs-label">(Next project)</p>
+        <h2 class="cs-next-title">Now What?</h2>
+        <p class="cs-next-text">Helping people combat choice paralysis &amp; plan their free time efficiently<br>Solo / Startup / Spring 2025</p>
+        </a>
+
+    </main>
+
+    <footer class="cs-footer cs-grid">
+        <p>&copy; 2026 Dianne De Leon</p>
+        <p>
+            <a href="mailto:deleondiannet@gmail.com">Email</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Resume</a>
+        </p>
+    </footer>
+
+    <script>
+        // Fixed back arrow: hidden over the photo (the hero has its own, beside the name), shown once the photo has scrolled up past it
+        (() => {
+            const back = document.getElementById('csBack');
+            const hero = document.querySelector('.cs-hero-image');
+            if (!back || !hero) return;
+            const update = () => {
+                const arrowMid = back.getBoundingClientRect().top + back.offsetHeight / 2;
+                back.classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom < arrowMid);
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+
+        // Back to the homepage: the photo retreats into its column there. This page fades its hero
+        // labels, scrolls back up to the photo if needed, and leaves a note for the homepage
+        // saying which photo to start from (and how it's cropped).
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const heroImg = document.querySelector('.cs-hero-image img');
+            if (!heroImg) return;
+            const page = location.pathname.split('/').pop() || '';
+            let going = false;
+            const leaveNote = (via) => {
+                const style = getComputedStyle(heroImg);
+                try {
+                    sessionStorage.setItem('cs-return', JSON.stringify({
+                        via,
+                        href: page,
+                        src: heroImg.currentSrc || heroImg.src,
+                        pos: style.objectPosition,
+                        zoom: heroImg.style.getPropertyValue('--hero-zoom').trim() || 1,
+                        origin: heroImg.style.getPropertyValue('--hero-origin').trim() || '50% 50%',
+                        t: Date.now(),
+                    }));
+                } catch (err) { /* no storage: plain navigation */ }
+            };
+            // A note from an earlier page doesn't apply here
+            try { sessionStorage.removeItem('cs-return'); } catch (err) { /* ignore */ }
+            // Leaving any other way (e.g. the browser's back button): the homepage plays the
+            // return only if it was reached by back/forward
+            window.addEventListener('pagehide', () => { if (!going) leaveNote('history'); });
+            document.querySelectorAll('#csBack, .cs-hero-brand').forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    if (going) return;
+                    going = true;
+                    leaveNote('arrow');
+                    // The labels that have no counterpart on the homepage fade out on the way
+                    document.querySelectorAll('.cs-hero-label, .cs-hero-tags, .cs-hero-arrow, #csBack').forEach((el) => {
+                        el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }],
+                            { duration: 160, easing: 'ease-out', fill: 'forwards' });
+                    });
+                    const go = () => { window.location.href = link.href; };
+                    const minWait = new Promise((r) => setTimeout(r, 160));
+                    const atTop = new Promise((r) => {
+                        if (window.scrollY <= 0) return r();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        const t0 = performance.now();
+                        const check = () => (window.scrollY <= 1 || performance.now() - t0 > 1000) ? r() : requestAnimationFrame(check);
+                        requestAnimationFrame(check);
+                    });
+                    Promise.all([minWait, atTop]).then(() => {
+                        window.scrollTo(0, 0);
+                        go();
+                    });
+                });
+            });
+            // Coming back to this page with the browser's back button can restore it mid-exit
+            window.addEventListener('pageshow', (e) => {
+                if (!e.persisted) return;
+                going = false;
+                try { sessionStorage.removeItem('cs-return'); } catch (err) { /* ignore */ }
+                document.querySelectorAll('.cs-hero-label, .cs-hero-tags, .cs-hero-arrow, #csBack')
+                    .forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+            });
+        })();
+
+        // Placeholder links (LinkedIn, Resume) shouldn't jump to the top of the page
+        document.querySelectorAll('a[href="#"]').forEach((link) => {
+            link.addEventListener('click', (e) => e.preventDefault());
+        });
+
+        // Sections fade up as they come into view
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.cs-section').forEach((section) => sectionObserver.observe(section));
+    </script>
+</body>
+
+</html>
