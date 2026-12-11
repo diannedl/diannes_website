@@ -771,6 +771,10 @@ a {
     animation: ab-fade-up 1s var(--ease) 0.2s both;
 }
 
+.ab-intro .cs-section-title {
+    animation: ab-fade-up 1s var(--ease) 0.2s both; /* loads in with the text */
+}
+
 .ab-text s {
     color: #B9B4AA; /* a little darker than the faded text, so the struck phrase stays readable */
 }
@@ -862,9 +866,24 @@ a {
 }
 
 /* Photo caption and the Connect title: phones only */
-.ab-caption,
+/* Photo caption: small italic line under the photo, on the column edge */
+.ab-photo {
+    row-gap: 8px;
+}
+
+.ab-caption {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 var(--col-pad-x);
+    font-size: 0.8125rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--muted-gray);
+}
+
+/* Connect: in the first column beside the text, like the About title (not sticky) */
 .ab-connect-title {
-    display: none;
+    position: static;
 }
 
 @media (max-width: 960px) {
@@ -937,23 +956,10 @@ a {
 
     .ab-photo {
         padding-bottom: 16px; /* the caption sits 8px under the photo, 16px above Connect */
-        row-gap: 8px;
     }
 
     .ab-caption {
-        display: block;
         grid-column: 1;
-        margin: 0;
-        padding: 0 var(--col-pad-x);
-        font-size: 0.8125rem;
-        font-style: italic;
-        line-height: 1.4;
-        color: var(--muted-gray);
-    }
-
-    .ab-connect-title {
-        display: block;
-        margin: 0 0 -8px; /* 20px to the text below, as under the About title */
     }
 
     .ab-contact {
@@ -970,7 +976,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ab-text {
+    .ab-text,
+    .ab-intro .cs-section-title {
         animation: none;
     }
 }
