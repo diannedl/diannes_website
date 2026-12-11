@@ -755,7 +755,7 @@ body {
         position: static;
         width: 100%;
         order: -1;
-        padding: 56px 24px 32px;
+        padding: 56px 24px; /* same space below the headline block as above it */
         border-bottom: 1px solid var(--divider);
     }
 
@@ -910,8 +910,8 @@ body {
 .cs-x-brand {
     font-family: 'Geist Mono', 'Geist', monospace; /* same as the name on both pages */
     top: var(--col-pad-y);
-    /* Shifts right to leave room for the case study's back arrow (1.3em arrow + 0.6em gap) */
-    left: calc(var(--col-pad-x) + var(--meta-size) * 1.9);
+    /* Shifts right to leave room for the case study's back arrow (1.3em arrow + 8px gap) */
+    left: calc(var(--col-pad-x) + var(--meta-size) * 1.3 + 8px);
     font-size: var(--meta-size);
     line-height: 1.3;
     letter-spacing: -0.01em;
@@ -934,7 +934,7 @@ body {
 @media (max-width: 960px) {
     .cs-x-brand {
         top: 20px;
-        left: calc(24px + var(--meta-size) * 1.9);
+        left: calc(24px + var(--meta-size) * 1.3 + 8px);
     }
 
     .cs-x-title {

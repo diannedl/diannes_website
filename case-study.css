@@ -14,7 +14,7 @@
     --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
     /* Back arrow: as tall as a line of the name, with a gap before the name */
     --arrow-size: calc(var(--meta-size) * 1.3);
-    --arrow-gap: calc(var(--meta-size) * 0.6);
+    --arrow-gap: 8px;
     /* Padding around the arrow: the circle on mobile, and the tap/click area everywhere */
     --back-pad: 8px;
     --top-row-h: calc(var(--col-pad-y) + var(--arrow-size));
