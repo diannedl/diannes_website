@@ -27,6 +27,8 @@
         x = e.clientX;
         y = e.clientY;
         cursor.classList.add('is-visible');
+        const link = e.target.closest && e.target.closest('a, button');
+        cursor.classList.toggle('is-on-link', !!link); // grows by 2px over a link
         if (!queued) {
             queued = true;
             requestAnimationFrame(draw);

@@ -126,20 +126,25 @@ a {
     top: 0;
     left: 0;
     z-index: 10000;
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
     border-radius: 50%;
     background-color: var(--cream);
     mix-blend-mode: difference; /* dark on cream, light on dark photos */
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, scale 0.15s ease;
     will-change: transform;
 }
 
 .site-cursor.is-visible {
     opacity: 1;
+}
+
+/* Over a link it grows by 2px (18px to 20px) */
+.site-cursor.is-on-link {
+    scale: calc(20 / 18);
 }
 
 /* The name links back home, so it's underlined like the other links */

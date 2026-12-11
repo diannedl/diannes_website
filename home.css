@@ -60,12 +60,17 @@ body {
 .custom-cursor::after {
     content: '';
     display: block;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background-color: var(--dark-gray);
     transform: translate(-50%, -50%);
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, scale 0.15s ease;
+}
+
+/* Over a link it grows by 2px (18px to 20px) */
+.custom-cursor.is-on-link::after {
+    scale: calc(20 / 18);
 }
 
 .custom-cursor.is-visible {

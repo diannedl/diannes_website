@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=52">
+    <link rel="stylesheet" href="home.css?v=53">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -479,7 +479,7 @@
                 if (isCursorVisible) {
                     const gx = mouseX + window.scrollX;
                     const gy = mouseY + window.scrollY;
-                    const clip = `circle(10px at ${gx}px ${gy}px)`;
+                    const clip = `circle(${cursor.classList.contains('is-on-link') ? 10 : 9}px at ${gx}px ${gy}px)`;
                     textMirror.style.clipPath = clip;
                     textMirror.style.webkitClipPath = clip;
                 } else {
@@ -597,6 +597,9 @@
                 mouseY = e.clientY;
                 isCursorVisible = true;
                 cursor.classList.add('is-visible');
+                // Grows by 2px over a text link (not the whole-column project links)
+                const link = e.target.closest && e.target.closest('a, button');
+                cursor.classList.toggle('is-on-link', !!link && !link.classList.contains('column-hit-area'));
                 updateCursorAppearance();
             }, { passive: true });
 
