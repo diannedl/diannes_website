@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=27">
+    <link rel="stylesheet" href="case-study.css?v=28">
     <script>
         // Hold the top row's slide-ins until the font has loaded, so the arrow and name move in
         // together, already in their final typeface. Capped at 1.2s.
@@ -141,9 +141,9 @@
                 return;
             }
             const SCRAMBLE_CHARS = '#$&*+=?/<>!0123456789';
-            const SETTLE_AFTER = 520;  // ms of symbols before a word starts to decode
-            const WORD_STEP = 160;     // ms between words starting to decode
-            const LETTER_STEP = 60;    // ms between letters settling
+            const SETTLE_AFTER = 420;  // ms of symbols before a word starts to decode
+            const WORD_STEP = 130;     // ms between words starting to decode
+            const LETTER_STEP = 50;    // ms between letters settling
             const TICK = 55;           // ms between symbol changes
             const esc = (c) => c.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;');
             const randomChar = () => SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
