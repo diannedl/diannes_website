@@ -758,8 +758,8 @@ a {
     color: transparent;
     background-image: linear-gradient(
         to bottom,
-        var(--dark-gray) calc(var(--center-offset, 48vh) - 150px),
-        #D4CFC5 calc(var(--center-offset, 48vh) + 150px)
+        var(--dark-gray) calc(var(--center-offset, 48vh) - var(--fade-half, 150px)),
+        #D4CFC5 calc(var(--center-offset, 48vh) + var(--fade-half, 150px))
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -862,8 +862,15 @@ a {
     }
 
     .ab-top,
-    .ab-page .cs-back {
+    .ab-page .cs-back,
+    .ab-page .cs-footer {
         display: none;
+    }
+
+    /* More of the text is dark: the dark part reaches further down the screen (see the script),
+       with a shorter fade into the light gray */
+    .ab-text {
+        --fade-half: 120px;
     }
 
     .ab-mnav {

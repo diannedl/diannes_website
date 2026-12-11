@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=12">
+    <link rel="stylesheet" href="case-study.css?v=13">
     <script>
         // Hold the top row's slide-ins until the font has loaded, so the arrow and name move in
         // together, already in their final typeface. Capped at 1.2s.
@@ -117,7 +117,9 @@
             const text = document.getElementById('abText');
             if (!text) return;
             const update = () => {
-                const offset = window.innerHeight * 0.48 - text.getBoundingClientRect().top;
+                // Phones: the dark part reaches further down the screen, so more of it is legible
+                const line = matchMedia('(max-width: 960px)').matches ? 0.62 : 0.48;
+                const offset = window.innerHeight * line - text.getBoundingClientRect().top;
                 text.style.setProperty('--center-offset', `${offset}px`);
             };
             window.addEventListener('scroll', update, { passive: true });
