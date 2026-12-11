@@ -912,6 +912,7 @@ a {
     }
 
     .ab-intro {
+        border-top: 0; /* the cherry header sits right above it */
         padding-top: 24px;
         padding-bottom: 56px;
         row-gap: 20px;

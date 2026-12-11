@@ -755,7 +755,7 @@ body {
         position: static;
         width: 100%;
         order: -1;
-        padding: 56px 24px; /* same space below the headline block as above it */
+        padding: 48px 24px; /* same space below the headline block as above it */
         border-bottom: 1px solid var(--divider);
     }
 
