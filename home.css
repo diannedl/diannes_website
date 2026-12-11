@@ -680,12 +680,15 @@ body {
         background-color: var(--cherry); /* the accent bar at the top of the page */
     }
 
-    /* The page itself is cherry and all content sits on the cream grid, so cherry only shows
-       in the header. Browsers that tint their toolbar from the page colour (Safari's glass
+    /* The page itself is cherry on its top half (cream below) and all content sits on the
+       cream grid, so cherry only shows in the header. Browsers that tint their toolbar from the page colour (Safari's glass
        address bar on iPhone) then match the header. */
-    html,
+    html {
+        background: var(--cream) linear-gradient(to bottom, var(--cherry) 50%, var(--cream) 50%) no-repeat;
+    }
+
     body {
-        background-color: var(--cherry);
+        background: transparent;
     }
 
     .global-nav-left,
@@ -724,7 +727,7 @@ body {
     .site-footer {
         display: flex;
         justify-content: flex-end;
-        padding: 24px; /* same as the image sections' padding */
+        padding: 40px 24px; /* 50% taller than with the image sections' 24px */
     }
 
     .site-footer .contact-nav {
