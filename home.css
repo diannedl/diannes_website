@@ -762,7 +762,7 @@ body {
         position: static;
         width: 100%;
         order: -1;
-        padding: 48px 24px; /* same space below the headline block as above it */
+        padding: 48px 24px 40px; /* 8px less below the "(selected work)" line than above the headline */
         border-bottom: 1px solid var(--divider);
     }
 
