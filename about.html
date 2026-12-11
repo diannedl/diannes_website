@@ -8,13 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=11">
+    <link rel="stylesheet" href="case-study.css?v=12">
     <script>
         // Hold the top row's slide-ins until the font has loaded, so the arrow and name move in
         // together, already in their final typeface. Capped at 1.2s.
         (() => {
             const root = document.documentElement;
             root.classList.add('cs-loading');
+            root.classList.add('ab-js'); // the contact links stay hidden until they scramble in
             const ready = () => root.classList.remove('cs-loading');
             setTimeout(ready, 1200);
             if (document.fonts && document.fonts.load) {
@@ -27,6 +28,15 @@
 </head>
 
 <body class="ab-page">
+    <!-- Phones: the homepage's cherry header -->
+    <header class="ab-mnav">
+        <a href="index.html" class="ab-mnav-brand">Dianne De Leon</a>
+        <nav aria-label="Site">
+            <a href="index.html#work">Work</a>
+            <a href="about.html" aria-current="page">About</a>
+        </nav>
+    </header>
+
     <!-- Fixed back arrow: appears once the top row (which has its own arrow) has scrolled away -->
     <a href="index.html" class="cs-back" id="csBack" aria-label="Back to all work">
         <svg class="cs-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
@@ -68,7 +78,7 @@
         <section class="cs-section cs-grid ab-contact" id="contact">
             <div class="ab-contact-body">
                 <p class="ab-contact-text">Thank you for stopping by. If you'd like to chat, please connect with me.</p>
-                <p class="ab-contact-links">
+                <p class="ab-contact-links" id="abLinks">
                     <a href="mailto:deleondiannet@gmail.com">Email</a>
                     <a href="#">LinkedIn</a>
                     <a href="#">Resume</a>
@@ -113,6 +123,67 @@
             window.addEventListener('scroll', update, { passive: true });
             window.addEventListener('resize', update, { passive: true });
             update();
+        })();
+
+        // Contact links: hidden until the section scrolls into view, then each word cycles through
+        // symbols and settles letter by letter, left to right (as the homepage headline does)
+        (() => {
+            const box = document.getElementById('abLinks');
+            if (!box) return;
+            const links = Array.from(box.querySelectorAll('a'));
+            const reveal = () => box.classList.add('is-revealed');
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                reveal();
+                return;
+            }
+            const SCRAMBLE_CHARS = '#$&*+=?/<>!0123456789';
+            const SETTLE_AFTER = 520;  // ms of symbols before a word starts to decode
+            const WORD_STEP = 160;     // ms between words starting to decode
+            const LETTER_STEP = 60;    // ms between letters settling
+            const TICK = 55;           // ms between symbol changes
+            const esc = (c) => c.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;');
+            const randomChar = () => SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+            const run = () => {
+                const words = links.map((a) => {
+                    const word = a.textContent;
+                    a.setAttribute('aria-label', word);
+                    // Hold each word at its real width so the symbols don't shift the row
+                    a.style.display = 'inline-block';
+                    a.style.width = `${a.getBoundingClientRect().width}px`;
+                    a.style.whiteSpace = 'nowrap';
+                    return word;
+                });
+                const start = performance.now();
+                const tick = () => {
+                    const t = performance.now() - start;
+                    let done = true;
+                    links.forEach((a, i) => {
+                        const word = words[i];
+                        const settleAt = SETTLE_AFTER + i * WORD_STEP;
+                        const html = Array.from(word, (ch, n) =>
+                            (!/[a-z]/i.test(ch) || t >= settleAt + n * LETTER_STEP)
+                                ? ch
+                                : `<span class="scramble-char">${esc(randomChar())}</span>`
+                        ).join('');
+                        if (html === word) {
+                            if (a.children.length) a.textContent = word;
+                        } else {
+                            a.innerHTML = html;
+                            done = false;
+                        }
+                    });
+                    if (!done) return setTimeout(tick, TICK);
+                    links.forEach((a) => { a.style.display = ''; a.style.width = ''; a.style.whiteSpace = ''; });
+                };
+                tick();
+                reveal();
+            };
+            const io = new IntersectionObserver((entries) => {
+                if (!entries.some((e) => e.isIntersecting)) return;
+                io.disconnect();
+                Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(run);
+            }, { threshold: 0.6 });
+            io.observe(box);
         })();
 
         // Placeholder links (LinkedIn, Resume) shouldn't jump to the top of the page
