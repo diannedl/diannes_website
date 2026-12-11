@@ -8,8 +8,9 @@
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
     --placeholder: #ECE8E0;
-    --col-pad-x: clamp(20px, 2.2vw, 36px);
-    --col-pad-y: clamp(24px, 3vh, 40px);
+    /* Spacing follows a 4/8 px grid (same column padding as the homepage) */
+    --col-pad-x: 32px;
+    --col-pad-y: 28px;
     --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
     /* Back arrow: as tall as a line of the name, with a gap before the name */
     --arrow-size: calc(var(--meta-size) * 1.3);
@@ -291,7 +292,7 @@ a {
 .cs-meta-col {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 8px;
 }
 
 .cs-meta-list {
@@ -301,7 +302,7 @@ a {
 }
 
 .cs-meta-list li + li {
-    margin-top: 0.2rem;
+    margin-top: 4px;
 }
 
 /* ─── Sections: title in column 1, everything else (text and images) in columns 2–3. Column 4
@@ -365,7 +366,7 @@ a {
 
 .cs-subhead + p,
 .cs-subhead + ul {
-    margin-top: -0.9rem !important;
+    margin-top: -16px !important;
 }
 
 /* Nothing heavier than Medium (500) */
@@ -401,7 +402,7 @@ a {
 }
 
 .cs-content li + li {
-    margin-top: 0.35rem;
+    margin-top: 4px;
 }
 
 /* Icon-led list items: plain dark icons, no accent colour */
@@ -531,7 +532,7 @@ a {
 
 .cs-next-text {
     grid-column: 2 / 4;
-    margin-top: clamp(18px, 2.6vh, 30px);
+    margin-top: 24px;
     max-width: 40em;
     color: var(--muted-gray);
 }
@@ -556,7 +557,7 @@ a {
     grid-column: 3 / 5;
     display: flex;
     justify-content: flex-end;
-    gap: 1.1rem;
+    gap: 16px;
 }
 
 .cs-footer a {
@@ -570,6 +571,12 @@ a {
 }
 
 /* ─── Phones & tablets: one column, like the homepage ─── */
+@media (min-width: 961px) and (max-width: 1199px) {
+    :root {
+        --col-pad-x: 24px;
+    }
+}
+
 @media (max-width: 960px) {
     :root {
         --col-pad-x: 24px;
@@ -734,7 +741,7 @@ a {
     grid-column: 2 / 4;
     display: flex;
     flex-direction: column;
-    gap: 0.9em;
+    gap: 24px;
     font-size: clamp(1.48rem, 2.24vw, 2.6rem);
     font-weight: 400;
     line-height: 1.32;
@@ -806,7 +813,7 @@ a {
 .ab-contact-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3em 1em;
+    gap: 8px 32px;
     font-size: clamp(1.48rem, 2.24vw, 2.6rem);
     line-height: 1.32;
     letter-spacing: -0.022em;
