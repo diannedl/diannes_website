@@ -4,6 +4,7 @@
     --dark-gray: #1E1E1C;
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
+    --cherry: #4C1223; /* deep cherry / burgundy accent */
     --col-pad-x: clamp(20px, 2.2vw, 36px);
     --col-pad-y: clamp(24px, 3vh, 40px);
     --meta-size: clamp(0.84rem, 1.08vw, 1.12rem);
@@ -667,9 +668,9 @@ body {
         align-items: center;
         flex-wrap: wrap;
         gap: 12px 20px;
-        padding: 20px 24px;
-        border-bottom: 1px solid var(--divider);
-        background-color: var(--cream);
+        padding: 15px 24px;
+        border-bottom: 0;
+        background-color: var(--cherry); /* the accent bar at the top of the page */
     }
 
     .global-nav-left,
@@ -677,13 +678,21 @@ body {
         padding: 0;
     }
 
+    /* Cream text on the cherry bar (no cream halo: that's for the photos on wide screens) */
+    .global-nav .brand-name,
+    .global-nav .contact-nav {
+        text-shadow: none;
+    }
+
+    .global-nav .brand-name,
+    .global-nav .contact-link,
     .global-nav.is-col1-active .brand-name,
     .global-nav.is-col1-active .brand-text,
     .global-nav.is-col4-active .contact-nav,
     .global-nav.is-col4-active .contact-sep,
     .global-nav.is-col4-active .contact-link,
     .global-nav.is-col4-active .link-text {
-        color: var(--dark-gray);
+        color: var(--cream);
     }
 
     .contact-nav {
@@ -895,6 +904,14 @@ body {
     }
 }
 
+/* The symbols that cycle in the headline during the load-in (wide screens; the settled words keep
+   the headline colour) */
+@media (min-width: 961px) {
+    .scramble-char {
+        color: var(--cherry);
+    }
+}
+
 /* While the photo retreats into it, its column holds its in-focus state with no transitions, so
    the photo lands exactly where the column's own copy rests (hover zoom can't move it mid-way) */
 .grid-column.is-return-col .column-bg {
@@ -923,11 +940,9 @@ body {
     background-color: var(--cream);
 }
 
-@media (min-width: 961px) {
-    .is-returning::after {
-        transform: scale(var(--return-zoom, 1));
-        transform-origin: var(--return-origin, 50% 50%);
-    }
+.is-returning::after {
+    transform: scale(var(--return-zoom, 1));
+    transform-origin: var(--return-origin, 50% 50%);
 }
 
 /* The originals hide under their moving copies */

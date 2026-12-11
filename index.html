@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=16">
+    <link rel="stylesheet" href="home.css?v=21">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -71,7 +71,7 @@
             <div class="column-bg">
                 <img src="Images/web/Nibblet.jpeg" alt="Nibblet - Recipe Saver" loading="eager" decoding="async">
             </div>
-            <a class="column-hit-area" href="nibblet.html" data-hero-pos="70% 61%" data-hero-zoom="1.3" data-hero-origin="100% 97%" aria-label="Nibblet - Recipe Saver"></a>
+            <a class="column-hit-area" href="nibblet.html" data-hero-pos="70% 61%" data-hero-zoom="1.3" data-hero-origin="100% 97%" data-hero-zoom-mobile="1.2" data-hero-origin-mobile="50% 100%" aria-label="Nibblet - Recipe Saver"></a>
 
             <div class="col-bottom">
                 <h2 class="column-title">NIBBLET <br>RECIPE SAVER</h2>
@@ -247,12 +247,19 @@
                         const key = el.dataset.i;
                         if (!frames[key]) {
                             const settleAt = RISE_DELAY(+key) + SETTLE_AFTER_RISE;
+                            // Still-cycling symbols are wrapped so they can take the accent colour
                             frames[key] = Array.from(word, (ch, n) =>
-                                (!/[a-z]/i.test(ch) || t >= settleAt + n * LETTER_STEP) ? ch : randomChar()
+                                (!/[a-z]/i.test(ch) || t >= settleAt + n * LETTER_STEP)
+                                    ? ch
+                                    : `<span class="scramble-char">${randomChar().replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')}</span>`
                             ).join('');
                         }
-                        el.textContent = frames[key];
-                        if (frames[key] !== word) done = false;
+                        if (frames[key] === word) {
+                            if (el.textContent !== word || el.children.length) el.textContent = word;
+                        } else {
+                            el.innerHTML = frames[key];
+                            done = false;
+                        }
                     });
                     if (!done) return setTimeout(tick, TICK);
                     all().forEach((el) => { el.style.width = ''; el.style.whiteSpace = ''; });
@@ -902,10 +909,13 @@
                 const heroH = Math.min(probe.offsetHeight || vh, vh);
                 probe.remove();
                 let full = coverRect({ left: 0, top: 0, width: vw, height: heroH }, aspect, parsePos(link.dataset.heroPos));
-                // The case study may zoom its hero further on wide screens (scale about an origin)
-                const zoom = parseFloat(link.dataset.heroZoom) || 1;
-                if (zoom !== 1 && vw > 960) {
-                    const [ox, oy] = parsePos(link.dataset.heroOrigin).map((f, i) => f * (i ? heroH : vw));
+                // The case study may zoom its hero further (scale about an origin), set separately for
+                // wide screens and phones
+                const wide = vw > 960;
+                const zoom = parseFloat(wide ? link.dataset.heroZoom : link.dataset.heroZoomMobile) || 1;
+                if (zoom !== 1) {
+                    const origin = wide ? link.dataset.heroOrigin : link.dataset.heroOriginMobile;
+                    const [ox, oy] = parsePos(origin).map((f, i) => f * (i ? heroH : vw));
                     full = {
                         left: ox + (full.left - ox) * zoom,
                         top: oy + (full.top - oy) * zoom,

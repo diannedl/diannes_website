@@ -142,6 +142,15 @@ a {
     }
 }
 
+/* And on phones, with --hero-zoom-m / --hero-origin-m (Nibblet uses it to lift the phone up the
+   screen). Keep in step with data-hero-zoom-mobile and data-hero-origin-mobile on the homepage link. */
+@media (max-width: 960px) {
+    .cs-hero-image img {
+        transform: scale(var(--hero-zoom-m, 1));
+        transform-origin: var(--hero-origin-m, 50% 50%);
+    }
+}
+
 /* Text on the hero. The homepage's click animation (home.css, .cs-expand-text) moves the name and
    column title into exactly these spots, so keep the two in step. */
 .cs-hero-image::after {

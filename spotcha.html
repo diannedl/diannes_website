@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=7">
+    <link rel="stylesheet" href="case-study.css?v=8">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -422,6 +422,7 @@
             if (!heroImg) return;
             const page = location.pathname.split('/').pop() || '';
             let going = false;
+            const wide = () => window.innerWidth > 960;
             const leaveNote = (via) => {
                 const style = getComputedStyle(heroImg);
                 try {
@@ -430,8 +431,9 @@
                         href: page,
                         src: heroImg.currentSrc || heroImg.src,
                         pos: style.objectPosition,
-                        zoom: heroImg.style.getPropertyValue('--hero-zoom').trim() || 1,
-                        origin: heroImg.style.getPropertyValue('--hero-origin').trim() || '50% 50%',
+                        // the zoom the hero is shown with at this width (see case-study.css)
+                        zoom: heroImg.style.getPropertyValue(wide() ? '--hero-zoom' : '--hero-zoom-m').trim() || 1,
+                        origin: heroImg.style.getPropertyValue(wide() ? '--hero-origin' : '--hero-origin-m').trim() || '50% 50%',
                         t: Date.now(),
                     }));
                 } catch (err) { /* no storage: plain navigation */ }
