@@ -767,7 +767,7 @@ a {
 }
 
 .ab-text s {
-    color: #D4CFC5;
+    color: #B9B4AA; /* a little darker than the faded text, so the struck phrase stays readable */
 }
 
 @keyframes ab-fade-up {
@@ -924,6 +924,10 @@ a {
 
     .ab-photo {
         padding-bottom: 56px;
+    }
+
+    .ab-contact {
+        padding-bottom: 72px; /* 16px more than the other sections */
     }
 
     .ab-text {

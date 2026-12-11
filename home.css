@@ -759,6 +759,10 @@ body {
         border-bottom: 1px solid var(--divider);
     }
 
+    .hero-overlay .hero-headline {
+        font-size: calc(1.48rem + 8px); /* 8px larger than the base size at phone widths */
+    }
+
     .hero-overlay .hero-subheader {
         margin-top: 40px;
     }
