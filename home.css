@@ -997,12 +997,9 @@ body {
     }
 }
 
-/* The symbols that cycle in the headline during the load-in (wide screens; the settled words keep
-   the headline colour) */
-@media (min-width: 961px) {
-    .scramble-char {
-        color: var(--accent);
-    }
+/* The symbols that cycle in the headline during the load-in (the settled words keep the headline colour) */
+.scramble-char {
+    color: var(--accent);
 }
 
 /* While the photo retreats into it, its column holds its in-focus state with no transitions, so

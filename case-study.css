@@ -999,10 +999,8 @@ a:focus-visible,
     visibility: hidden;
 }
 
-@media (min-width: 961px) {
-    .scramble-char {
-        color: var(--accent);
-    }
+.scramble-char {
+    color: var(--accent);
 }
 
 /* Phones: the homepage's header, fixed at the top, in place of the arrow row */
