@@ -635,6 +635,23 @@ body {
 .intro-play .global-nav-right { transition-delay: 500ms; }
 .intro-play .hero-subheader { transition-delay: 760ms; }
 
+/* Desktop: the name and "(Selected work)" wait until the photos have finished loading in,
+   then fade in (html.intro-late-hidden holds them back; html.intro-late-reveal runs the fade) */
+@media (min-width: 961px) {
+    .intro-late-hidden .global-nav-left,
+    .intro-late-hidden .hero-subheader {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    .intro-late-reveal .global-nav-left,
+    .intro-late-reveal .hero-subheader {
+        transition: opacity 0.9s ease, transform 1s var(--ease-out-expo);
+    }
+
+    .intro-late-reveal .hero-subheader { transition-delay: 120ms; }
+}
+
 /* Photos reveal from the bottom, one column after another; the halftone settles from a slight zoom */
 .intro .column-bg {
     clip-path: inset(100% 0 0 0);
