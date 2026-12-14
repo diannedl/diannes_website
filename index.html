@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=71">
+    <link rel="stylesheet" href="home.css?v=72">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -210,18 +210,14 @@
             // reveal at 3 × 150ms delay + 1.4s wipe = 1850ms. The slower eased-out moves (halftone
             // zoom, column titles) are ~99% settled by then, so ending the intro here doesn't jolt them.
             const IMAGES_DURATION = 1900;
+            const LATE_TEXT_AFTER = 1600; // ms from images starting until the name and subheader fade in
 
-            // Desktop: the name and "(Selected work)" fade in once the photos have finished loading in
+            // Desktop: the name and "(Selected work)" are held back until the photos have loaded in
             const lateText = window.matchMedia('(min-width: 961px)').matches;
             if (lateText) root.classList.add('intro-late-hidden');
 
             const finish = () => {
                 root.classList.remove('intro', 'intro-play', 'intro-images');
-                if (lateText) {
-                    root.classList.add('intro-late-reveal');
-                    root.classList.remove('intro-late-hidden');
-                    setTimeout(() => root.classList.remove('intro-late-reveal'), 1200);
-                }
                 document.dispatchEvent(new Event('intro:done')); // lets column hover effects switch on
             };
 
@@ -229,6 +225,12 @@
                 if (root.classList.contains('intro-images')) return;
                 root.classList.add('intro-images');
                 setTimeout(finish, IMAGES_DURATION);
+                // The name and "(Selected work)" start fading in as the last photo settles
+                if (lateText) setTimeout(() => {
+                    root.classList.add('intro-late-reveal');
+                    root.classList.remove('intro-late-hidden');
+                    setTimeout(() => root.classList.remove('intro-late-reveal'), 1200);
+                }, LATE_TEXT_AFTER);
             };
 
             // Scramble: the words cycle through symbols while they rise, then settle left to right.
