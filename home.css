@@ -4,8 +4,8 @@
     --dark-gray: #1E1E1C;
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
-    --accent: #3D4AF4; /* electric blue accent: the phone header, link hovers, the scrambling characters */
-    --accent-light: #8B94F8; /* a lighter version, for link hovers on top of photos */
+    --accent: #4844F4; /* blue-violet accent: the phone header, link hovers, the scrambling characters */
+    --accent-light: #958FF8; /* a lighter version, for link hovers on top of photos */
     --mobile-nav-h: 48px; /* height of the fixed electric blue header on phones */
     /* Spacing follows a 4/8 px grid */
     --col-pad-x: 32px;
