@@ -940,9 +940,10 @@ a:focus-visible,
 /* The photo runs edge to edge, with no dividers above or below it */
 .ab-photo {
     padding-top: 0;
-    padding-bottom: calc(var(--col-pad-y) * 3);
+    padding-bottom: calc(var(--col-pad-y) * 3 + 16px);
     padding-inline: 0;
     border-top: none;
+    container-type: inline-size; /* so the photo's height can follow its width (cqw) */
 }
 
 .ab-contact {
@@ -951,16 +952,23 @@ a:focus-visible,
 }
 
 .ab-image {
+    /* The photo is framed at 7:4 (4:5 on phones), then its top ~10% is cropped off,
+       rounded to a multiple of 8px */
+    --full-h: calc(100cqw * 4 / 7);
     grid-column: 1 / -1;
-    aspect-ratio: 7 / 4;
+    display: flex;
+    align-items: flex-end;
+    height: calc(var(--full-h) * 0.9);
+    height: calc(var(--full-h) - round(nearest, calc(var(--full-h) * 0.1), 8px));
     overflow: hidden;
     background-color: var(--placeholder);
 }
 
 .ab-image img {
     display: block;
+    flex: none;
     width: 100%;
-    height: 100%;
+    height: var(--full-h);
     object-fit: cover;
 }
 
@@ -1102,7 +1110,7 @@ a:focus-visible,
     }
 
     .ab-photo {
-        padding-bottom: 16px; /* the caption sits 8px under the photo, 16px above Connect */
+        padding-bottom: 32px; /* the caption sits 8px under the photo, 32px above Connect */
     }
 
     .ab-caption {
@@ -1118,7 +1126,7 @@ a:focus-visible,
     }
 
     .ab-image {
-        aspect-ratio: 4 / 5;
+        --full-h: calc(100cqw * 5 / 4);
     }
 }
 
