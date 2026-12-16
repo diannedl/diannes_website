@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="home.css?v=80">
+    <link rel="stylesheet" href="home.css?v=89">
     <script>
         // Set the load-in animation's starting state before first paint (skipped for reduced motion).
         // Coming back from a case study's back arrow skips it instead: the case study's photo is
@@ -680,7 +680,7 @@
         // Fires a 'halftone:ready' event on document once the first render has finished (or given up).
         document.addEventListener('DOMContentLoaded', () => {
             const CELL = 1;             // size of one dither pixel, in CSS px (2 device px on retina)
-            const INK = '30, 30, 28';   // --dark-gray
+            const INK = '29, 28, 34';   // --dark-gray
             const INK_ALPHA = 0.82;     // near-solid ink for crisper dots (the cream fades keep text readable)
             // 8×8 Bayer matrix: ordered dithering, so mid tones become a checkerboard / crosshatch
             // and darker tones fill in with denser ink pixels (like a 1-bit screen)

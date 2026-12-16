@@ -4,7 +4,7 @@
 
 :root {
     --cream: #FAF8F4;
-    --dark-gray: #1E1E1C;
+    --dark-gray: #1D1C22; /* near-black with the faintest indigo tint */
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
     --placeholder: #ECE8E0;
@@ -747,7 +747,7 @@ a:focus-visible,
         position: absolute;
         inset: 0;
         z-index: -1;
-        border: 1px solid rgba(30, 30, 28, 0.22);
+        border: 1px solid rgba(29, 28, 34, 0.22);
         border-radius: 50%;
         background-color: var(--cream);
     }

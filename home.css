@@ -1,7 +1,7 @@
 :root {
     /* Soft off-white cream & very dark gray for comfortable contrast */
     --cream: #FAF8F4;
-    --dark-gray: #1E1E1C;
+    --dark-gray: #1D1C22; /* near-black with the faintest indigo tint */
     --muted-gray: #5A5852;
     --divider: #DFDBD2;
     --accent: #4844F4; /* blue-violet accent: the phone header, link hovers, the scrambling characters */
@@ -128,9 +128,9 @@ body {
     z-index: 2;
     background: linear-gradient(
         to bottom,
-        rgba(30, 30, 28, 0.45) 0%,
-        rgba(30, 30, 28, 0.16) 45%,
-        rgba(30, 30, 28, 0.68) 100%
+        rgba(29, 28, 34, 0.45) 0%,
+        rgba(29, 28, 34, 0.16) 45%,
+        rgba(29, 28, 34, 0.68) 100%
     );
 }
 
