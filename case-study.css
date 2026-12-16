@@ -258,7 +258,7 @@ a {
     display: flex;
     align-items: center;
     gap: var(--arrow-gap);
-    letter-spacing: -0.01em;
+    letter-spacing: 0.04em; /* same tracking as "(Selected work)" */
     text-decoration: none;
 }
 
@@ -1076,6 +1076,10 @@ a:focus-visible,
 
     .ab-mnav a {
         color: inherit;
+    }
+
+    /* The name keeps its dotted underline, as on the homepage; the other links stay plain */
+    .ab-mnav a:not(.ab-mnav-brand) {
         text-decoration: none;
     }
 
@@ -1085,7 +1089,7 @@ a:focus-visible,
     }
 
     .ab-mnav-brand {
-        letter-spacing: -0.01em;
+        letter-spacing: 0.04em; /* same tracking as "(Selected work)" */
     }
 
     .ab-mnav nav {

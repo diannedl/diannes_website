@@ -316,7 +316,7 @@ body {
     font-style: normal;
     font-weight: 400;
     font-size: var(--meta-size);
-    letter-spacing: -0.01em;
+    letter-spacing: 0.04em; /* same tracking as "(Selected work)" */
     text-transform: uppercase;
     color: var(--dark-gray);
     text-decoration: none;
@@ -715,6 +715,18 @@ body {
         margin-top: 0;
         line-height: 1.3;
     }
+
+    /* The name, "(Selected work)" and the headline share one top line: the tops of their capitals.
+       In Geist the capitals start 0.3em below the top of the text at line-height 1.3, but 0.245em
+       below at the headline's 1.19, so the headline is pulled up by the difference. */
+    .hero-headline {
+        margin-top: calc(var(--meta-size) * 0.3 - 0.245em);
+    }
+
+    /* A flex row, so the name isn't pushed down by the line it would otherwise sit on */
+    .global-nav-left {
+        display: flex;
+    }
 }
 
 /* Responsive Tablet & Mobile Layout */
@@ -981,7 +993,7 @@ body {
     left: calc(var(--col-pad-x) + var(--meta-size) * 1.3 + 8px);
     font-size: var(--meta-size);
     line-height: 1.3;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.04em; /* same tracking as "(Selected work)" */
     text-decoration: underline dotted;
     text-decoration-thickness: max(1px, 0.06em);
     text-underline-offset: 0.22em;
