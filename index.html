@@ -157,9 +157,10 @@
         // nav and subheader fade in, then each photo is revealed bottom-up column by column
         // (once the halftones are ready) and each column title rises in after its photo.
         // Runs before the main script so the cursor's text copies include the word wrappers.
+        // The headline's closing phrase also re-shuffles every so often, with or without the load-in.
         (() => {
             const root = document.documentElement;
-            if (!root.classList.contains('intro')) return;
+            const intro = root.classList.contains('intro');
 
             // The headline's closing phrase rises in as symbols, then decodes letter by letter into the words
             const SCRAMBLE_WORDS = ['promote', 'joy', 'and', 'minimize', 'stress'];
@@ -201,7 +202,8 @@
 
             // The real headline for screen readers, while its words are scrambled
             document.querySelectorAll('h1.hero-headline').forEach((h) => h.setAttribute('aria-label', h.textContent.trim()));
-            document.querySelectorAll('.hero-headline, .column-title').forEach(splitWords);
+            // (the headline is always split, for the replays; the column titles only rise in the load-in)
+            document.querySelectorAll(intro ? '.hero-headline, .column-title' : '.hero-headline').forEach(splitWords);
             document.querySelectorAll('.grid-column').forEach((col, idx) => col.style.setProperty('--col', idx));
 
             const START_IMAGES_AFTER = 550;   // ms: let the headline lead
@@ -213,7 +215,7 @@
             const LATE_TEXT_AFTER = 1600; // ms from images starting until the name and subheader fade in
 
             // Desktop: the name and "(Selected work)" are held back until the photos have loaded in
-            const lateText = window.matchMedia('(min-width: 961px)').matches;
+            const lateText = intro && window.matchMedia('(min-width: 961px)').matches;
             if (lateText) root.classList.add('intro-late-hidden');
 
             const finish = () => {
@@ -240,7 +242,9 @@
             const SETTLE_AFTER_RISE = 520;           // ms after a word starts rising before it decodes
             const LETTER_STEP = 60;                  // ms between letters settling
             const TICK = 55;                         // ms between symbol changes
+            let scrambling = false;
             const scramble = () => {
+                scrambling = true;
                 const all = () => document.querySelectorAll('.hero-headline [data-scramble]');
                 // Fix each word's width at its real size, so the symbols don't reflow the headline
                 all().forEach((el) => {
@@ -276,14 +280,32 @@
                     });
                     if (!done) return setTimeout(tick, TICK);
                     all().forEach((el) => { el.style.width = ''; el.style.whiteSpace = ''; });
+                    scrambling = false;
                 };
                 tick();
             };
 
+            // Replays: the phrase shuffles again every 10 seconds (counted from the start of the last
+            // one), skipped while the tab is in the background or if the visitor prefers less motion
+            const REPLAY_EVERY = 10000;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const replayLoop = () => setTimeout(() => {
+                if (!document.hidden && !reduceMotion.matches && !scrambling) scramble();
+                replayLoop();
+            }, REPLAY_EVERY);
+
+            if (!intro) {
+                document.fonts.ready.then(replayLoop);
+                return;
+            }
+
             requestAnimationFrame(() => requestAnimationFrame(() => {
                 root.classList.add('intro-play');
                 // Measure the real word widths once the font is in (words are still hidden below their masks)
-                Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(scramble);
+                Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(() => {
+                    scramble();
+                    replayLoop();
+                });
                 const started = performance.now();
                 const goWhenReady = () => {
                     const wait = Math.max(0, START_IMAGES_AFTER - (performance.now() - started));

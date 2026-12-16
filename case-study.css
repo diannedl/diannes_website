@@ -940,7 +940,7 @@ a:focus-visible,
 /* The photo runs edge to edge, with no dividers above or below it */
 .ab-photo {
     padding-top: 0;
-    padding-bottom: calc(var(--col-pad-y) * 3 + 16px);
+    padding-bottom: calc(var(--col-pad-y) * 3); /* same space under the caption as above the photo */
     padding-inline: 0;
     border-top: none;
     container-type: inline-size; /* so the photo's height can follow its width (cqw) */
@@ -1114,7 +1114,7 @@ a:focus-visible,
     }
 
     .ab-photo {
-        padding-bottom: 32px; /* the caption sits 8px under the photo, 32px above Connect */
+        padding-bottom: 56px; /* the caption sits 8px under the photo; 56px above Connect, as above the photo */
     }
 
     .ab-caption {
