@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=50">
+    <link rel="stylesheet" href="case-study.css?v=58">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -36,7 +36,7 @@
     <!-- Full-bleed hero: the homepage photo expands into this (keep object-position in step
          with data-hero-pos on the homepage link) -->
     <div class="cs-hero-image">
-        <img src="Images/web/Now%20What.jpeg" alt="Now What? app on a phone" style="object-position: 48.5% 50%; --hero-zoom: 1.55; --hero-origin: 44% 55%;" fetchpriority="high">
+        <img src="Media/Homepage/Images/web/Now%20What.jpeg" alt="Now What? app on a phone" style="object-position: 48.5% 50%; --hero-zoom: 1.55; --hero-origin: 44% 55%;" fetchpriority="high">
         <a href="index.html" class="cs-hero-brand" aria-label="Back to all work">
             <svg class="cs-hero-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
             <span>Dianne De Leon</span>
@@ -81,6 +81,7 @@
         </section>
 
         <section class="cs-section cs-grid">
+            <p class="cs-group-title">Overview</p>
             <h2 class="cs-section-title">Context</h2>
             <div class="cs-content">
                 <h3>Young people have trouble deciding how to spend their free time due to choice paralysis and FOMO.
@@ -89,7 +90,7 @@
                     the weekends. I wondered how others decide what to do with their precious free time. So, I conducted
                     interviews and collected insights.</p>
 
-                <h4 class="cs-subhead">Preliminary interviews</h4>
+                <h4 class="cs-subhead">Preliminary interview demographics</h4>
                 <ul>
                     <li>6 participants</li>
                     <li>23 - 30 years old</li>
@@ -100,7 +101,7 @@
                 <h4 class="cs-subhead">Insights</h4>
                 <ul class="cs-icon-list">
                     <li>
-                        <i class="iconoir-map" aria-hidden="true"></i>
+                        <i class="iconoir-map-pin" aria-hidden="true"></i>
                         <div>
                             <span>People commonly use Google Maps to
                                 save places they're interested in visiting, but rarely make specific plans to go.</span>
@@ -109,7 +110,7 @@
                         </div>
                     </li>
                     <li>
-                        <i class="iconoir-filter-list" aria-hidden="true"></i>
+                        <i class="iconoir-list" aria-hidden="true"></i>
                         <div>
                             <span>Lists of saved places can be so
                                 large that it becomes intimidating to go through.</span>
@@ -117,6 +118,12 @@
                                     list to find a coffee shop…"</em> Because of this, two participants mentioned that
                                 they often end up on social media again to try to find a trendy place to go for the day,
                                 rendering their saved lists useless in-the-moment.</span>
+                            <span class="cs-inline-image cs-spotlight">
+                                <img src="Media/Now%20What%3F/unorganized%20saved%20list.PNG"
+                                    alt="An unorganized list of saved places in Google Maps, showing 122 places" loading="lazy">
+                                <span class="cs-spotlight-hole" aria-hidden="true"
+                                    style="left: 2.4%; top: 48.2%; width: 20.8%; height: 13%;"></span>
+                            </span>
                         </div>
                     </li>
                     <li>
@@ -152,25 +159,63 @@
                 <p>Busy, outgoing people would no longer have to browse long lists or vet dozens of map pins just to
                     find something that fits into their day.</p>
 
-                <h3>Let the app decide where you go</h3>
-                <p>Users tell the app what they're in the mood for to get tailored suggestions — it's easy with just 3
-                    filters. They can also rely on default criteria if they're feeling spontaneous.</p>
-                <div class="cs-image-content">Let The App Decide Feature Placeholder</div>
+                <div class="cs-feature">
+                    <video class="cs-phone-video" src="https://res.cloudinary.com/dvix44a67/video/upload/filtering_xho4xm.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Screen recording: filtering suggestions by mood, place and time in Now What"></video>
+                    <h3>Let the app decide where you go</h3>
+                    <p>Users tell the app what they're in the mood for to get tailored suggestions — it's easy with just 3
+                        filters. They can also rely on default criteria if they're feeling spontaneous.</p>
+                </div>
 
-                <h3>Add pins for the app to pick from — or don't, and let the community decide</h3>
-                <p>The idea generator selects from a pool of options that includes the user's pins and popular places
-                    among the app community. Users can import pins from Google Maps, and they can save places they're
-                    really interested in from the community tab.</p>
-                <div class="cs-image-content">Pins & Community Tab Features Placeholder</div>
+                <div class="cs-feature">
+                    <video class="cs-phone-video" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976749/browsing_pins_rzbj1t.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Screen recording: browsing pins and the community tab in Now What"></video>
+                    <h3>Add pins for the app to pick from — or don't, and let the community decide</h3>
+                    <p>The idea generator selects from a pool of options that includes the user's pins and popular places
+                        among the app community. Users can import pins from Google Maps, and they can save places they're
+                        really interested in from the community tab.</p>
+                </div>
 
-                <h3>Give feedback on places and let friends know what you think</h3>
-                <p>Users are encouraged to give feedback on completed plans to improve their suggestion algorithm and
-                    share their experience with friends.</p>
-                <div class="cs-image-content">Feedback & Recommendation Flow Placeholder</div>
+                <div class="cs-feature">
+                    <video class="cs-phone-video" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976739/feedback_2_aev760.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Screen recording: giving feedback on a place and recommending it to friends in Now What"></video>
+                    <h3>Give feedback on places and let friends know what you think</h3>
+                    <p>Users are encouraged to give feedback on completed plans to improve their suggestion algorithm and
+                        share their experience with friends.</p>
+                </div>
+
+                <div class="cs-cta">
+                    <p>Want to see more screens?</p>
+                    <a class="cs-button" href="#final-designs">Jump to final designs <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
         </section>
 
         <section class="cs-section cs-grid">
+            <p class="cs-group-title">Process</p>
+            <h2 class="cs-section-title">Preliminary Interviews (continued)</h2>
+            <div class="cs-content">
+                <h3>People are relieved when a decision is made for them as to where they go.</h3>
+                <p>One more insight from the preliminary interviews that became a key part of the product concept. Often,
+                    people like having the free time to go where they want, but don't necessarily have specific ideas in
+                    mind and are very open to suggestions — especially if they trust the source.</p>
+                <blockquote class="cs-quote">
+                    <i class="iconoir-quote cs-quote-icon" aria-hidden="true"></i>
+                    <p>If I’m with my best friends or my partner, picking something to do is faster because we trust each other’s opinions.</p>
+                    <footer class="cs-quote-by"><span class="cs-quote-photo" aria-hidden="true">Photo</span>Jeong Inn, 25, EMT</footer>
+                </blockquote>
+                <blockquote class="cs-quote">
+                    <i class="iconoir-quote cs-quote-icon" aria-hidden="true"></i>
+                    <p>I take a while to decide for myself, but I usually agree to go anywhere the group suggests. It always works out anyway.</p>
+                    <footer class="cs-quote-by"><span class="cs-quote-photo" aria-hidden="true">Photo</span>Sam, 26, paralegal</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Archetypes</h2>
             <div class="cs-content">
                 <h3>Two groups to design for: optimizers and free spirits</h3>
@@ -188,7 +233,7 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Wireframes</h2>
             <div class="cs-content">
                 <h3>Designing features based on opportunity areas</h3>
@@ -201,14 +246,16 @@
                     <div class="cs-image-half">After Testing Wireframes</div>
                 </div>
 
-                <h4 class="cs-subhead">User Flow Diagram for Ideation</h4>
-                <p>Drafting a user flow diagram helped me identify some necessary screens for
-                    users to accomplish their goal.</p>
-                <div class="cs-image-content">User Flow Diagram Placeholder</div>
+                <div class="cs-indent">
+                    <h4 class="cs-subhead">User Flow Diagram for Ideation</h4>
+                    <p>Drafting a user flow diagram helped me identify some necessary screens for
+                        users to accomplish their goal.</p>
+                    <div class="cs-image-content">User Flow Diagram Placeholder</div>
+                </div>
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Usability Tests</h2>
             <div class="cs-content">
                 <h3>I had to scale back to produce a more focused product, and reconsider information architecture.</h3>
@@ -224,7 +271,7 @@
 
                 <ul class="cs-icon-list">
                     <li>
-                        <i class="iconoir-warning-triangle" aria-hidden="true"></i>
+                        <i class="cs-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15V4.5C5 4.5 6 3.5 9 3.5C12 3.5 13.5 5.5 16.5 5.5C19.5 5.5 20 4.5 20 4.5V15C20 15 19.5 16 16.5 16C13.5 16 12 14 9 14C6 14 5 15 5 15Z"/><path d="M5 22V15"/></svg></i>
                         <div>
                             <p><strong>Implementing the group planning feature would require a lot of logic design, edge
                                     case consideration, and testing — for little reward.</strong> The premise of the
@@ -252,14 +299,9 @@
                     </li>
                 </ul>
 
-                <p class="cs-quote">"If I’m with my best friends or my partner, picking something to do is faster
-                    because we trust each other’s opinions." <br>— Jeong Inn, 25, EMT</p>
-                <p class="cs-quote">"I take a while to decide for myself, but I usually agree
-                    to go anywhere the group suggests. It always works out anyway." <br>— Sam, 26, paralegal</p>
-
                 <ul class="cs-icon-list">
                     <li>
-                        <i class="iconoir-activity" aria-hidden="true"></i>
+                        <i class="cs-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0.5 0.5)" d="M3.66659 11.3334L0.333252 14.6667M8.99992 14.0001L1.66659 21.3334M11.6666 19.3334L8.33325 22.6667M14.9999 16.0001L12.3333 10.6667L6.99992 8.00008L12.3333 5.33342L14.9999 8.27312e-05L17.6666 5.33342L22.9999 8.00008L17.6666 10.6667L14.9999 16.0001Z"/></svg></i>
                         <div>
                             <p><strong>Animations should clarify rather than distract.</strong> 4 out of 5 participants
                                 felt overwhelmed by the animation produced by tapping the "Let's do it!" button. For
@@ -281,7 +323,7 @@
                         </div>
                     </li>
                     <li>
-                        <i class="iconoir-app-window" aria-hidden="true"></i>
+                        <i class="cs-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H15V8H9V4Z"/><path d="M12 8V12"/><path d="M6 12H18"/><path d="M6 12V15"/><path d="M18 12V15"/><path d="M3 15H9V19H3V15Z"/><path d="M15 15H21V19H15V15Z"/></svg></i>
                         <div>
                             <p><strong>Effective information architecture helps users understand relationships between
                                     features.</strong> When users accept an idea, it moves into the Plans tab, where
@@ -305,7 +347,59 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
+            <h2 class="cs-section-title">Trade-offs &amp; Constraints</h2>
+            <div class="cs-content">
+                <h3>Why we decided to change methods for importing pins</h3>
+                <div class="cs-image-row">
+                    <div class="cs-image-half">Old method placeholder</div>
+                    <div class="cs-image-half">New method placeholder</div>
+                </div>
+                <p>Although most people know how to copy and paste links, having users “share” lists and places from
+                    Google directly to Now What results in a more streamlined user flow.</p>
+                <p>Users are likely thinking about adding places to their pins while they’re viewing those places on
+                    Google Maps. Allowing them to import pins without leaving Google Maps reduces the need to switch
+                    between apps, especially helpful as we work on scaling the import feature to include other apps.
+                    Also, asking the user to copy and paste a link is a pretty clunky interaction pattern on mobile.</p>
+                <p>The trade-off is that there is an initial effort required for users to learn how to share things to
+                    Now What. I designed tutorial pages to be as digestible as possible to try to minimize this effort,
+                    especially because sharing a list is less straightforward due to technological constraints
+                    (described below).</p>
+
+                <h3>Why users have to go to google.com/save to import lists</h3>
+                <div class="cs-image-content">Importing a list from google.com/save placeholder</div>
+                <p>Around the time that I was finalizing designs, I began working with a developer. He tested our import
+                    feature and found that lists can’t be imported using “share” links from the Google Maps app. The
+                    reason is that lists don’t provide place IDs, which we need to pull accurate data about ratings,
+                    addresses, and other details.</p>
+                <p>While brainstorming solutions, I found that google.com/save consolidates a person’s saved collections
+                    across all of Google’s services, with Google Maps lists at the very top. I asked my dev to run a
+                    simulation with the new share link taken from there, and we were able to retrieve all the data we
+                    needed to create pins for the user.</p>
+                <p>I updated the app designs with the instructions for importing and was able to quickly test with 3
+                    participants, who all imported a list without issue.</p>
+            </div>
+        </section>
+
+        <section class="cs-section cs-grid" id="final-designs">
+            <p class="cs-group-title">Conclusion</p>
+            <h2 class="cs-section-title">Final Designs</h2>
+            <div class="cs-content">
+                <div class="cs-screen-grid">
+                    <div class="cs-image-content">Screen 1</div>
+                    <div class="cs-image-content">Screen 2</div>
+                    <div class="cs-image-content">Screen 3</div>
+                    <div class="cs-image-content">Screen 4</div>
+                    <div class="cs-image-content">Screen 5</div>
+                    <div class="cs-image-content">Screen 6</div>
+                    <div class="cs-image-content">Screen 7</div>
+                    <div class="cs-image-content">Screen 8</div>
+                    <div class="cs-image-content">Screen 9</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Next Steps</h2>
             <div class="cs-content">
                 <h3>The app is in the beginning stages of development!</h3>
@@ -317,7 +411,7 @@
                             researched ways we can process and refine various content data into our pin format, and
                             we're working on implementation.</div>
                     </li>
-                    <li><i class="iconoir-user-plus" aria-hidden="true"></i>
+                    <li><i class="cs-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2H17C18.1046 2 19 2.89543 19 4V20C19 21.1046 18.1046 22 17 22H7C5.89543 22 5 21.1046 5 20V4C5 2.89543 5.89543 2 7 2Z"/><path d="M9 7H15"/><path d="M9 10H13"/><path d="M10 17.01L10.01 16.999"/><path d="M12 17.01L12.01 16.999"/><path d="M14 17.01L14.01 16.999"/></svg></i>
                         <div><strong>Design onboarding screens.</strong> As my dev works on the step above, I realized
                             that it may be necessary to teach users how to import from the very beginning so that they
                             get the most out of the app. To this effect, I am currently working on designs for
@@ -336,7 +430,7 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Learnings</h2>
             <div class="cs-content">
                 <h3>Think deeply about human behavior to create a better product + clarify scale.</h3>
@@ -351,27 +445,26 @@
                 <h3>Iterate, iterate, iterate.</h3>
                 <p>All of the final screens were one out of many iterations. Even the visual aesthetic for this app came
                     from one of over a hundred screens I had to produce as part of a learning exercise. It was good to
-                    practice intentionality and question my first drafts (107 iterations, starting with some ugly
-                    screens in the beginning…).</p>
+                    practice intentionality and question my first drafts.</p>
+                <div class="cs-image-content">107 Iterations Placeholder</div>
+                <div class="cs-image-caption cs-note">107 iterations, starting with some ugly screens in the beginning…</div>
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">The End</h2>
             <div class="cs-content">
                 <h3>Thank you so much for reading.</h3>
                 <p>If you're interested in hearing more about this project or others, please reach out and I'd be happy
                     to chat.</p>
-                <p><a href="mailto:deleondiannet@gmail.com"
-                        style="color: var(--text-main); font-weight: 500; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px;">deleondiannet@gmail.com</a>
-                </p>
+                <p><button type="button" class="cs-copy" data-copy="deleondiannet@gmail.com" aria-label="Copy email address deleondiannet@gmail.com">deleondiannet@gmail.com<i class="iconoir-copy" aria-hidden="true"></i><span class="cs-copy-done" aria-live="polite"></span></button></p>
             </div>
         </section>
 
-        <a class="cs-next cs-grid" href="spotcha.html">
+        <a class="cs-next cs-next--image" href="spotcha.html" data-halftone>
+            <img src="Media/Homepage/Images/web/Spotcha.jpeg" alt="">
             <p class="cs-label">(Next project)</p>
             <h2 class="cs-next-title">Spotcha</h2>
-            <p class="cs-next-text">Easing drivers’ parking anxieties with a crowd-sourced information platform<br>Solo / Fall 2024</p>
         </a>
 
     </main>
@@ -380,7 +473,7 @@
         <p>&copy; 2026 Dianne De Leon</p>
         <p>
             <a href="mailto:deleondiannet@gmail.com">Email</a>
-            <a href="#">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/dianne-de-leon/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="#">Resume</a>
         </p>
     </footer>
@@ -472,6 +565,38 @@
             link.addEventListener('click', (e) => e.preventDefault());
         });
 
+        // The email in "The End" copies itself to the clipboard
+        document.querySelectorAll('.cs-copy').forEach((btn) => {
+            const done = btn.querySelector('.cs-copy-done');
+            let timer;
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.copy);
+                    done.textContent = 'Copied';
+                } catch (err) {
+                    window.location.href = 'mailto:' + btn.dataset.copy;
+                    return;
+                }
+                btn.classList.add('is-copied');
+                clearTimeout(timer);
+                timer = setTimeout(() => { btn.classList.remove('is-copied'); done.textContent = ''; }, 1600);
+            });
+        });
+
+        // Phone recordings play while on screen and pause when scrolled away
+        const autoplayVideos = document.querySelectorAll('video[data-autoplay]');
+        if ('IntersectionObserver' in window) {
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.play().catch(() => {});
+                    else entry.target.pause();
+                });
+            }, { threshold: 0.35 });
+            autoplayVideos.forEach((video) => videoObserver.observe(video));
+        } else {
+            autoplayVideos.forEach((video) => { video.autoplay = true; });
+        }
+
         // Sections fade up as they come into view
         const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -481,6 +606,7 @@
         document.querySelectorAll('.cs-section').forEach((section) => sectionObserver.observe(section));
     </script>
     <script src="cursor.js"></script>
+    <script src="halftone.js"></script>
 </body>
 
 </html>

@@ -719,6 +719,322 @@ a:focus-visible,
     text-underline-offset: 0.22em;
 }
 
+/* ─── Group titles ("Overview", "Process"): a large uppercase heading across the grid, above the
+   first section of the group ─── */
+.cs-group-title {
+    grid-column: 1 / -1;
+    margin-bottom: 56px;
+    font-size: clamp(1.8rem, 2.7vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+}
+
+/* Sub-sections of a group follow on without a dividing line */
+.cs-section--joined {
+    border-top: 0;
+}
+
+/* Section anchors land below the fixed back arrow */
+.cs-section[id] {
+    scroll-margin-top: var(--top-row-h);
+}
+
+/* A feature: its picture, then its heading and text. 64px between features */
+.cs-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.cs-content .cs-feature > * {
+    margin: 0;
+}
+
+/* "Want to see more screens?" with a button to the final designs */
+.cs-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.cs-content .cs-cta p {
+    font-size: clamp(1.3rem, 1.8vw, 2rem);
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    color: var(--dark-gray);
+}
+
+.cs-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 14px 20px;
+    background-color: var(--accent);
+    color: var(--cream);
+    font-family: 'Geist Mono', 'Geist', monospace;
+    font-size: var(--meta-size);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.3s var(--ease);
+}
+
+.cs-button span {
+    font-family: 'Geist', sans-serif;
+}
+
+.cs-button:is(:hover, :focus-visible) {
+    color: var(--cream) !important;
+    background-color: var(--dark-gray);
+}
+
+/* Quotes that open with a quote mark and close with who said it */
+blockquote.cs-quote {
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-content .cs-quote p {
+    color: var(--dark-gray);
+}
+
+.cs-quote-icon {
+    display: block;
+    margin: 0 0 8px -5px;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--dark-gray);
+}
+
+.cs-quote-by {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--muted-gray);
+}
+
+.cs-quote-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--placeholder);
+    font-family: 'Geist Mono', 'Geist', monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* A block that belongs to the one above it: indented, with a rule down its side */
+.cs-indent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 24px;
+    border-left: 1px solid var(--divider);
+}
+
+.cs-content .cs-indent > * {
+    margin: 0;
+}
+
+.cs-content .cs-indent > .cs-image-content {
+    margin-top: 8px;
+}
+
+/* Icons drawn inline where the icon set has no match: same size and stroke as the font icons */
+.cs-icon-svg svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+}
+
+/* An image inside a list item, lined up with the item's text */
+.cs-inline-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 24px 0 8px;
+}
+
+.cs-inline-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* A dark veil over an image, with one area left clear to point at it */
+.cs-spotlight {
+    position: relative;
+    overflow: hidden;
+}
+
+.cs-spotlight-hole {
+    position: absolute;
+    border-radius: 6px;
+    box-shadow: 0 0 0 2000px rgba(29, 28, 34, 0.6);
+}
+
+/* A phone screen recording: 9:19.5, centred in the column */
+.cs-phone-video {
+    display: block;
+    align-self: center;
+    width: min(300px, 70%);
+    aspect-ratio: 9 / 19.5;
+    object-fit: cover;
+    background-color: var(--placeholder);
+}
+
+/* Final designs: a 3 × 3 grid of phone screens */
+.cs-screen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cs-screen-grid .cs-image-content {
+    aspect-ratio: 9 / 16;
+    margin: 0;
+    padding: 16px;
+}
+
+/* A caption in sentence case, for a line that reads as a sentence */
+.cs-image-caption.cs-note {
+    font-family: inherit;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+}
+
+/* Copy-to-clipboard email: accent text with a copy icon */
+.cs-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.cs-copy i {
+    font-size: 20px;
+}
+
+.cs-copy:is(:hover, :focus-visible) {
+    color: var(--dark-gray);
+}
+
+.cs-copy-done {
+    font-family: 'Geist Mono', 'Geist', monospace;
+    font-size: var(--meta-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-gray);
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+}
+
+.cs-copy.is-copied .cs-copy-done {
+    opacity: 1;
+}
+
+/* Next project as a full-bleed photo: label at the top left, title at the bottom left */
+.cs-next--image {
+    border-top: 0;
+    position: relative;
+    display: block;
+    height: 50vw;
+    max-height: 90vh;
+    min-height: 360px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.cs-next--image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+}
+
+/* Until the halftone is drawn (or if it can't be), a faded grey photo stands in */
+.cs-next--image:not(.is-halftone-ready) img {
+    filter: grayscale(1) contrast(1.1);
+    opacity: 0.55;
+}
+
+/* The halftone (halftone.js) rests over the photo, as on the homepage, and fades to the photo
+   on hover */
+.cs-next--image .halftone-layer {
+    opacity: 0;
+    image-rendering: pixelated;
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-next--image.is-halftone-ready .halftone-layer {
+    opacity: 1;
+}
+
+.cs-next--image.is-halftone-ready:is(:hover, :focus-visible) .halftone-layer {
+    opacity: 0;
+}
+
+.cs-next--image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* Tall, gently eased fade at the top so "(Next project)" reads over the dots */
+    background: linear-gradient(to bottom, rgba(250, 248, 244, 0.97) 0%, rgba(250, 248, 244, 0.95) 6%,
+            rgba(250, 248, 244, 0.9) 10%, rgba(250, 248, 244, 0.8) 14%, rgba(250, 248, 244, 0.64) 18%,
+            rgba(250, 248, 244, 0.45) 22%, rgba(250, 248, 244, 0.27) 26%, rgba(250, 248, 244, 0.12) 30%,
+            rgba(250, 248, 244, 0.03) 34%, rgba(250, 248, 244, 0) 37%, rgba(250, 248, 244, 0) 55%, rgba(250, 248, 244, 0.6) 80%, rgba(250, 248, 244, 0.93) 100%);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-next--image .cs-label,
+.cs-next--image .cs-next-title {
+    position: absolute;
+    z-index: 1;
+    left: var(--col-pad-x);
+    transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* On hover the photo shows in full: the cream fades lift and the text turns cream to stay legible */
+.cs-next--image.is-halftone-ready:is(:hover, :focus-visible)::after {
+    opacity: 0;
+}
+
+.cs-next--image.is-halftone-ready:is(:hover, :focus-visible) :is(.cs-label, .cs-next-title) {
+    color: var(--cream) !important;
+}
+
+.cs-next--image .cs-label {
+    top: var(--col-pad-y);
+}
+
+.cs-next--image .cs-next-title {
+    bottom: 40px;
+}
+
 /* ─── Phones & tablets: one column, like the homepage ─── */
 @media (min-width: 961px) and (max-width: 1199px) {
     :root {
@@ -832,6 +1148,29 @@ a:focus-visible,
 
     .cs-next-text {
         margin-top: 0;
+    }
+
+    .cs-next--image {
+        height: 120vw;
+        max-height: 80vh;
+        padding: 0;
+    }
+
+    .cs-next--image .cs-next-title {
+        bottom: 24px;
+    }
+
+    .cs-group-title {
+        margin-bottom: 24px;
+    }
+
+    .cs-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cs-screen-grid {
+        gap: 12px;
     }
 
     /* Same as the homepage's mobile footer: just the contact links, on the right */
