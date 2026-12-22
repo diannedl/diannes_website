@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=64">
+    <link rel="stylesheet" href="case-study.css?v=74">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -224,9 +224,9 @@
                 <p>These archetypes are based on insights from the interviews, in which four participants were similar
                     to the optimizer and two were most like free spirits.</p>
                 <div class="cs-image-stack">
-                    <img class="cs-media" src="Media/Now%20What%3F/Optimizer.png" loading="lazy"
+                    <img width="2092" height="1220" class="cs-media" src="Media/Now%20What%3F/Optimizer.png" loading="lazy"
                         alt="Optimizer archetype: researches where to go, compares places and schedules their days; core needs and behaviors">
-                    <img class="cs-media" src="Media/Now%20What%3F/Free%20Spirit.png" loading="lazy"
+                    <img width="2088" height="1220" class="cs-media" src="Media/Now%20What%3F/Free%20Spirit.png" loading="lazy"
                         alt="Free Spirit archetype: fine with most options, decides quickly and goes spontaneously; core needs and behaviors">
                 </div>
 
@@ -234,7 +234,7 @@
                 <p>After synthesizing my research, I identified some pain points that could
                     become fruitful areas of opportunity. This exercise helped me begin to visualize the product
                     features.</p>
-                <img class="cs-media" src="Media/Now%20What%3F/Pain%20points%20to%20opportunities.png" loading="lazy"
+                <img width="3808" height="2356" class="cs-media" src="Media/Now%20What%3F/Pain%20points%20to%20opportunities.png" loading="lazy"
                     alt="Pain points mapped to opportunity areas: time-consuming decisions, algorithm skepticism and effortful list maintenance">
             </div>
         </section>
@@ -247,16 +247,24 @@
                     tested the low fidelity prototype with likely users. Below are the wireframes pre- and post-user
                     testing.</p>
 
-                <div class="cs-image-row">
-                    <img class="cs-media" src="Media/Now%20What%3F/wireframes%20-%20before.png" alt="Wireframes before usability testing" loading="lazy">
-                    <img class="cs-media" src="Media/Now%20What%3F/wireframes%20-%20after.png" alt="Wireframes after usability testing" loading="lazy">
+                <div class="cs-tabs" data-tabs>
+                    <div class="cs-tab-list" role="tablist" aria-label="Wireframes">
+                        <button type="button" class="cs-tab" role="tab" id="wf-tab-before" aria-controls="wf-panel-before" aria-selected="true">Before testing</button>
+                        <button type="button" class="cs-tab" role="tab" id="wf-tab-after" aria-controls="wf-panel-after" aria-selected="false" tabindex="-1">After testing</button>
+                    </div>
+                    <div class="cs-tab-panel" role="tabpanel" id="wf-panel-before" aria-labelledby="wf-tab-before">
+                        <img width="693" height="494" src="Media/Now%20What%3F/wireframes%20-%20before.png" alt="Wireframes before usability testing" loading="lazy">
+                    </div>
+                    <div class="cs-tab-panel" role="tabpanel" id="wf-panel-after" aria-labelledby="wf-tab-after" hidden>
+                        <img width="520" height="494" src="Media/Now%20What%3F/wireframes%20-%20after.png" alt="Wireframes after usability testing" loading="lazy">
+                    </div>
                 </div>
 
                 <div class="cs-indent">
                     <h4 class="cs-subhead">User Flow Diagram for Ideation</h4>
                     <p>Drafting a user flow diagram helped me identify some necessary screens for
                         users to accomplish their goal.</p>
-                    <img class="cs-media" src="Media/Now%20What%3F/User%20Flow%20Diagram.png" loading="lazy"
+                    <img width="3006" height="2232" class="cs-media" src="Media/Now%20What%3F/User%20Flow%20Diagram.png" loading="lazy"
                         alt="Main user flow: finding somewhere to go, from the suggestion screen to opening Google Maps for navigation">
                 </div>
             </div>
@@ -284,17 +292,21 @@
                                     case consideration, and testing — for little reward.</strong> The premise of the
                                 group planning feature was to let users plan an outing with friends on the app.</p>
 
-                            <div class="cs-image-content">Group
-                                Planning Initial Concept Screens Placeholder</div>
+                            <div class="cs-screen-pair">
+                                <img width="1572" height="3408" src="Media/Now%20What%3F/group-planning-1.png" loading="lazy"
+                                    alt="Group plans screen: tomorrow's plans with two friends, listing times and places">
+                                <img width="1572" height="3408" src="Media/Now%20What%3F/group-planning-2.png" loading="lazy"
+                                    alt="Idea screen while planning with friends: filters and a suggested place to accept or pass">
+                            </div>
                             <div class="cs-image-caption">
-                                Initial interface concepts for collaborative group coordination</div>
+                                Wireframes of the group planning feature</div>
 
                             <p><strong>However, when testing it with users, they brought up a lot of really good questions.</strong></p>
 
-                            <div class="cs-image-content">Group Planning Scrapped User
-                                Flow Placeholder</div>
+                            <img width="1038" height="882" class="cs-media" src="Media/Now%20What%3F/group-planning-questions.png" loading="lazy"
+                                alt="Sticky notes of questions participants asked about group planning, such as who can vote and how a place gets removed">
                             <div class="cs-image-caption">
-                                Complex edge-case logic diagram before the feature was scrapped</div>
+                                Questions asked by participants</div>
 
                             <p>Thankfully, participants also described how they currently
                                 plan outings with friends, which is that they usually find ideas individually and
@@ -330,7 +342,7 @@
                                     aria-label="After testing: the animation plays next to the button"></video>
                             </div>
                             <div class="cs-image-caption">
-                                Relocating animation closer to user's optical focus zone to reduce split-attention</div>
+                                Pre- and post-testing: change in animation location</div>
                         </div>
                     </li>
                     <li>
@@ -344,14 +356,12 @@
                                 bottom navbar makes it more accessible and communicates an equal relationship with both
                                 the Idea and Pins tabs.</p>
 
-                            <div class="cs-image-row">
-                                <div class="cs-image-half">Before: Plans tab nested in the header of the Idea tab
-                                    placeholder</div>
-                                <div class="cs-image-half">After: Plans tab moved to the prominent bottom navbar
-                                    placeholder</div>
-                            </div>
-                            <div class="cs-image-caption">
-                                Restructuring the navigation hierarchy to elevate Plans to a top-level tab</div>
+                            <img width="1488" height="520" class="cs-media" src="Media/Now%20What%3F/plans-before.png" loading="lazy"
+                                alt="Before: the Plans icon sits in the header of the Idea tab">
+                            <div class="cs-image-caption">Before: Plans in the header of the Idea tab</div>
+                            <img width="1572" height="431" class="cs-media cs-media--after" src="Media/Now%20What%3F/plans-after.png" loading="lazy"
+                                alt="After: Plans is its own tab in the bottom navbar">
+                            <div class="cs-image-caption">After: Plans in the navbar</div>
                         </div>
                     </li>
                 </ul>
@@ -363,8 +373,17 @@
             <div class="cs-content">
                 <h3>Why we decided to change methods for importing pins</h3>
                 <div class="cs-image-row">
-                    <div class="cs-image-half">Old method placeholder</div>
-                    <div class="cs-image-half">New method placeholder</div>
+                    <figure class="cs-figure">
+                        <img class="cs-phone-video cs-phone-video--half" width="1572" height="3408" src="Media/Now%20What%3F/import-old.png" loading="lazy"
+                            alt="Old method: pasting a Google Maps link into the Pins tab">
+                        <figcaption class="cs-image-caption">Old method</figcaption>
+                    </figure>
+                    <figure class="cs-figure">
+                        <video class="cs-phone-video cs-phone-video--half" src="Media/Now%20What%3F/import-new.webm"
+                            muted loop playsinline preload="metadata" data-autoplay
+                            aria-label="New method: sharing a place from Google Maps straight to Now What"></video>
+                        <figcaption class="cs-image-caption">New method</figcaption>
+                    </figure>
                 </div>
                 <p>Although most people know how to copy and paste links, having users “share” lists and places from
                     Google directly to Now What results in a more streamlined user flow.</p>
@@ -378,7 +397,12 @@
                     (described below).</p>
 
                 <h3>Why users have to go to google.com/save to import lists</h3>
-                <div class="cs-image-content">Importing a list from google.com/save placeholder</div>
+                <figure class="cs-figure cs-figure--phone">
+                    <video class="cs-phone-video" src="Media/Now%20What%3F/import-google-save.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Importing a list from google.com/save"></video>
+                    <figcaption class="cs-image-caption">Importing a list from google.com/save</figcaption>
+                </figure>
                 <p>Around the time that I was finalizing designs, I began working with a developer. He tested our import
                     feature and found that lists can’t be imported using “share” links from the Google Maps app. The
                     reason is that lists don’t provide place IDs, which we need to pull accurate data about ratings,
@@ -397,15 +421,15 @@
             <h2 class="cs-section-title">Final Designs</h2>
             <div class="cs-content">
                 <div class="cs-screen-grid">
-                    <div class="cs-image-content">Screen 1</div>
-                    <div class="cs-image-content">Screen 2</div>
-                    <div class="cs-image-content">Screen 3</div>
-                    <div class="cs-image-content">Screen 4</div>
-                    <div class="cs-image-content">Screen 5</div>
-                    <div class="cs-image-content">Screen 6</div>
-                    <div class="cs-image-content">Screen 7</div>
-                    <div class="cs-image-content">Screen 8</div>
-                    <div class="cs-image-content">Screen 9</div>
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-1.png" alt="Final design, screen 1" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-2.png" alt="Final design, screen 2" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-3.png" alt="Final design, screen 3" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-4.png" alt="Final design, screen 4" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-5.png" alt="Final design, screen 5" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-6.png" alt="Final design, screen 6" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-7.png" alt="Final design, screen 7" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-8.png" alt="Final design, screen 8" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Now%20What%3F/final-9.png" alt="Final design, screen 9" loading="lazy">
                 </div>
             </div>
         </section>
@@ -457,7 +481,8 @@
                 <p>All of the final screens were one out of many iterations. Even the visual aesthetic for this app came
                     from one of over a hundred screens I had to produce as part of a learning exercise. It was good to
                     practice intentionality and question my first drafts.</p>
-                <div class="cs-image-content">107 Iterations Placeholder</div>
+                <img width="1826" height="938" class="cs-media" src="Media/Now%20What%3F/iterations.png" loading="lazy"
+                    alt="Rows of screen iterations, 107 in all">
                 <div class="cs-image-caption cs-note">107 iterations, starting with some ugly screens in the beginning…</div>
             </div>
         </section>
@@ -618,6 +643,72 @@
     </script>
     <script src="cursor.js"></script>
     <script src="halftone.js"></script>
+    <script>
+        // Tabs (the before/after wireframes): click or use the arrow keys to switch
+        document.querySelectorAll('[data-tabs]').forEach(function (box) {
+            var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+            function select(tab) {
+                tabs.forEach(function (t) {
+                    var on = t === tab;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                });
+            }
+            tabs.forEach(function (tab, i) {
+                tab.addEventListener('click', function () { select(tab); });
+                tab.addEventListener('keydown', function (e) {
+                    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                    if (!step) return;
+                    e.preventDefault();
+                    var next = tabs[(i + step + tabs.length) % tabs.length];
+                    select(next);
+                    next.focus();
+                });
+            });
+        });
+
+        // "Jump to final designs": glide down the page instead of cutting to the section.
+        // Eases in and out over 1.2–2.2s (longer for longer trips); a wheel, touch or key
+        // press hands control back to the reader. Reduced-motion readers jump straight there.
+        (function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+            var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+            document.querySelectorAll('a[href="#final-designs"]').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    var target = document.getElementById('final-designs');
+                    if (!target) return;
+                    e.preventDefault();
+                    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+                    var end = target.getBoundingClientRect().top + window.scrollY - margin;
+                    var finish = function () {
+                        history.replaceState(null, '', '#final-designs');
+                        target.setAttribute('tabindex', '-1');
+                        target.focus({ preventScroll: true });
+                    };
+                    if (reduce.matches) { window.scrollTo(0, end); finish(); return; }
+                    var start = window.scrollY;
+                    var distance = end - start;
+                    var duration = 1200 + Math.min(Math.abs(distance) / 10, 1000);
+                    var t0 = null;
+                    var stopped = false;
+                    var stop = function () { stopped = true; };
+                    ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+                        window.addEventListener(type, stop, { once: true, passive: true });
+                    });
+                    var step = function (now) {
+                        if (stopped) return;
+                        if (t0 === null) t0 = now;
+                        var p = Math.min((now - t0) / duration, 1);
+                        window.scrollTo(0, start + distance * ease(p));
+                        if (p < 1) requestAnimationFrame(step);
+                        else finish();
+                    };
+                    requestAnimationFrame(step);
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
