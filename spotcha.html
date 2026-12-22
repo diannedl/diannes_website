@@ -27,7 +27,7 @@
     </script>
 </head>
 
-<body>
+<body class="cs-placeholders-outlined">
     <a href="index.html" class="cs-back" id="csBack" aria-label="Back to all work">
         <!-- iconoir arrow-left, inlined so it draws immediately (no wait for the icon stylesheet) -->
         <svg class="cs-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
@@ -81,6 +81,7 @@
         </section>
 
         <section class="cs-section cs-grid">
+            <p class="cs-group-title">Overview</p>
             <h2 class="cs-section-title">Context</h2>
             <div class="cs-content">
                 <h3>Nearly everyone experiences issues finding parking.</h3>
@@ -113,7 +114,7 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Problem</h2>
             <div class="cs-content">
                 <h3>Drivers, particularly in American urban cities, need useful and timely parking information in order
@@ -133,26 +134,46 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Solution Highlights</h2>
             <div class="cs-content">
-                <h3>Users contribute information via reviews, photos, and Q&A</h3>
-                <p>When driving somewhere new, people search for parking in advance about half of the time. Collecting
-                    information about parking sites in Spotcha will make the search more convenient and productive.</p>
-                <div class="cs-image-content">Solution Highlight 1 Image Placeholder</div>
+                <h3>Spotcha is an app where drivers can get parking options both before their trip and in-the-moment.</h3>
 
-                <h3>Instantly get a parking option that suits your needs</h3>
-                <p>Users can tap a button and get the nearest parking option that fulfills their criteria.</p>
-                <div class="cs-image-content">Solution Highlight 2 Image Placeholder</div>
+                <div class="cs-feature">
+                    <video class="cs-phone-video" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976752/details_c98bon.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Screen recording: a parking location's details, with reviews, photos and Q&amp;A from other drivers"></video>
+                    <h3>Users contribute information via reviews, photos, and Q&amp;A</h3>
+                    <p>When driving somewhere new, people search for parking in advance about half of the time. Collecting
+                        information about parking sites in Spotcha will make the search more convenient and productive.</p>
+                </div>
 
-                <h3>Drivers' top concerns are prioritized</h3>
-                <p>At a glance, cards tell users about the availability of spots, the walking time to their destination,
-                    the cost, and more. Filters help users find exactly what they're looking for.</p>
-                <div class="cs-image-content">Solution Highlight 3 Image Placeholder</div>
+                <div class="cs-feature">
+                    <video class="cs-phone-video" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976751/park_now_5_t8d06p.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Screen recording: tapping Park Now to get the nearest parking option that fits"></video>
+                    <h3>Instantly get a parking option that suits your needs</h3>
+                    <p>Users can tap a button and get the nearest parking option that fulfills their criteria.</p>
+                </div>
+
+                <div class="cs-feature">
+                    <video class="cs-phone-video" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976747/search_3_vvurdm.webm"
+                        muted loop playsinline preload="metadata" data-autoplay
+                        aria-label="Screen recording: searching for parking and filtering the results"></video>
+                    <h3>Drivers' top concerns are prioritized</h3>
+                    <p>At a glance, cards tell users about the availability of spots, the walking time to their destination,
+                        the cost, and more. Filters help users find exactly what they're looking for.</p>
+                </div>
+
+                <div class="cs-cta">
+                    <p>Want to see more screens?</p>
+                    <a class="cs-button" href="#final-designs">Jump to final designs <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
         </section>
 
         <section class="cs-section cs-grid">
+            <p class="cs-group-title">Process</p>
             <h2 class="cs-section-title">Preliminary Interviews</h2>
             <div class="cs-content">
                 <h3>Drivers have parking preferences, but can't always fulfill them.</h3>
@@ -199,10 +220,15 @@
                 </ul>
                 <p>With an idea of how drivers approach parking and the tools they use to try to make it easier, I
                     decided to perform a competitive audit.</p>
+                <blockquote class="cs-quote">
+                    <i class="iconoir-quote cs-quote-icon" aria-hidden="true"></i>
+                    <p>Sometimes, I search the reviews for my destination on Google or Yelp to see if anyone has talked about parking. Hardly anything shows up.</p>
+                    <footer class="cs-quote-by">Calvin, a driver in Los Angeles, CA</footer>
+                </blockquote>
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Competitive Audit</h2>
             <div class="cs-content">
                 <h3>Apps that people use to find parking either have good UX but lack information, or they have specific
@@ -224,13 +250,21 @@
                     </li>
                 </ul>
                 <div class="cs-image-row">
-                    <div class="cs-image-half">Competitive Audit Image 1</div>
-                    <div class="cs-image-half">Competitive Audit Image 2</div>
+                    <figure class="cs-figure">
+                        <img class="cs-phone-video cs-phone-video--half" width="1179" height="2556" src="Media/Spotcha/competitive-parkwhiz.png" loading="lazy"
+                            alt="ParkWhiz search results: a few costly parking options">
+                        <figcaption class="cs-image-caption">ParkWhiz — costly, few options</figcaption>
+                    </figure>
+                    <figure class="cs-figure">
+                        <img class="cs-phone-video cs-phone-video--half" width="1179" height="2556" src="Media/Spotcha/competitive-parkopedia.png" loading="lazy"
+                            alt="Parkopedia search results: a dense list that's hard to scan">
+                        <figcaption class="cs-image-caption">Parkopedia — confusing visual hierarchy &amp; list sorting</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Wireframes</h2>
             <div class="cs-content">
                 <h3>Informed by the interviews and competitive audit, I began designing "Yelp, but for parking".</h3>
@@ -240,8 +274,18 @@
                     Google Maps, while making sure to include specific features related to parking. Below are the
                     wireframes pre- and post-user testing.</p>
 
-                <div class="cs-image-content">Before Testing Wireframes Placeholder</div>
-                <div class="cs-image-content">After Testing Wireframes Placeholder</div>
+                <div class="cs-tabs" data-tabs>
+                    <div class="cs-tab-list" role="tablist" aria-label="Wireframes">
+                        <button type="button" class="cs-tab" role="tab" id="wf-tab-before" aria-controls="wf-panel-before" aria-selected="true">Before testing</button>
+                        <button type="button" class="cs-tab" role="tab" id="wf-tab-after" aria-controls="wf-panel-after" aria-selected="false" tabindex="-1">After testing</button>
+                    </div>
+                    <div class="cs-tab-panel" role="tabpanel" id="wf-panel-before" aria-labelledby="wf-tab-before">
+                        <img width="1862" height="1426" src="Media/Spotcha/wireframes-before.png" alt="Wireframes before usability testing" loading="lazy">
+                    </div>
+                    <div class="cs-tab-panel" role="tabpanel" id="wf-panel-after" aria-labelledby="wf-tab-after" hidden>
+                        <img width="1878" height="1534" src="Media/Spotcha/wireframes-after.png" alt="Wireframes after usability testing" loading="lazy">
+                    </div>
+                </div>
 
                 <h4 class="cs-subhead">Ideation techniques used</h4>
                 <ol>
@@ -252,7 +296,7 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Usability Tests</h2>
             <div class="cs-content">
                 <h3>Context is king!</h3>
@@ -262,40 +306,100 @@
                     <li>Round 1: Low-fidelity prototype</li>
                     <li>Round 2: High-fidelity prototype</li>
                 </ul>
-                <p>Luckily, the most valuable UX & product insights were gathered in the first round, and changes were
+                <p>Luckily, the most valuable UX &amp; product insights were gathered in the first round, and changes were
                     validated in the second round.</p>
 
                 <h4 class="cs-subhead">Top insights</h4>
                 <ul class="cs-icon-list">
-                    <li><i class="iconoir-gps" aria-hidden="true"></i>
-                        <div><strong>The app should adapt to the users' context whenever possible.</strong> All
-                            participants stated that they wanted to know the distance from nearby parking locations to
-                            their destination. Upon discussing further, I realized that they cared more to know how long
-                            it takes to walk there, because that's the most critical consideration in that scenario.
+                    <li><i class="iconoir-position" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>The app should adapt to the users' context whenever possible.</strong> All
+                                participants stated that they wanted to know the distance from nearby parking locations to
+                                their destination. Upon discussing further, I realized that they cared more to know how long
+                                it takes to walk there, because that's the most critical consideration in that scenario.</p>
+                            <p>The same goes for driving to the parking site, because sometimes it takes a minute to drive a
+                                mile, and sometimes it takes 20 minutes (especially in Los Angeles). It sounds obvious, yet
+                                other parking apps in the competitive audit feature the distance.</p>
+                            <p>Furthermore, when testing the initial wireframes, I introduced the concept of a button that
+                                allows users to get a parking option instantly based on their location. I asked how it might
+                                help them, and the idea was met with positivity all around because of what it could do for
+                                them in certain contexts.</p>
+                            <blockquote class="cs-quote">
+                                <i class="iconoir-quote cs-quote-icon" aria-hidden="true"></i>
+                                <p>I think a button like that could save me in an emergency, like when I've driven to a full parking lot and need another option quick.</p>
+                                <footer class="cs-quote-by"><img class="cs-quote-photo" src="Media/Spotcha/jude.png" alt="" loading="lazy">Jude, a driver in San Diego</footer>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li><i class="iconoir-app-window" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>Visual hierarchy is incredibly necessary in a text-heavy app.</strong> Some
+                                participants had difficulty scanning for important information. It took one participant over
+                                20 seconds to find the parking spot availability when it was at the top of the details
+                                screen.</p>
+                            <p>I addressed this by adding a fixed section containing information users would need quickly,
+                                so that they can reach it no matter how far down they've scrolled.</p>
+                            <img width="1572" height="669" class="cs-media" src="Media/Spotcha/fixed-bottom-panel.png" loading="lazy"
+                                alt="Fixed bottom panel showing availability, walking time and cost on a parking location's details screen">
+                            <div class="cs-image-caption">Fixed bottom panel on a parking location's details screen</div>
+                        </div>
+                    </li>
+                    <li><i class="iconoir-filter-list" aria-hidden="true"></i>
+                        <div>
+                            <p><strong>Users' needs can change depending on the occasion, so they require various parking
+                                    options — and ways to filter and sort them.</strong> For example, one participant
+                                mentioned that they sometimes require overnight parking when visiting family in a downtown
+                                area.</p>
+                            <div class="cs-screen-pair">
+                                <img width="1572" height="3408" src="Media/Spotcha/filters-1.png" loading="lazy"
+                                    alt="Filters panel, top: sort order, price and parking type">
+                                <img width="1572" height="3408" src="Media/Spotcha/filters-2.png" loading="lazy"
+                                    alt="Filters panel, bottom: overnight parking and other options">
+                            </div>
+                            <div class="cs-image-caption">Filters panel, including filter for overnight parking, among others</div>
+                            <p>Two participants also wondered about flat-rate and free parking. Would these be included? How
+                                would the map markers look?</p>
+                            <img width="1396" height="1046" class="cs-media" src="Media/Spotcha/map-markers.png" loading="lazy"
+                                alt="Map marker variants for hourly, flat-rate and free parking">
+                            <div class="cs-image-caption">Map marker variants: consistent yet distinct enough when scanning</div>
                         </div>
                     </li>
                 </ul>
-                <p class="cs-quote">I think a button like that could save me in an emergency, like when I've driven to a
-                    full parking lot and need another option quick. <br>— Jude, a driver in San Diego</p>
-                <ul class="cs-icon-list">
-                    <li><i class="iconoir-app-window" aria-hidden="true"></i>
-                        <div><strong>Visual hierarchy is incredibly necessary in a text-heavy app.</strong> Some
-                            participants had difficulty scanning for important information. It took one participant over
-                            20 seconds to find the parking spot availability when it was at the top of the details
-                            screen.</div>
-                    </li>
-                    <li><i class="iconoir-filter-list" aria-hidden="true"></i>
-                        <div><strong>Users' needs can change depending on the occasion, so they require various parking
-                                options — and ways to filter and sort them.</strong> For example, one participant
-                            mentioned that they sometimes require overnight parking when visiting family in a downtown
-                            area.</div>
-                    </li>
-                </ul>
-                <div class="cs-image-content">Filter Panel Image Placeholder</div>
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
+            <h2 class="cs-section-title">Trade-offs &amp; Constraints</h2>
+            <div class="cs-content">
+                <h3>Why users can't navigate to a parking site in the app</h3>
+                <p>While designing features, I was always subconsciously considering financial feasibility.
+                    Realistically, there would be financial constraints in the initial growth stage of an app that is
+                    meant to be more of a social service than a business.</p>
+                <p>In-app navigation incurs API costs, which could become expensive. Perhaps it might be feasible in a
+                    later version of the app where monetization (that is non-disruptive to users) has been worked out.
+                    For now, requiring two taps to get directions hasn't proven to be disruptive to test participants.</p>
+            </div>
+        </section>
+
+        <section class="cs-section cs-grid" id="final-designs">
+            <p class="cs-group-title">Conclusion</p>
+            <h2 class="cs-section-title">Final Designs</h2>
+            <div class="cs-content">
+                <div class="cs-screen-grid">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-1.png" alt="Final design, screen 1" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-2.png" alt="Final design, screen 2" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-3.png" alt="Final design, screen 3" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-4.png" alt="Final design, screen 4" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-5.png" alt="Final design, screen 5" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-6.png" alt="Final design, screen 6" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-7.png" alt="Final design, screen 7" loading="lazy">
+                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-8.png" alt="Final design, screen 8" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Next Steps</h2>
             <div class="cs-content">
                 <h3>If I were to continue working on this…</h3>
@@ -327,7 +431,7 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Learnings</h2>
             <div class="cs-content">
                 <h3>Design for a lot of content.</h3>
@@ -348,22 +452,20 @@
             </div>
         </section>
 
-        <section class="cs-section cs-grid">
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">The End</h2>
             <div class="cs-content">
                 <h3>Thank you so much for reading.</h3>
                 <p>If you're interested in hearing more about this project or others, please reach out and I'd be happy
                     to chat.</p>
-                <p><a href="mailto:deleondiannet@gmail.com"
-                        style="color: var(--text-main); font-weight: 500; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px;">deleondiannet@gmail.com</a>
-                </p>
+                <p><button type="button" class="cs-copy" data-copy="deleondiannet@gmail.com" aria-label="Copy email address deleondiannet@gmail.com">deleondiannet@gmail.com<i class="iconoir-copy" aria-hidden="true"></i><span class="cs-copy-done" aria-live="polite"></span></button></p>
             </div>
         </section>
 
-        <a class="cs-next cs-grid" href="now-what.html">
+        <a class="cs-next cs-next--image" href="now-what.html" data-halftone>
+            <img src="Media/Homepage/Images/web/Now%20What.jpeg" alt="">
             <p class="cs-label">(Next project)</p>
             <h2 class="cs-next-title">Now What?</h2>
-            <p class="cs-next-text">Helping people combat choice paralysis & plan their free time efficiently<br>Solo / Startup / Spring 2025</p>
         </a>
 
     </main>
@@ -372,7 +474,7 @@
         <p>&copy; 2026 Dianne De Leon</p>
         <p>
             <a href="mailto:deleondiannet@gmail.com">Email</a>
-            <a href="#">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/dianne-de-leon/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="#">Resume</a>
         </p>
     </footer>
@@ -464,6 +566,38 @@
             link.addEventListener('click', (e) => e.preventDefault());
         });
 
+        // The email in "The End" copies itself to the clipboard
+        document.querySelectorAll('.cs-copy').forEach((btn) => {
+            const done = btn.querySelector('.cs-copy-done');
+            let timer;
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.copy);
+                    done.textContent = 'Copied';
+                } catch (err) {
+                    window.location.href = 'mailto:' + btn.dataset.copy;
+                    return;
+                }
+                btn.classList.add('is-copied');
+                clearTimeout(timer);
+                timer = setTimeout(() => { btn.classList.remove('is-copied'); done.textContent = ''; }, 1600);
+            });
+        });
+
+        // Phone recordings play while on screen and pause when scrolled away
+        const autoplayVideos = document.querySelectorAll('video[data-autoplay]');
+        if ('IntersectionObserver' in window) {
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.play().catch(() => {});
+                    else entry.target.pause();
+                });
+            }, { threshold: 0.35 });
+            autoplayVideos.forEach((video) => videoObserver.observe(video));
+        } else {
+            autoplayVideos.forEach((video) => { video.autoplay = true; });
+        }
+
         // Sections fade up as they come into view
         const sectionObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -473,6 +607,73 @@
         document.querySelectorAll('.cs-section').forEach((section) => sectionObserver.observe(section));
     </script>
     <script src="cursor.js"></script>
+    <script src="halftone.js"></script>
+    <script>
+        // Tabs (the before/after wireframes): click or use the arrow keys to switch
+        document.querySelectorAll('[data-tabs]').forEach(function (box) {
+            var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+            function select(tab) {
+                tabs.forEach(function (t) {
+                    var on = t === tab;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                });
+            }
+            tabs.forEach(function (tab, i) {
+                tab.addEventListener('click', function () { select(tab); });
+                tab.addEventListener('keydown', function (e) {
+                    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                    if (!step) return;
+                    e.preventDefault();
+                    var next = tabs[(i + step + tabs.length) % tabs.length];
+                    select(next);
+                    next.focus();
+                });
+            });
+        });
+
+        // "Jump to final designs": glide down the page instead of cutting to the section.
+        // Eases in and out over 1.2–2.2s (longer for longer trips); a wheel, touch or key
+        // press hands control back to the reader. Reduced-motion readers jump straight there.
+        (function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+            var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+            document.querySelectorAll('a[href="#final-designs"]').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    var target = document.getElementById('final-designs');
+                    if (!target) return;
+                    e.preventDefault();
+                    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+                    var end = target.getBoundingClientRect().top + window.scrollY - margin;
+                    var finish = function () {
+                        history.replaceState(null, '', '#final-designs');
+                        target.setAttribute('tabindex', '-1');
+                        target.focus({ preventScroll: true });
+                    };
+                    if (reduce.matches) { window.scrollTo(0, end); finish(); return; }
+                    var start = window.scrollY;
+                    var distance = end - start;
+                    var duration = 1200 + Math.min(Math.abs(distance) / 10, 1000);
+                    var t0 = null;
+                    var stopped = false;
+                    var stop = function () { stopped = true; };
+                    ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+                        window.addEventListener(type, stop, { once: true, passive: true });
+                    });
+                    var step = function (now) {
+                        if (stopped) return;
+                        if (t0 === null) t0 = now;
+                        var p = Math.min((now - t0) / duration, 1);
+                        window.scrollTo(0, start + distance * ease(p));
+                        if (p < 1) requestAnimationFrame(step);
+                        else finish();
+                    };
+                    requestAnimationFrame(step);
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
