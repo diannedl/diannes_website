@@ -1664,3 +1664,11 @@ img.cs-phone-video {
         animation: none;
     }
 }
+
+/* Project pages: section labels and content icons in the accent */
+.cs-main .cs-section-title,
+.cs-main .cs-icon-list i,
+.cs-main .cs-quote-icon,
+.cs-main .cs-row-arrow {
+    color: var(--accent);
+}
