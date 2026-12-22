@@ -899,6 +899,53 @@ blockquote.cs-quote {
     background-color: var(--placeholder);
 }
 
+/* Placeholders and phone recordings outlined in ink (Now What) */
+.cs-placeholders-outlined :is(.cs-image-content, .cs-image-half, .cs-quote-photo, .cs-phone-video, .cs-media, .cs-spotlight) {
+    border: 1px solid var(--dark-gray);
+}
+
+/* Side by side in an image row, each recording fills its half */
+.cs-phone-video--half {
+    width: 100%;
+}
+
+/* Before → after: an arrow centred in the gap between the two halves */
+.cs-image-row--arrow {
+    position: relative;
+}
+
+.cs-row-arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--dark-gray);
+}
+
+/* Images in the text column: full width at their own shape */
+.cs-media {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cs-image-row > .cs-media {
+    align-self: start;
+}
+
+/* Two images stacked as one figure */
+.cs-image-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+img.cs-quote-photo {
+    object-fit: cover;
+}
+
 /* Final designs: a 3 × 3 grid of phone screens */
 .cs-screen-grid {
     display: grid;

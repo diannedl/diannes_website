@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=58">
+    <link rel="stylesheet" href="case-study.css?v=64">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -27,7 +27,7 @@
     </script>
 </head>
 
-<body>
+<body class="cs-placeholders-outlined">
     <a href="index.html" class="cs-back" id="csBack" aria-label="Back to all work">
         <!-- iconoir arrow-left, inlined so it draws immediately (no wait for the icon stylesheet) -->
         <svg class="cs-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12L3 12M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>
@@ -205,12 +205,12 @@
                 <blockquote class="cs-quote">
                     <i class="iconoir-quote cs-quote-icon" aria-hidden="true"></i>
                     <p>If I’m with my best friends or my partner, picking something to do is faster because we trust each other’s opinions.</p>
-                    <footer class="cs-quote-by"><span class="cs-quote-photo" aria-hidden="true">Photo</span>Jeong Inn, 25, EMT</footer>
+                    <footer class="cs-quote-by"><img class="cs-quote-photo" src="Media/Now%20What%3F/jeong%20inn.JPG" alt="" loading="lazy">Jeong Inn, 25, EMT</footer>
                 </blockquote>
                 <blockquote class="cs-quote">
                     <i class="iconoir-quote cs-quote-icon" aria-hidden="true"></i>
                     <p>I take a while to decide for myself, but I usually agree to go anywhere the group suggests. It always works out anyway.</p>
-                    <footer class="cs-quote-by"><span class="cs-quote-photo" aria-hidden="true">Photo</span>Sam, 26, paralegal</footer>
+                    <footer class="cs-quote-by"><img class="cs-quote-photo" src="Media/Now%20What%3F/sam.JPG" alt="" loading="lazy">Sam, 26, paralegal</footer>
                 </blockquote>
             </div>
         </section>
@@ -223,13 +223,19 @@
                     influenced by friends and social media. However, they differ in their core needs and behaviors.</p>
                 <p>These archetypes are based on insights from the interviews, in which four participants were similar
                     to the optimizer and two were most like free spirits.</p>
-                <div class="cs-image-content">Optimizers vs. Free Spirits Archetypes Placeholder</div>
+                <div class="cs-image-stack">
+                    <img class="cs-media" src="Media/Now%20What%3F/Optimizer.png" loading="lazy"
+                        alt="Optimizer archetype: researches where to go, compares places and schedules their days; core needs and behaviors">
+                    <img class="cs-media" src="Media/Now%20What%3F/Free%20Spirit.png" loading="lazy"
+                        alt="Free Spirit archetype: fine with most options, decides quickly and goes spontaneously; core needs and behaviors">
+                </div>
 
                 <h4 class="cs-subhead">Opportunities</h4>
                 <p>After synthesizing my research, I identified some pain points that could
                     become fruitful areas of opportunity. This exercise helped me begin to visualize the product
                     features.</p>
-                <div class="cs-image-content">Opportunity & Feature Mapping Diagram</div>
+                <img class="cs-media" src="Media/Now%20What%3F/Pain%20points%20to%20opportunities.png" loading="lazy"
+                    alt="Pain points mapped to opportunity areas: time-consuming decisions, algorithm skepticism and effortful list maintenance">
             </div>
         </section>
 
@@ -242,15 +248,16 @@
                     testing.</p>
 
                 <div class="cs-image-row">
-                    <div class="cs-image-half">Before Testing Wireframes</div>
-                    <div class="cs-image-half">After Testing Wireframes</div>
+                    <img class="cs-media" src="Media/Now%20What%3F/wireframes%20-%20before.png" alt="Wireframes before usability testing" loading="lazy">
+                    <img class="cs-media" src="Media/Now%20What%3F/wireframes%20-%20after.png" alt="Wireframes after usability testing" loading="lazy">
                 </div>
 
                 <div class="cs-indent">
                     <h4 class="cs-subhead">User Flow Diagram for Ideation</h4>
                     <p>Drafting a user flow diagram helped me identify some necessary screens for
                         users to accomplish their goal.</p>
-                    <div class="cs-image-content">User Flow Diagram Placeholder</div>
+                    <img class="cs-media" src="Media/Now%20What%3F/User%20Flow%20Diagram.png" loading="lazy"
+                        alt="Main user flow: finding somewhere to go, from the suggestion screen to opening Google Maps for navigation">
                 </div>
             </div>
         </section>
@@ -313,10 +320,14 @@
                                 animation occurs near the CTA, keeping the user's focus in one area. This reshuffling
                                 actually helped address another critical insight, described below.</p>
 
-                            <div class="cs-image-row">
-                                <div class="cs-image-half">Before: Tapping "Let's do it!" triggers animation away from
-                                    focus placeholder</div>
-                                <div class="cs-image-half">After: Animation occurs near the CTA placeholder</div>
+                            <div class="cs-image-row cs-image-row--arrow">
+                                <i class="iconoir-arrow-right cs-row-arrow" aria-hidden="true"></i>
+                                <video class="cs-phone-video cs-phone-video--half" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976740/old_animation_jn3h1q.webm"
+                                    muted loop playsinline preload="metadata" data-autoplay
+                                    aria-label="Before testing: tapping “Let’s do it!” plays an animation away from where the user is looking"></video>
+                                <video class="cs-phone-video cs-phone-video--half" src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976744/new_animation_cuehhx.webm"
+                                    muted loop playsinline preload="metadata" data-autoplay
+                                    aria-label="After testing: the animation plays next to the button"></video>
                             </div>
                             <div class="cs-image-caption">
                                 Relocating animation closer to user's optical focus zone to reduce split-attention</div>
