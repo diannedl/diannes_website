@@ -1074,6 +1074,11 @@ img.cs-phone-video {
     gap: 24px;
 }
 
+/* Eight screens: two rows of four */
+.cs-screen-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .cs-screen-grid .cs-image-content {
     aspect-ratio: 9 / 16;
     margin: 0;
@@ -1334,11 +1339,16 @@ img.cs-phone-video {
 
     .cs-cta {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
     }
 
     .cs-screen-grid {
         gap: 12px;
+    }
+
+    .cs-screen-grid--4 {
+        gap: 8px;
     }
 
     /* Side-by-side pairs: a tighter gap so each picture stays a readable size */
