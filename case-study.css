@@ -1664,3 +1664,158 @@ img.cs-phone-video {
         animation: none;
     }
 }
+
+/* Archetype cards (Now What): solid panels in the site's palette, so they read as graphics,
+   with a halftone illustration. Lay out by the card's own width. */
+.cs-archetype {
+    container-type: inline-size;
+    padding: 40px;
+    background-color: var(--accent);
+    color: var(--cream);
+    --arch-sub: rgba(250, 248, 244, 0.84);
+    --arch-label: rgba(250, 248, 244, 0.72);
+    --arch-num: rgba(250, 248, 244, 0.6);
+    --arch-rule: rgba(250, 248, 244, 0.28);
+}
+
+.cs-archetype--spirit {
+    background-color: var(--dark-gray);
+    --arch-sub: rgba(250, 248, 244, 0.8);
+    --arch-label: #8A87FF;
+    --arch-num: #8A87FF;
+    --arch-rule: rgba(250, 248, 244, 0.2);
+}
+
+.cs-archetype-meta,
+.cs-archetype-label {
+    font-family: "Geist Mono", Geist, monospace;
+    font-size: 12.5px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400 !important;
+    color: var(--arch-label);
+}
+
+.cs-archetype-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.cs-archetype-share {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.cs-archetype-dots {
+    display: flex;
+    gap: 4px;
+    margin-right: 10px;
+}
+
+.cs-archetype-dots i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.cs-archetype-dots i.on {
+    background-color: currentColor;
+}
+
+.cs-archetype-head {
+    display: grid;
+    grid-template-columns: 1fr 176px;
+    gap: 32px;
+    align-items: end;
+    margin-top: 28px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--arch-rule);
+}
+
+.cs-archetype-art {
+    display: block;
+    width: 176px;
+    height: 176px;
+}
+
+.cs-main .cs-archetype-title {
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 500 !important;
+    letter-spacing: -0.04em;
+    color: var(--cream);
+}
+
+.cs-content .cs-archetype-tagline {
+    margin-top: 18px;
+    max-width: 380px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--arch-sub);
+}
+
+.cs-archetype-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 28px;
+}
+
+.cs-archetype-label {
+    margin-bottom: 16px;
+}
+
+.cs-content .cs-archetype-list {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: arch;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--cream);
+}
+
+.cs-content .cs-archetype-list li {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    font-size: 15px;
+    line-height: 22px;
+    counter-increment: arch;
+}
+
+.cs-archetype-list li::before {
+    content: counter(arch, decimal-leading-zero);
+    font-family: "Geist Mono", Geist, monospace;
+    font-size: 12px;
+    color: var(--arch-num);
+}
+
+/* Narrow (phones): art first, one column */
+@container (max-width: 520px) {
+    .cs-archetype-meta { font-size: 11px; }
+    .cs-archetype-wide { display: none; }
+    .cs-archetype-dots { margin-right: 8px; }
+    .cs-archetype-dots i { width: 7px; height: 7px; }
+    .cs-archetype-head {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 20px;
+        padding-bottom: 24px;
+    }
+    .cs-archetype-art { order: -1; width: 120px; height: 120px; }
+    .cs-main .cs-archetype-title { font-size: 44px; }
+    .cs-content .cs-archetype-tagline { margin-top: 12px; font-size: 16px; }
+    .cs-archetype-cols { grid-template-columns: 1fr; gap: 24px; margin-top: 20px; }
+    .cs-content .cs-archetype-list li { font-size: 14px; line-height: 21px; }
+}
+
+@media (max-width: 960px) {
+    .cs-archetype { padding: 24px; }
+}
