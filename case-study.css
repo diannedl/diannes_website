@@ -445,6 +445,19 @@ a {
     color: var(--dark-gray);
 }
 
+/* A small heading led by an icon (Spotcha's ideation techniques): icon, 8px, text */
+.cs-subhead--icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cs-subhead--icon i {
+    flex-shrink: 0;
+    font-size: 24px;
+    color: var(--dark-gray);
+}
+
 .cs-subhead:not(:first-child) {
     margin-top: 8px;
 }
@@ -493,13 +506,14 @@ a {
     margin-top: 4px;
 }
 
-/* Icon-led lists (insights, findings, next steps): 16px between items, 12px from icon to text */
+/* Icon-led lists (insights, findings, next steps): 32px between items so each reads as its own
+   point, 12px from icon to text */
 .cs-content .cs-icon-list {
     list-style: none;
     padding-left: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 32px;
 }
 
 .cs-icon-list li {
@@ -547,10 +561,10 @@ a {
     margin-top: 8px;
 }
 
-/* An item that ends in an image or caption gets 40px before the next item (not 16px), so the next
+/* An item that ends in an image or caption gets 48px before the next item (not 32px), so the next
    finding doesn't read as part of its caption */
 .cs-icon-list li:has(> div > :is(.cs-image-content, .cs-image-row, .cs-image-caption):last-child) + li {
-    margin-top: 24px;
+    margin-top: 16px;
 }
 
 /* Image placeholders: sharp, flat cream-gray blocks */
@@ -634,7 +648,7 @@ a {
     flex-direction: column;
     gap: 16px;
     padding-top: 16px;
-    border-top: 1px solid var(--dark-gray);
+    border-top: 1px solid var(--accent);
 }
 
 .cs-stat-number {
@@ -642,7 +656,7 @@ a {
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--dark-gray);
+    color: var(--accent);
 }
 
 .cs-stat-text {
@@ -938,6 +952,11 @@ blockquote.cs-quote {
     color: var(--dark-gray);
 }
 
+/* Figures with a one-line caption: centre the arrow on the images, not on images + caption */
+.cs-image-row--captioned .cs-row-arrow {
+    top: calc((100% - 8px - var(--meta-size) * 1.3) / 2);
+}
+
 /* Images in the text column: full width at their own shape */
 .cs-media {
     display: block;
@@ -1158,7 +1177,7 @@ img.cs-phone-video {
 }
 
 /* The halftone (halftone.js) rests over the photo, as on the homepage, and fades to the photo
-   on hover */
+   on hover, or on phones and tablets once scrolled into focus (.is-focus, next-focus.js) */
 .cs-next--image .halftone-layer {
     opacity: 0;
     image-rendering: pixelated;
@@ -1169,7 +1188,7 @@ img.cs-phone-video {
     opacity: 1;
 }
 
-.cs-next--image.is-halftone-ready:is(:hover, :focus-visible) .halftone-layer {
+.cs-next--image.is-halftone-ready:is(:hover, :focus-visible, .is-focus) .halftone-layer {
     opacity: 0;
 }
 
@@ -1194,11 +1213,11 @@ img.cs-phone-video {
 }
 
 /* On hover the photo shows in full: the cream fades lift and the text turns cream to stay legible */
-.cs-next--image.is-halftone-ready:is(:hover, :focus-visible)::after {
+.cs-next--image.is-halftone-ready:is(:hover, :focus-visible, .is-focus)::after {
     opacity: 0;
 }
 
-.cs-next--image.is-halftone-ready:is(:hover, :focus-visible) :is(.cs-label, .cs-next-title) {
+.cs-next--image.is-halftone-ready:is(:hover, :focus-visible, .is-focus) :is(.cs-label, .cs-next-title) {
     color: var(--cream) !important;
 }
 
@@ -1357,6 +1376,15 @@ img.cs-phone-video {
     .cs-screen-pair,
     .cs-image-row:not(.cs-image-row--arrow) {
         gap: 16px;
+    }
+
+    /* Before → after pairs: room for the arrow, with 8px clear on each side */
+    .cs-image-row--arrow {
+        gap: 40px;
+    }
+
+    .cs-row-arrow {
+        font-size: 24px;
     }
 
     /* Same as the homepage's mobile footer: just the contact links, on the right */

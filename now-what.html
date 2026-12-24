@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=96">
+    <link rel="stylesheet" href="case-study.css?v=100">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -435,7 +435,8 @@
             <h2 class="cs-section-title">Trade-offs &amp; Constraints</h2>
             <div class="cs-content">
                 <h3>Why we decided to change methods for importing pins</h3>
-                <div class="cs-image-row">
+                <div class="cs-image-row cs-image-row--arrow cs-image-row--captioned">
+                    <i class="iconoir-arrow-right cs-row-arrow" aria-hidden="true"></i>
                     <figure class="cs-figure">
                         <img class="cs-phone-video cs-phone-video--half" width="1572" height="3408" src="Media/Now%20What%3F/import-old.png" loading="lazy"
                             alt="Old method: pasting a Google Maps link into the Pins tab">
@@ -706,6 +707,7 @@
     </script>
     <script src="cursor.js"></script>
     <script src="halftone.js"></script>
+    <script src="next-focus.js"></script>
     <script>
         // Tabs (the before/after wireframes): click or use the arrow keys to switch
         document.querySelectorAll('[data-tabs]').forEach(function (box) {
