@@ -771,7 +771,7 @@ a:focus-visible,
 
 /* Generous space between features, so each video reads as one unit with its text */
 .cs-feature + .cs-feature {
-    margin-top: clamp(80px, 8.4vw, 120px);
+    margin-top: clamp(64px, 7.25vw, 104px);
 }
 
 /* "Want to see more screens?" with a button to the final designs */
