@@ -141,7 +141,7 @@
                 <h3>Spotcha is an app where drivers can get parking options both before their trip and in-the-moment.</h3>
 
                 <div class="cs-feature">
-                    <video class="cs-phone-video"
+                    <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976752/details_c98bon.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Screen recording: a parking location's details, with reviews, photos and Q&amp;A from other drivers"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976752/details_c98bon.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976752/details_c98bon.webm" type="video/webm"></video>
                     <h3>Users contribute information via reviews, photos, and Q&amp;A</h3>
@@ -150,7 +150,7 @@
                 </div>
 
                 <div class="cs-feature">
-                    <video class="cs-phone-video"
+                    <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976751/park_now_5_t8d06p.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Screen recording: tapping Park Now to get the nearest parking option that fits"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976751/park_now_5_t8d06p.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976751/park_now_5_t8d06p.webm" type="video/webm"></video>
                     <h3>Instantly get a parking option that suits your needs</h3>
@@ -158,7 +158,7 @@
                 </div>
 
                 <div class="cs-feature">
-                    <video class="cs-phone-video"
+                    <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976747/search_3_vvurdm.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Screen recording: searching for parking and filtering the results"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976747/search_3_vvurdm.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976747/search_3_vvurdm.webm" type="video/webm"></video>
                     <h3>Drivers' top concerns are prioritized</h3>
@@ -587,10 +587,25 @@
 
         // Phone recordings play while on screen and pause when scrolled away
         const autoplayVideos = document.querySelectorAll('video[data-autoplay]');
+        // If the browser won't autoplay (Safari's Auto-Play setting, Low Power Mode), a click plays it
+        autoplayVideos.forEach((video) => video.addEventListener('click', () => {
+            if (video.paused) video.play().catch(() => {}); else video.pause();
+        }));
+        // Safari refuses to start a video it can't see, and each section is still fading in
+        // (opacity 0) when its videos scroll into view. So if play() is refused, try again
+        // a few times while the fade finishes.
+        const playWhenVisible = (video, tries = 0) => {
+            video.play().catch(() => {
+                if (tries < 8) setTimeout(() => {
+                    if (video.dataset.inView === '1' && video.paused) playWhenVisible(video, tries + 1);
+                }, 250);
+            });
+        };
         if ('IntersectionObserver' in window) {
             const videoObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) entry.target.play().catch(() => {});
+                    entry.target.dataset.inView = entry.isIntersecting ? '1' : '0';
+                    if (entry.isIntersecting) playWhenVisible(entry.target);
                     else entry.target.pause();
                 });
             }, { threshold: 0.35 });

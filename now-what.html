@@ -160,7 +160,7 @@
                     find something that fits into their day.</p>
 
                 <div class="cs-feature">
-                    <video class="cs-phone-video"
+                    <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/filtering_xho4xm.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Screen recording: filtering suggestions by mood, place and time in Now What"><source src="https://res.cloudinary.com/dvix44a67/video/upload/filtering_xho4xm.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/filtering_xho4xm.webm" type="video/webm"></video>
                     <h3>Let the app decide where you go</h3>
@@ -169,7 +169,7 @@
                 </div>
 
                 <div class="cs-feature">
-                    <video class="cs-phone-video"
+                    <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976749/browsing_pins_rzbj1t.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Screen recording: browsing pins and the community tab in Now What"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976749/browsing_pins_rzbj1t.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976749/browsing_pins_rzbj1t.webm" type="video/webm"></video>
                     <h3>Add pins for the app to pick from — or don't, and let the community decide</h3>
@@ -179,7 +179,7 @@
                 </div>
 
                 <div class="cs-feature">
-                    <video class="cs-phone-video"
+                    <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976739/feedback_2_aev760.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Screen recording: giving feedback on a place and recommending it to friends in Now What"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976739/feedback_2_aev760.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976739/feedback_2_aev760.webm" type="video/webm"></video>
                     <h3>Give feedback on places and let friends know what you think</h3>
@@ -397,10 +397,10 @@
 
                             <div class="cs-image-row cs-image-row--arrow">
                                 <i class="iconoir-arrow-right cs-row-arrow" aria-hidden="true"></i>
-                                <video class="cs-phone-video cs-phone-video--half"
+                                <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976740/old_animation_jn3h1q.jpg" class="cs-phone-video cs-phone-video--half"
                                     muted loop playsinline preload="metadata" data-autoplay
                                     aria-label="Before testing: tapping “Let’s do it!” plays an animation away from where the user is looking"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976740/old_animation_jn3h1q.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976740/old_animation_jn3h1q.webm" type="video/webm"></video>
-                                <video class="cs-phone-video cs-phone-video--half"
+                                <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976744/new_animation_cuehhx.jpg" class="cs-phone-video cs-phone-video--half"
                                     muted loop playsinline preload="metadata" data-autoplay
                                     aria-label="After testing: the animation plays next to the button"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976744/new_animation_cuehhx.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976744/new_animation_cuehhx.webm" type="video/webm"></video>
                             </div>
@@ -443,7 +443,7 @@
                         <figcaption class="cs-image-caption">Old method</figcaption>
                     </figure>
                     <figure class="cs-figure">
-                        <video class="cs-phone-video cs-phone-video--half"
+                        <video poster="Media/Now%20What%3F/import-new-poster.jpg" class="cs-phone-video cs-phone-video--half"
                             muted loop playsinline preload="metadata" data-autoplay
                             aria-label="New method: sharing a place from Google Maps straight to Now What"><source src="Media/Now%20What%3F/import-new.mp4" type="video/mp4"><source src="Media/Now%20What%3F/import-new.webm" type="video/webm"></video>
                         <figcaption class="cs-image-caption">New method</figcaption>
@@ -462,7 +462,7 @@
 
                 <h3>Why users have to go to google.com/save to import lists</h3>
                 <figure class="cs-figure cs-figure--phone">
-                    <video class="cs-phone-video"
+                    <video poster="Media/Now%20What%3F/import-google-save-poster.jpg" class="cs-phone-video"
                         muted loop playsinline preload="metadata" data-autoplay
                         aria-label="Importing a list from google.com/save"><source src="Media/Now%20What%3F/import-google-save.mp4" type="video/mp4"><source src="Media/Now%20What%3F/import-google-save.webm" type="video/webm"></video>
                     <figcaption class="cs-image-caption">Importing a list from google.com/save</figcaption>
@@ -685,10 +685,25 @@
 
         // Phone recordings play while on screen and pause when scrolled away
         const autoplayVideos = document.querySelectorAll('video[data-autoplay]');
+        // If the browser won't autoplay (Safari's Auto-Play setting, Low Power Mode), a click plays it
+        autoplayVideos.forEach((video) => video.addEventListener('click', () => {
+            if (video.paused) video.play().catch(() => {}); else video.pause();
+        }));
+        // Safari refuses to start a video it can't see, and each section is still fading in
+        // (opacity 0) when its videos scroll into view. So if play() is refused, try again
+        // a few times while the fade finishes.
+        const playWhenVisible = (video, tries = 0) => {
+            video.play().catch(() => {
+                if (tries < 8) setTimeout(() => {
+                    if (video.dataset.inView === '1' && video.paused) playWhenVisible(video, tries + 1);
+                }, 250);
+            });
+        };
         if ('IntersectionObserver' in window) {
             const videoObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) entry.target.play().catch(() => {});
+                    entry.target.dataset.inView = entry.isIntersecting ? '1' : '0';
+                    if (entry.isIntersecting) playWhenVisible(entry.target);
                     else entry.target.pause();
                 });
             }, { threshold: 0.35 });
