@@ -1928,3 +1928,6 @@ img.cs-phone-video {
     z-index: 2; will-change: transform;
 }
 @media (hover: hover) and (pointer: fine) { [data-lens] { cursor: crosshair; } }
+/* Touch: press and hold to magnify; stop the long-press callout and text selection */
+[data-lens] img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (max-width: 960px) { .cs-lens { width: 150px; height: 150px; } }
