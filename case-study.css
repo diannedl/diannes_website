@@ -1931,3 +1931,80 @@ img.cs-phone-video {
 /* Touch: press and hold to magnify; stop the long-press callout and text selection */
 [data-lens] img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 @media (max-width: 960px) { .cs-lens { width: 150px; height: 150px; } }
+
+/* "Read more" in the accent */
+.cs-more > summary { color: var(--accent); border-bottom-color: var(--accent); }
+.cs-more > summary:hover { color: #2E2ACB; border-bottom-color: #2E2ACB; }
+
+/* A plain list with no bullets, set off from the paragraph above by the usual 24px */
+.cs-content ul.cs-plain-list { list-style: none; padding-left: 0; }
+.cs-content p + ul.cs-plain-list { margin-top: 0; }
+
+/* A quote that closes a finding: 32px above it */
+.cs-icon-list li > div > .cs-quote { margin-top: 32px; }
+
+.cs-visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Final designs notes. Wide screens: mono notes beside and under the screens, with straight
+   arrows. Narrower: numbered pins on the screens and a numbered list under the grid. */
+.cs-noted { position: relative; }
+.cs-noted > .cs-media { display: block; width: 100%; }
+.cs-handnote {
+    font-family: "Geist Mono", Geist, monospace;
+    font-size: var(--meta-size);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent) !important;
+    margin: 0;
+}
+.cs-handnote-arrow { display: block; overflow: visible; }
+.cs-note-pin {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background-color: var(--accent); color: var(--cream);
+    font-family: "Geist Mono", Geist, monospace; font-size: 11px; line-height: 1; letter-spacing: 0;
+}
+.cs-noted > .cs-note-pin { position: absolute; transform: translate(-50%, -50%); }
+.cs-noted--1 > .cs-note-pin { left: calc(100% - 4px); top: 40.8%; }
+.cs-noted--2 > .cs-note-pin { left: calc(100% - 4px); top: 75%; }
+.cs-noted--3 > .cs-note-pin { left: 50%; top: 4px; }
+.cs-notes-legend {
+    list-style: none; padding-left: 0 !important;
+    display: flex; flex-direction: column; gap: 16px;
+}
+.cs-notes-legend li { display: flex; align-items: flex-start; gap: 10px; margin: 0 !important; }
+.cs-notes-legend .cs-note-pin { flex-shrink: 0; width: 18px; height: 18px; font-size: 10px; margin-top: -1px; }
+.cs-notes-legend li > span:last-child {
+    font-family: "Geist Mono", Geist, monospace; font-size: 12px; line-height: 16px;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
+}
+.cs-handnote { display: none; }
+
+@media (min-width: 1200px) {
+    .cs-noted > .cs-note-pin { display: none; }
+    /* The list stays for screen readers; the notes beside the screens are hidden from them */
+    .cs-notes-legend {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .cs-handnote { display: block; }
+    .cs-handnote--left, .cs-handnote--right { position: absolute; width: 220px; }
+    .cs-handnote--left { right: calc(100% + 76px); top: 41%; text-align: right; }
+    .cs-handnote--right { left: calc(100% + 76px); top: 72.6%; }
+    .cs-handnote--left .cs-handnote-arrow,
+    .cs-handnote--right .cs-handnote-arrow { position: absolute; top: 4px; width: 52px; height: 12px; }
+    .cs-handnote--left .cs-handnote-arrow { right: -64px; }
+    .cs-handnote--right .cs-handnote-arrow { left: -64px; }
+    .cs-handnote--below { grid-column: 2; justify-self: center; width: 280px; margin-top: -12px; text-align: center; }
+    .cs-handnote--below .cs-handnote-arrow { width: 12px; height: 52px; margin: 0 auto 12px; }
+}
+
+/* A section that opens with body text instead of a heading: line its first baseline up with the
+   section label beside it (Now What's Context) */
+@media (min-width: 961px) {
+    .cs-content > .cs-label-aligned:first-child { margin-top: calc(var(--meta-size) * 0.9497 - 1.0747em); }
+}
