@@ -2008,3 +2008,38 @@ img.cs-phone-video {
 @media (min-width: 961px) {
     .cs-content > .cs-label-aligned:first-child { margin-top: calc(var(--meta-size) * 0.9497 - 1.0747em); }
 }
+
+/* "Videos not playing?": a small gray link. Desktop: top of the right column, the note shows on
+   hover. Phones: under the intro, a tap opens the note */
+.cs-vidhelp { position: relative; align-self: flex-start; margin-top: calc(16px - var(--flow)); }
+.cs-vidhelp-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    font-family: "Geist Mono", Geist, monospace; font-size: var(--meta-size); line-height: 1.3;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-gray);
+}
+.cs-vidhelp-btn svg { width: 1.03em; height: 1.03em; flex-shrink: 0; }
+.cs-vidhelp-btn span {
+    text-decoration-line: underline; text-decoration-style: dotted;
+    text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+.cs-vidhelp-pop {
+    display: none; position: absolute; top: 100%; left: 0; z-index: 3;
+    width: 280px; margin: 0; padding-top: 10px;
+}
+.cs-vidhelp-pop span {
+    display: block; padding: 14px; background: var(--cream); border: 1px solid var(--dark-gray);
+    font-size: 14px; line-height: 20px; color: var(--dark-gray);
+}
+.cs-vidhelp.is-open .cs-vidhelp-pop { display: block; }
+@media (hover: hover) and (pointer: fine) {
+    .cs-vidhelp-btn { cursor: default; }
+    .cs-vidhelp:hover .cs-vidhelp-pop,
+    .cs-vidhelp:has(.cs-vidhelp-btn:focus-visible) .cs-vidhelp-pop { display: block; }
+}
+@media (min-width: 961px) {
+    .cs-section:has(> .cs-content > .cs-vidhelp) { position: relative; }
+    .cs-vidhelp { position: absolute; top: var(--col-pad-y); right: var(--col-pad-x); margin: 0; }
+    .cs-vidhelp-pop { left: auto; right: 0; padding-top: 12px; }
+    .cs-vidhelp-pop span { padding: 16px; font-size: 15px; line-height: 22px; }
+}

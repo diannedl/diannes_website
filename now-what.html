@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=103">
+    <link rel="stylesheet" href="case-study.css?v=104">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
         // label and tags) move in together, already in their final typeface. Capped at 1.2s.
@@ -142,6 +142,10 @@
             <h2 class="cs-section-title">Solution Highlights</h2>
             <div class="cs-content">
                 <h3>Now What is an app that screens and selects great options for you in seconds.</h3>
+                <div class="cs-vidhelp">
+                    <button type="button" class="cs-vidhelp-btn" aria-expanded="false" aria-controls="vidhelp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11V16.5"/><path d="M12 7.5V7.51"/></svg><span>Videos not playing?</span></button>
+                    <p class="cs-vidhelp-pop" id="vidhelp-note"><span>Devices on low-power mode can sometimes prevent auto-play. Tap on the still frame to play the video.</span></p>
+                </div>
 
                 <div class="cs-feature">
                     <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/filtering_xho4xm.jpg" class="cs-phone-video"
@@ -740,6 +744,19 @@
     <script src="cursor.js"></script>
     <script src="halftone.js"></script>
     <script src="lens.js"></script>
+    <script>
+        // "Videos not playing?": hover shows the note on desktop (CSS); a tap toggles it on touch screens
+        (function () {
+            var help = document.querySelector('.cs-vidhelp');
+            if (!help) return;
+            var btn = help.querySelector('.cs-vidhelp-btn');
+            var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+            function set(open) { help.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+            btn.addEventListener('click', function () { if (!hover.matches) set(!help.classList.contains('is-open')); });
+            document.addEventListener('click', function (e) { if (!help.contains(e.target)) set(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+        })();
+    </script>
     <script src="next-focus.js"></script>
     <script>
         // Tabs (the before/after wireframes): click or use the arrow keys to switch
