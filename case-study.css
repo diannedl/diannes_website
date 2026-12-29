@@ -61,6 +61,13 @@ a {
     color: inherit;
 }
 
+/* Links inside body text: a dotted underline, like the footer's */
+.cs-content p a {
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+}
+
 /* ─── Grid: four columns that line up with the homepage's. Container padding + a gap of twice
    that puts each column's text exactly where the homepage's column padding puts it. ─── */
 .cs-grid {
@@ -516,6 +523,11 @@ a {
     gap: 32px;
 }
 
+/* A short list of single words (Spotcha's top 3 concerns) sits tight under its title */
+.cs-content .cs-icon-list--tight {
+    gap: 8px;
+}
+
 .cs-icon-list li {
     display: flex;
     gap: 12px;
@@ -640,7 +652,7 @@ a {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: calc(var(--col-pad-x) * 2);
-    margin: 8px 0;
+    margin-top: 8px;
 }
 
 .cs-stat-item {
@@ -1914,22 +1926,8 @@ img.cs-phone-video {
 .cs-more[open] .cs-more-close { display: inline; }
 .cs-more-body { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
 .cs-content > .cs-more { margin-top: -8px; }
-
-/* Magnifier on wireframes: a flat zoom that follows the pointer (pointer devices only) */
-[data-lens] { position: relative; }
-.cs-lens {
-    position: absolute; left: 0; top: 0;
-    width: 200px; height: 200px; border-radius: 50%;
-    pointer-events: none; opacity: 0; transition: opacity .15s;
-    background-color: #1E1E1E; background-repeat: no-repeat;
-    border: 1.5px solid rgba(250, 248, 244, .9);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
-    z-index: 2; will-change: transform;
-}
-@media (hover: hover) and (pointer: fine) { [data-lens] { cursor: crosshair; } }
-/* Touch: press and hold to magnify; stop the long-press callout and text selection */
-[data-lens] img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-@media (max-width: 960px) { .cs-lens { width: 150px; height: 150px; } }
+/* Spotcha: a full 24px above the toggle, as on the canvas */
+.cs-content > .cs-more.cs-more--flow { margin-top: 0; }
 
 /* "Read more" in the accent */
 .cs-more > summary { color: var(--accent); border-bottom-color: var(--accent); }

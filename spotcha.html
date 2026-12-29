@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=106">
+    <link rel="stylesheet" href="case-study.css?v=107">
     <link rel="stylesheet" href="spotcha-icons.css?v=3">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
@@ -83,15 +83,35 @@
 
         <section class="cs-section cs-grid">
             <p class="cs-group-title">Overview</p>
+            <h2 class="cs-section-title">Problem</h2>
+            <div class="cs-content">
+                <h3>Drivers, particularly in American urban cities, need useful and timely parking information in order
+                    to relieve significant concerns.</h3>
+                <h4 class="cs-subhead">Top 3 parking concerns for American drivers*</h4>
+                <ul class="cs-icon-list cs-icon-list--tight">
+                    <li><i class="sp-icon sp-icon--availability" aria-hidden="true"></i> Availability of spots</li>
+                    <li><i class="sp-icon sp-icon--distance" aria-hidden="true"></i> Distance from destination</li>
+                    <li><i class="sp-icon sp-icon--cost" aria-hidden="true"></i> Cost</li>
+                </ul>
+                <p class="cs-note">* based on driver survey results discussed below and interviews with 5 drivers in urban cities</p>
+                <details class="cs-more cs-more--flow">
+                    <summary><span class="cs-more-open">Read more</span><span class="cs-more-close">Show less</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12H18"/><path class="cs-more-v" d="M12 6V18"/></svg></summary>
+                    <div class="cs-more-body">
+                        <p>These concerns affect whether or not they decide to park somewhere, and can make or break their experience. Unfortunately, drivers typically don't know the details until they arrive at a parking site.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Context</h2>
             <div class="cs-content">
-                <h3>Nearly everyone experiences issues finding parking.</h3>
                 <p>As an anxious driver, I have always hated bad parking situations — especially when it's unexpected. I
                     became curious if other drivers shared a similar attitude, and wanted to know what specific concerns
                     they might have. So I hit the internet to do some research.</p>
 
                 <h4 class="cs-subhead">Secondary research</h4>
-                <p>I came across the 2023 Global Driver Survey by Parkopedia conducted by
+                <p>I came across the <a href="https://business.parkopedia.com/press-releases/2023-global-driver-survey-reveals-increasing-demand-for-accurate-parking-and-charging-data-and-in-car-connected-services" target="_blank" rel="noopener">2023 Global Driver Survey</a> by Parkopedia conducted by
                     Borderless Access. The survey was completed in May 2023 and included 2,010 respondents from the USA.
                     It was a great start to learning about drivers' attitudes towards parking.</p>
 
@@ -112,26 +132,6 @@
                             rural drivers</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="cs-section cs-section--joined cs-grid">
-            <h2 class="cs-section-title">Problem</h2>
-            <div class="cs-content">
-                <h3>Drivers, particularly in American urban cities, need useful and timely parking information in order
-                    to relieve significant concerns.</h3>
-                <p>These concerns affect whether or not they decide to park somewhere, and can make or break their
-                    parking experience. Unfortunately, drivers typically don't know the details until they arrive at a
-                    parking site.</p>
-
-                <h4 class="cs-subhead">Top 3 parking concerns for American drivers*</h4>
-                <ul class="cs-icon-list">
-                    <li><i class="sp-icon sp-icon--availability" aria-hidden="true"></i> Availability of spots</li>
-                    <li><i class="sp-icon sp-icon--distance" aria-hidden="true"></i> Distance from destination</li>
-                    <li><i class="sp-icon sp-icon--cost" aria-hidden="true"></i> Cost</li>
-                </ul>
-                <p class="cs-note">* based on driver survey results and interviews with 5 drivers in
-                        urban cities</p>
             </div>
         </section>
 
@@ -181,50 +181,54 @@
             <p class="cs-group-title">Process</p>
             <h2 class="cs-section-title">Preliminary Interviews</h2>
             <div class="cs-content">
-                <h3>Drivers have parking preferences, but can't always fulfill them.</h3>
+                <h3>Drivers have clear limits for price, distance, and wait time, but no reliable way to check them before they leave. And when parking is unpredictable, they show up late or not at all.</h3>
                 <p>I conducted interviews to gain deeper insights about drivers' experiences with parking and to verify
                     some of the patterns from the survey. Participants consisted of 2 male and 3 female drivers, aged 23
                     - 50, from various urban cities.</p>
 
-                <h4 class="cs-subhead">Drivers' preferences</h4>
-                <ul class="cs-icon-list">
-                    <li><i class="sp-icon sp-icon--cost" aria-hidden="true"></i>
-                        <div><strong>Typically willing to pay up to $8/hr for parking:</strong> This varies slightly
-                            with the cost of living in their cities.</div>
-                    </li>
-                    <li><i class="sp-icon sp-icon--distance" aria-hidden="true"></i>
-                        <div><strong>Prefer to park within a 10 minute walk from their destination:</strong> Proximity
-                            matters, but they're willing to walk a reasonable distance if parking is easier or cheaper.
-                        </div>
-                    </li>
-                    <li><i class="sp-icon sp-icon--circling" aria-hidden="true"></i>
-                        <div><strong>Tolerant of circling for up to 15 minutes to find parking:</strong> Beyond that,
-                            frustration sets in and they may abandon the area entirely.</div>
-                    </li>
-                    <li><i class="sp-icon sp-icon--garage" aria-hidden="true"></i>
-                        <div><strong>Prefer garages and lots:</strong> The type of parking appears to be a common
-                            concern. Drivers don't like street parking.</div>
-                    </li>
-                </ul>
+                <details class="cs-more cs-more--flow">
+                    <summary><span class="cs-more-open">Read more</span><span class="cs-more-close">Show less</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12H18"/><path class="cs-more-v" d="M12 6V18"/></svg></summary>
+                    <div class="cs-more-body">
+                    <h4 class="cs-subhead">Drivers' preferences</h4>
+                    <ul class="cs-icon-list">
+                        <li><i class="sp-icon sp-icon--cost" aria-hidden="true"></i>
+                            <div><strong>Typically willing to pay up to $8/hr for parking:</strong> This varies slightly
+                                with the cost of living in their cities.</div>
+                        </li>
+                        <li><i class="sp-icon sp-icon--distance" aria-hidden="true"></i>
+                            <div><strong>Prefer to park within a 10 minute walk from their destination:</strong> Proximity
+                                matters, but they're willing to walk a reasonable distance if parking is easier or cheaper.
+                            </div>
+                        </li>
+                        <li><i class="sp-icon sp-icon--circling" aria-hidden="true"></i>
+                            <div><strong>Tolerant of circling for up to 15 minutes to find parking:</strong> Beyond that,
+                                frustration sets in and they may abandon the area entirely.</div>
+                        </li>
+                        <li><i class="sp-icon sp-icon--garage" aria-hidden="true"></i>
+                            <div><strong>Prefer garages and lots:</strong> The type of parking appears to be a common
+                                concern. Drivers don't like street parking.</div>
+                        </li>
+                    </ul>
 
-                <h4 class="cs-subhead">Outcomes of bad experiences</h4>
-                <ul class="cs-icon-list">
-                    <li><i class="sp-icon sp-icon--calendar" aria-hidden="true"></i>
-                        <div><strong>Drivers feel most frustrated about parking when it causes them to miss
-                                appointments.</strong> A lack of information available online means they can't predict
-                            the parking situation.</div>
-                    </li>
-                    <li><i class="sp-icon sp-icon--avoid" aria-hidden="true"></i>
-                        <div><strong>Drivers will actively avoid an area if they've had bad experiences parking
-                                there.</strong> One participant stated, "I avoid Ktown LA like the plague."</div>
-                    </li>
-                    <li><i class="sp-icon sp-icon--search" aria-hidden="true"></i>
-                        <div><strong>Drivers try to find parking in advance using GPS apps.</strong> To avoid troubles,
-                            they do this about half of the time when going somewhere new.</div>
-                    </li>
-                </ul>
-                <p>With an idea of how drivers approach parking and the tools they use to try to make it easier, I
-                    decided to perform a competitive audit.</p>
+                    <h4 class="cs-subhead">Outcomes of bad experiences</h4>
+                    <ul class="cs-icon-list">
+                        <li><i class="sp-icon sp-icon--calendar" aria-hidden="true"></i>
+                            <div><strong>Drivers feel most frustrated about parking when it causes them to miss
+                                    appointments.</strong> A lack of information available online means they can't predict
+                                the parking situation.</div>
+                        </li>
+                        <li><i class="sp-icon sp-icon--avoid" aria-hidden="true"></i>
+                            <div><strong>Drivers will actively avoid an area if they've had bad experiences parking
+                                    there.</strong> One participant stated, "I avoid Ktown LA like the plague."</div>
+                        </li>
+                        <li><i class="sp-icon sp-icon--search" aria-hidden="true"></i>
+                            <div><strong>Drivers try to find parking in advance using GPS apps.</strong> To avoid troubles,
+                                they do this about half of the time when going somewhere new.</div>
+                        </li>
+                    </ul>
+                        <p>Later, these insights help shape features, particularly search filters, within the Spotcha app.</p>
+                    </div>
+                </details>
                 <blockquote class="cs-quote">
                     <i class="sp-icon sp-icon--quote-calvin cs-quote-icon" aria-hidden="true"></i>
                     <p>Sometimes, I search the reviews for my destination on Google or Yelp to see if anyone has talked about parking. Hardly anything shows up.</p>
@@ -284,10 +288,10 @@
                         <button type="button" class="cs-tab" role="tab" id="wf-tab-before" aria-controls="wf-panel-before" aria-selected="true">Before testing</button>
                         <button type="button" class="cs-tab" role="tab" id="wf-tab-after" aria-controls="wf-panel-after" aria-selected="false" tabindex="-1">After testing</button>
                     </div>
-                    <div class="cs-tab-panel" role="tabpanel" data-lens id="wf-panel-before" aria-labelledby="wf-tab-before">
+                    <div class="cs-tab-panel" role="tabpanel" id="wf-panel-before" aria-labelledby="wf-tab-before">
                         <img width="1862" height="1426" src="Media/Spotcha/wireframes-before.png" alt="Wireframes before usability testing" loading="lazy">
                     </div>
-                    <div class="cs-tab-panel" role="tabpanel" data-lens id="wf-panel-after" aria-labelledby="wf-tab-after" hidden>
+                    <div class="cs-tab-panel" role="tabpanel" id="wf-panel-after" aria-labelledby="wf-tab-after" hidden>
                         <img width="1878" height="1534" src="Media/Spotcha/wireframes-after.png" alt="Wireframes after usability testing" loading="lazy">
                     </div>
                 </div>
@@ -629,7 +633,6 @@
     <script src="cursor.js"></script>
     <script src="halftone.js"></script>
     <script src="next-focus.js"></script>
-    <script src="lens.js"></script>
     <script src="vidhelp.js"></script>
     <script>
         // Tabs (the before/after wireframes): click or use the arrow keys to switch
