@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="case-study.css?v=107">
+    <link rel="stylesheet" href="case-study.css?v=108">
     <link rel="stylesheet" href="spotcha-icons.css?v=3">
     <script>
         // Hold the hero's slide-ins until the font has loaded, so the arrow and name (and the
@@ -167,7 +167,7 @@
                         aria-label="Screen recording: searching for parking and filtering the results"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976747/search_3_vvurdm.mp4" type="video/mp4"><source src="https://res.cloudinary.com/dvix44a67/video/upload/v1755976747/search_3_vvurdm.webm" type="video/webm"></video>
                     <h3>Drivers' top concerns are prioritized</h3>
                     <p>At a glance, cards tell users about the availability of spots, the walking time to their destination,
-                        the cost, and more. Filters help users find exactly what they're looking for.</p>
+                        the cost, and more. Filters help users find what they're looking for.</p>
                 </div>
 
                 <div class="cs-cta">
@@ -253,7 +253,7 @@
                     </li>
                     <li><i class="sp-icon sp-icon--car" aria-hidden="true"></i>
                         <div><strong>Parking apps like ParkWhiz and Parkopedia are either confusing or
-                                expensive.</strong> Many are biased towards expensive parking options due to business
+                                expensive.</strong> Many are biased to show expensive parking options due to business
                             partnerships that allow users to book parking in advance, but drivers don't usually have a
                             need for this.</div>
                     </li>
@@ -264,7 +264,7 @@
                             alt="ParkWhiz search results: a few costly parking options">
                         <figcaption class="cs-image-caption">ParkWhiz — costly, few options</figcaption>
                     </figure>
-                    <figure class="cs-figure">
+                    <figure class="cs-figure" id="audit-parkopedia">
                         <img class="cs-phone-video cs-phone-video--half" width="1179" height="2556" src="Media/Spotcha/competitive-parkopedia.png" loading="lazy"
                             alt="Parkopedia search results: a dense list that's hard to scan">
                         <figcaption class="cs-image-caption">Parkopedia — confusing visual hierarchy &amp; list sorting</figcaption>
@@ -296,12 +296,14 @@
                     </div>
                 </div>
 
-                <h4 class="cs-subhead cs-subhead--icon"><i class="iconoir-light-bulb" aria-hidden="true"></i>Ideation techniques used</h4>
-                <ol>
-                    <li>Performed How Might We exercises</li>
+                <div class="cs-indent">
+                    <h4 class="cs-subhead cs-subhead--icon"><i class="iconoir-light-bulb" aria-hidden="true"></i>Ideation Techniques Used</h4>
+                    <ol class="cs-steps">
+                        <li>Performed How Might We exercises</li>
                     <li>Created a user journey map of an urban driver and looked for improvement opportunities</li>
                     <li>Reflected on the competitive audit</li>
-                </ol>
+                    </ol>
+                </div>
             </div>
         </section>
 
@@ -325,10 +327,11 @@
                             <p><strong>The app should adapt to the users' context whenever possible.</strong> All
                                 participants stated that they wanted to know the distance from nearby parking locations to
                                 their destination. Upon discussing further, I realized that they cared more to know how long
-                                it takes to walk there, because that's the most critical consideration in that scenario.</p>
-                            <p>The same goes for driving to the parking site, because sometimes it takes a minute to drive a
-                                mile, and sometimes it takes 20 minutes (especially in Los Angeles). It sounds obvious, yet
-                                other parking apps in the competitive audit feature the distance.</p>
+                                it would take to walk from the lot to where they're going, because that's the most pressing
+                                consideration once they've parked their car.</p>
+                            <p>In general, "how long it takes" to get somewhere is crucial, because sometimes it takes a minute to
+                                drive a mile, and sometimes it takes 20 minutes (especially in Los Angeles). It sounds obvious, yet
+                                <a href="#audit-parkopedia">other parking apps</a> in the competitive audit feature the distance.</p>
                             <p>Furthermore, when testing the initial wireframes, I introduced the concept of a button that
                                 allows users to get a parking option instantly based on their location. I asked how it might
                                 help them, and the idea was met with positivity all around because of what it could do for
@@ -370,7 +373,7 @@
                                 would the map markers look?</p>
                             <img width="1396" height="1046" class="cs-media" src="Media/Spotcha/map-markers.png" loading="lazy"
                                 alt="Map marker variants for hourly, flat-rate and free parking">
-                            <div class="cs-image-caption">Map marker variants: consistent yet distinct enough when scanning</div>
+                            <div class="cs-image-caption">Map marker variants: consistent STYLING yet distinct enough when scanning</div>
                         </div>
                     </li>
                 </ul>
@@ -381,12 +384,17 @@
             <h2 class="cs-section-title">Trade-offs &amp; Constraints</h2>
             <div class="cs-content">
                 <h3>Why users can't navigate to a parking site in the app</h3>
+                <details class="cs-more cs-more--flow">
+                    <summary><span class="cs-more-open">Read more</span><span class="cs-more-close">Show less</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12H18"/><path class="cs-more-v" d="M12 6V18"/></svg></summary>
+                    <div class="cs-more-body">
                 <p>While designing features, I was always subconsciously considering financial feasibility.
                     Realistically, there would be financial constraints in the initial growth stage of an app that is
                     meant to be more of a social service than a business.</p>
                 <p>In-app navigation incurs API costs, which could become expensive. Perhaps it might be feasible in a
                     later version of the app where monetization (that is non-disruptive to users) has been worked out.
                     For now, requiring two taps to get directions hasn't proven to be disruptive to test participants.</p>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -395,15 +403,18 @@
             <h2 class="cs-section-title">Final Designs</h2>
             <div class="cs-content">
                 <div class="cs-screen-grid cs-screen-grid--4">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-1.png" alt="Final design, screen 1" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-2.png" alt="Final design, screen 2" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-3.png" alt="Final design, screen 3" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-4.png" alt="Final design, screen 4" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-5.png" alt="Final design, screen 5" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-6.png" alt="Final design, screen 6" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-7.png" alt="Final design, screen 7" loading="lazy">
-                    <img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-8.png" alt="Final design, screen 8" loading="lazy">
+                    <div class="cs-noted cs-noted--sp1"><button type="button" class="cs-zoom" aria-label="Enlarge final design screen 1"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-1.png" alt="Final design, screen 1" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button><span class="cs-note-pin" aria-hidden="true">1</span><p class="cs-handnote cs-handnote--left" aria-hidden="true">Crucial concerns like travel time, availability, and cost are addressed in preview cards<svg class="cs-handnote-arrow" viewBox="0 0 52 12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 6H51"/><path d="M45 1L51 6L45 11"/></svg></p></div>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 2"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-2.png" alt="Final design, screen 2" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 3"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-3.png" alt="Final design, screen 3" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 4"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-4.png" alt="Final design, screen 4" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 5"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-5.png" alt="Final design, screen 5" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 6"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-6.png" alt="Final design, screen 6" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 7"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-7.png" alt="Final design, screen 7" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
+                    <button type="button" class="cs-zoom" aria-label="Enlarge final design screen 8"><img class="cs-media" width="1572" height="3408" src="Media/Spotcha/final-8.png" alt="Final design, screen 8" loading="lazy"><span class="cs-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
                 </div>
+                <ol class="cs-notes-legend">
+                    <li><span class="cs-note-pin" aria-hidden="true">1</span><span><span class="cs-visually-hidden">Screen 1: </span>Crucial concerns like travel time, availability, and cost are addressed in preview cards</span></li>
+                </ol>
             </div>
         </section>
 
@@ -412,7 +423,10 @@
             <h2 class="cs-section-title">Next Steps</h2>
             <div class="cs-content">
                 <h3>If I were to continue working on this…</h3>
-                <p>There would be a lot to do from a product & design POV.</p>
+                <details class="cs-more cs-more--flow">
+                    <summary><span class="cs-more-open">Read more</span><span class="cs-more-close">Show less</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12H18"/><path class="cs-more-v" d="M12 6V18"/></svg></summary>
+                    <div class="cs-more-body">
+                <p>There would be a lot to do from a product & design POV, such as...</p>
                 <ul class="cs-icon-list">
                     <li><i class="sp-icon sp-icon--contribute" aria-hidden="true"></i>
                         <div><strong>Consider how the app looks and feels from a contributor's POV.</strong> What does
@@ -422,8 +436,8 @@
                     </li>
                     <li><i class="sp-icon sp-icon--test" aria-hidden="true"></i>
                         <div><strong>Test the Park Now button in-context.</strong> In order to measure the effectiveness
-                            of the Park Now button, we would need to test it with drivers in scenarios where they are
-                            most likely to use it. That way, we can diagnose any issues and make improvements.</div>
+                            of the Park Now button, diagnose issues, and make improvements, we would need to test it with drivers in
+                            scenarios where they are most likely to use it.</div>
                     </li>
                     <li><i class="sp-icon sp-icon--ai" aria-hidden="true"></i>
                         <div><strong>Explore an AI-powered voice feature to help with instant parking.</strong> For
@@ -437,22 +451,23 @@
                             information is user-contributed. Growing the userbase is extremely important.</div>
                     </li>
                 </ul>
+                    </div>
+                </details>
             </div>
         </section>
 
         <section class="cs-section cs-section--joined cs-grid">
             <h2 class="cs-section-title">Learnings</h2>
             <div class="cs-content">
-                <h3>Design for a lot of content.</h3>
-                <p>Besides carefully considering visual hierarchy, I learned to use layouts and interaction patterns
-                    that users would likely be familiar with from other apps like Google Maps and Yelp.</p>
+                <h3>Content-rich interfaces require familiar patterns to ground the user and help them understand.</h3>
+                <p>I looked at apps like Google Maps and Yelp for some of my first ideas concerning layout.</p>
 
-                <h3>Build a mini design system.</h3>
+                <h3>Design systems are incredibly helpful.</h3>
                 <p>Because it was necessary to help users understand information at a glance, I produced a set of
                     components, color styles, and typography in order to keep visuals consistent and reduce mental
                     processing.</p>
 
-                <h3>Avoid feature creep.</h3>
+                <h3>Feature creep is a thing to be mindful of.</h3>
                 <p>I learned how to consider and vet feature options by prioritizing the problem I was solving for.</p>
                 <p>For example, I avoided adding a feature to book parking in advance as it wouldn't necessarily solve
                     the lack of parking information available (the main issue), drivers' concerns with costs, or
@@ -634,6 +649,7 @@
     <script src="halftone.js"></script>
     <script src="next-focus.js"></script>
     <script src="vidhelp.js"></script>
+    <script src="zoom.js"></script>
     <script>
         // Tabs (the before/after wireframes): click or use the arrow keys to switch
         document.querySelectorAll('[data-tabs]').forEach(function (box) {

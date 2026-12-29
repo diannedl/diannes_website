@@ -896,6 +896,27 @@ blockquote.cs-quote {
     margin-top: 8px;
 }
 
+/* Numbered steps under an icon heading: the numbers line up with the heading's text (icon 24 + gap 8) */
+.cs-content ol.cs-steps {
+    list-style: none;
+    counter-reset: cs-step;
+    padding-left: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.cs-content ol.cs-steps > li {
+    counter-increment: cs-step;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+}
+.cs-content ol.cs-steps > li::before {
+    content: counter(cs-step) ".";
+    flex-shrink: 0;
+    min-width: 1em;
+}
+
 /* Icons drawn inline where the icon set has no match: same size and stroke as the font icons */
 .cs-icon-svg svg {
     display: block;
@@ -1133,8 +1154,12 @@ img.cs-phone-video {
     padding: 0;
     border: 0;
     background: none;
-    font: inherit;
-    font-weight: 500;
+    font-family: 'Geist Mono', 'Geist', monospace;
+    font-size: var(--meta-size);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--accent);
     cursor: pointer;
 }
@@ -1948,7 +1973,7 @@ img.cs-phone-video {
 /* Final designs notes. Wide screens: mono notes beside and under the screens, with straight
    arrows. Narrower: numbered pins on the screens and a numbered list under the grid. */
 .cs-noted { position: relative; }
-.cs-noted > .cs-media { display: block; width: 100%; }
+.cs-noted > .cs-media, .cs-noted > .cs-zoom { display: block; width: 100%; }
 .cs-handnote {
     font-family: "Geist Mono", Geist, monospace;
     font-size: var(--meta-size);
@@ -1969,6 +1994,7 @@ img.cs-phone-video {
 .cs-noted--1 > .cs-note-pin { left: calc(100% - 4px); top: 40.8%; }
 .cs-noted--2 > .cs-note-pin { left: calc(100% - 4px); top: 75%; }
 .cs-noted--3 > .cs-note-pin { left: 50%; top: 4px; }
+.cs-noted--sp1 > .cs-note-pin { left: calc(100% - 4px); top: 70.7%; }
 .cs-notes-legend {
     list-style: none; padding-left: 0 !important;
     display: flex; flex-direction: column; gap: 16px;
@@ -1992,6 +2018,7 @@ img.cs-phone-video {
     .cs-handnote--left, .cs-handnote--right { position: absolute; width: 220px; }
     .cs-handnote--left { right: calc(100% + 76px); top: 41%; text-align: right; }
     .cs-handnote--right { left: calc(100% + 76px); top: 72.6%; }
+    .cs-noted--sp1 > .cs-handnote--left { top: calc(70.7% - 10px); }
     .cs-handnote--left .cs-handnote-arrow,
     .cs-handnote--right .cs-handnote-arrow { position: absolute; top: 4px; width: 52px; height: 12px; }
     .cs-handnote--left .cs-handnote-arrow { right: -64px; }
@@ -2039,4 +2066,66 @@ img.cs-phone-video {
     .cs-vidhelp { position: absolute; top: var(--col-pad-y); right: var(--col-pad-x); margin: 0; }
     .cs-vidhelp-pop { left: auto; right: 0; padding-top: 12px; }
     .cs-vidhelp-pop span { padding: 16px; font-size: 15px; line-height: 22px; }
+}
+
+/* Final designs: a screen opens larger when clicked. Hover: it lifts, and an expand icon shows */
+.cs-zoom {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.cs-zoom > .cs-media { transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.cs-zoom:is(:hover, :focus-visible) > .cs-media { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(29, 28, 34, 0.18); }
+.cs-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cs-zoom-icon {
+    position: absolute; right: 8px; bottom: 8px;
+    display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background-color: var(--accent); color: var(--cream);
+    opacity: 0; transform: translateY(-3px);
+    transition: opacity 0.2s var(--ease);
+    pointer-events: none;
+}
+.cs-zoom-icon svg { display: block; width: 14px; height: 14px; }
+.cs-zoom:is(:hover, :focus-visible) .cs-zoom-icon { opacity: 1; }
+@media (max-width: 600px) {
+    .cs-zoom-icon { right: 4px; bottom: 4px; width: 20px; height: 20px; }
+    .cs-zoom-icon svg { width: 11px; height: 11px; }
+}
+@media (hover: none) {
+    .cs-zoom-icon { opacity: 1; transform: none; }
+    .cs-zoom:is(:hover, :focus-visible) > .cs-media { transform: none; box-shadow: none; }
+}
+
+.cs-zoom-overlay {
+    position: fixed; inset: 0; z-index: 9000;
+    display: block; width: 100%; height: 100%;
+    margin: 0; padding: 0; border: 0;
+    background-color: rgba(29, 28, 34, 0.78);
+    cursor: pointer;
+    animation: cs-zoom-in 0.2s var(--ease);
+}
+.cs-zoom-overlay img {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    height: 80vh; width: auto; max-width: none;
+    aspect-ratio: 1572 / 3408; object-fit: cover;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+.cs-zoom-overlay:focus { outline: none; }
+.has-zoom, .has-zoom body { overflow: hidden; }
+@keyframes cs-zoom-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .cs-zoom > .cs-media, .cs-zoom-icon { transition: none; }
+    .cs-zoom:is(:hover, :focus-visible) > .cs-media, .cs-zoom-icon { transform: none; }
+    .cs-zoom-overlay { animation: none; }
 }
