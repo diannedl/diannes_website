@@ -683,18 +683,19 @@ body {
     transition: transform 1s var(--ease-out-expo) calc(700ms + var(--col, 0) * 150ms + var(--i, 0) * 45ms);
 }
 
-/* Desktop: lock the four columns to exactly the window, edge to edge, with no scrolling */
+/* Desktop: the four columns fill exactly the window, edge to edge. The footer sits below them, so
+   the page scrolls just far enough to show it (no sideways scrolling). */
 @media (min-width: 961px) {
     html,
     body {
         width: 100%;
         height: 100%;
-        overflow: hidden;
+        overflow-x: clip;
     }
 
     .editorial-grid,
     .cursor-text-mirror {
-        width: 100vw;
+        width: 100%;
         height: 100vh;
         height: 100dvh;
         min-height: 0;
@@ -1084,4 +1085,49 @@ body {
 
 .is-leaving body {
     pointer-events: none;
+}
+
+/* Desktop footer: the project pages' footer (© on the left, contact links on the right), below the
+   full-screen columns so it only shows once you scroll. Phones keep the contact row inside the page. */
+.home-footer {
+    display: none;
+}
+
+@media (min-width: 961px) {
+    .home-footer {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: calc(var(--col-pad-x) * 2);
+        padding: var(--col-pad-y) var(--col-pad-x);
+        border-top: 1px solid var(--divider);
+        font-family: 'Geist Mono', 'Geist', monospace;
+        font-size: var(--meta-size);
+        line-height: 1.55;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted-gray);
+    }
+
+    .home-footer p {
+        margin: 0;
+    }
+
+    .home-footer p:last-child {
+        grid-column: 3 / 5;
+        display: flex;
+        justify-content: flex-end;
+        gap: 16px;
+    }
+
+    .home-footer a {
+        color: inherit;
+        text-decoration: underline dotted;
+        text-decoration-thickness: max(1px, 0.06em);
+        text-underline-offset: 0.22em;
+        transition: color 0.3s ease;
+    }
+
+    .home-footer a:is(:hover, :focus-visible) {
+        color: var(--accent);
+    }
 }

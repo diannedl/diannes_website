@@ -139,6 +139,10 @@
             <h2 class="cs-section-title">Solution Highlights</h2>
             <div class="cs-content">
                 <h3>Spotcha is an app where drivers can get parking options both before their trip and in-the-moment.</h3>
+                <div class="cs-vidhelp">
+                    <button type="button" class="cs-vidhelp-btn" aria-expanded="false" aria-controls="vidhelp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11V16.5"/><path d="M12 7.5V7.51"/></svg><span>Videos not playing?</span></button>
+                    <p class="cs-vidhelp-pop" id="vidhelp-note"><span>Devices on low-power mode can sometimes prevent auto-play. Tap on the still frame to play the video.</span></p>
+                </div>
 
                 <div class="cs-feature">
                     <video poster="https://res.cloudinary.com/dvix44a67/video/upload/so_0,f_auto,q_auto/v1755976752/details_c98bon.jpg" class="cs-phone-video"
@@ -626,6 +630,7 @@
     <script src="halftone.js"></script>
     <script src="next-focus.js"></script>
     <script src="lens.js"></script>
+    <script src="vidhelp.js"></script>
     <script>
         // Tabs (the before/after wireframes): click or use the arrow keys to switch
         document.querySelectorAll('[data-tabs]').forEach(function (box) {
