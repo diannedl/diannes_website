@@ -1493,7 +1493,7 @@ img.cs-phone-video {
 /* The photo runs edge to edge, with no dividers above or below it */
 .ab-photo {
     padding-top: 0;
-    padding-bottom: calc(var(--col-pad-y) * 3); /* same space under the caption as above the photo */
+    padding-bottom: 100px; /* a little more under the caption than above the photo */
     padding-inline: 0;
     border-top: none;
     container-type: inline-size; /* so the photo's height can follow its width (cqw) */
@@ -1546,7 +1546,6 @@ img.cs-phone-video {
     font-size: clamp(1.48rem, 2.24vw, 2.6rem);
     line-height: 1.32;
     letter-spacing: -0.022em;
-    text-transform: uppercase;
 }
 
 .ab-contact-links a {
@@ -1667,7 +1666,7 @@ img.cs-phone-video {
     }
 
     .ab-photo {
-        padding-bottom: 56px; /* the caption sits 8px under the photo; 56px above Connect, as above the photo */
+        padding-bottom: 32px; /* the caption sits 8px under the photo, then 32px to Connect */
     }
 
     .ab-caption {
