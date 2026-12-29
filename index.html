@@ -146,8 +146,8 @@
         <footer class="site-footer">
             <nav class="contact-nav" aria-label="Contact links">
                 <a href="mailto:deleondiannet@gmail.com" class="contact-link"><span class="link-text" data-text="Email">Email</span></a>
-                <a href="#" class="contact-link"><span class="link-text" data-text="LinkedIn">LinkedIn</span></a>
-                <a href="#" class="contact-link"><span class="link-text" data-text="Resume">Resume</span></a>
+                <a href="https://www.linkedin.com/in/dianne-de-leon/" target="_blank" rel="noopener" class="contact-link"><span class="link-text" data-text="LinkedIn">LinkedIn</span></a>
+                <a href="https://drive.google.com/file/d/1YxVGSPvsSkNFMsGUDfzt8TdSMffu1Oco/view?usp=share_link" target="_blank" rel="noopener" class="contact-link"><span class="link-text" data-text="Resume">Resume</span></a>
             </nav>
         </footer>
     </main>
@@ -327,7 +327,7 @@
             const col1 = document.querySelector('.grid-column[data-column="1"]');
             const brandLink = document.querySelector('.brand-name');
 
-            // Placeholder links (LinkedIn, Resume) shouldn't jump to the top of the page
+            // Placeholder links (href="#") shouldn't jump to the top of the page
             document.querySelectorAll('.contact-link[href="#"]').forEach((link) => {
                 link.addEventListener('click', (e) => e.preventDefault());
             });
