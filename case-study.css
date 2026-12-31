@@ -2176,3 +2176,15 @@ img.cs-phone-video {
 .cs-wf-zoom button:disabled { opacity: 0.4; }
 .cs-wf-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cs-wf-zoom svg { width: 18px; height: 18px; }
+
+/* A link inside running text (Now What's "feasibility checks"): dotted underline,
+   the accent on hover, like the back arrow */
+.cs-inline-link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.3s var(--ease);
+}
+.cs-inline-link:is(:hover, :focus-visible) { color: var(--accent); }
