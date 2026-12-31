@@ -2138,3 +2138,41 @@ img.cs-phone-video {
     .cs-zoom:is(:hover, :focus-visible) > .cs-media, .cs-zoom-icon { transform: none; }
     .cs-zoom-overlay { animation: none; }
 }
+
+/* Section-sized space (112px, 80px on phones) around a quote that stands on its own,
+   and above the second part of a section that holds two (Now What's Define) */
+.cs-content { --section-gap: calc(var(--col-pad-y) * 4); }
+@media (max-width: 960px) { .cs-content { --section-gap: 80px; } }
+.cs-content > .cs-icon-list + .cs-quote--set-off { margin-top: calc(var(--section-gap) - var(--flow)); }
+.cs-icon-list li > div > .cs-quote--set-off { margin-top: var(--section-gap); margin-bottom: calc(var(--section-gap) - 32px); }
+.cs-icon-list li:last-child > div > .cs-quote--set-off:last-child { margin-bottom: calc(var(--section-gap) - var(--flow)); }
+.cs-content > h3.cs-part { margin-top: calc(var(--section-gap) - var(--flow)); }
+
+/* Now What's participants line: a touch smaller on phones */
+@media (max-width: 960px) { .cs-content > .cs-participants { font-size: 15px; line-height: 22px; } }
+
+/* "Show diagram": 8px under the paragraph, the diagram 16px under the toggle */
+.cs-indent > .cs-more--diagram { margin-top: 8px; }
+.cs-more--diagram > .uf-wrap { margin-top: 16px; }
+
+/* Inactive tabs tint slightly on hover */
+.cs-tab[aria-selected="false"]:hover { background-color: rgba(29, 28, 34, 0.06); }
+
+/* Wireframes: zoom with the buttons in the corner, drag to look around */
+.cs-tab-panel { position: relative; overflow: hidden; touch-action: pan-y; }
+.cs-tab-panel.is-zoomed { touch-action: none; cursor: grab; }
+.cs-tab-panel.is-dragging { cursor: grabbing; }
+.cs-tab-panel img { transform-origin: 50% 50%; user-select: none; -webkit-user-drag: none; transition: transform 0.25s var(--ease); }
+.cs-tab-panel.is-dragging img { transition: none; }
+.cs-wf-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; gap: 8px; }
+.cs-wf-zoom button {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; margin: 0; padding: 0;
+    border: 1px solid var(--divider); border-radius: 6px;
+    background-color: rgba(250, 248, 244, 0.94); color: var(--dark-gray);
+    transition: background-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.cs-wf-zoom button:hover { background-color: var(--cream); }
+.cs-wf-zoom button:disabled { opacity: 0.4; }
+.cs-wf-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-wf-zoom svg { width: 18px; height: 18px; }
