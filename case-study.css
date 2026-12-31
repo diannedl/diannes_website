@@ -2101,7 +2101,7 @@ img.cs-phone-video {
     .cs-zoom-icon svg { width: 11px; height: 11px; }
 }
 @media (hover: none) {
-    .cs-zoom-icon { opacity: 1; transform: none; }
+    .cs-zoom-icon { display: none; }
     .cs-zoom:is(:hover, :focus-visible) > .cs-media { transform: none; box-shadow: none; }
 }
 
