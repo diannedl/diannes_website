@@ -4,6 +4,8 @@
 (() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const root = document.documentElement;
+    // Links, buttons, Read more toggles, tabs, and the enlargeable final designs (buttons)
+    const INTERACTIVE = 'a[href], button, summary, label, select, [role="button"], [role="tab"]';
     const cursor = document.createElement('div');
     cursor.className = 'site-cursor';
     cursor.setAttribute('aria-hidden', 'true');
@@ -27,8 +29,8 @@
         x = e.clientX;
         y = e.clientY;
         cursor.classList.add('is-visible');
-        const link = e.target.closest && e.target.closest('a, button');
-        cursor.classList.toggle('is-on-link', !!link); // grows by 2px over a link
+        const link = e.target.closest && e.target.closest(INTERACTIVE);
+        cursor.classList.toggle('is-on-link', !!link); // grows from 18px to 24px over anything clickable
         if (!queued) {
             queued = true;
             requestAnimationFrame(draw);

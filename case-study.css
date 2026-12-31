@@ -98,13 +98,19 @@ a {
     text-decoration: none;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s;
+    transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s, color 0.3s var(--ease);
 }
 
 .cs-back.is-past-hero {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.4s var(--ease), visibility 0s;
+    transition: opacity 0.4s var(--ease), visibility 0s, color 0.3s var(--ease);
+}
+
+/* Back arrows turn the accent on hover, as the buttons change colour */
+.cs-back:is(:hover, :focus-visible),
+.cs-hero-brand:is(:hover, :focus-visible) {
+    color: var(--accent);
 }
 
 .cs-back-icon {
@@ -123,10 +129,9 @@ a {
 }
 
 /* Circle cursor (cursor.js): mouse and trackpad only, in place of the system pointer */
+/* Everything, so nothing interactive (Read more toggles included) brings back the hand */
 .has-site-cursor,
-.has-site-cursor body,
-.has-site-cursor a,
-.has-site-cursor button {
+.has-site-cursor * {
     cursor: none !important;
 }
 
@@ -151,11 +156,11 @@ a {
     opacity: 1;
 }
 
-/* Over a link it grows by 2px (18px to 20px), staying centred on the pointer */
+/* Over anything clickable it grows from 18px to 24px, staying centred on the pointer */
 .site-cursor.is-on-link {
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
 }
 
 /* The name links back home, so it's underlined like the other links */
@@ -269,6 +274,7 @@ a {
     gap: var(--arrow-gap);
     letter-spacing: 0.04em; /* same tracking as "(Selected work)" */
     text-decoration: none;
+    transition: color 0.3s var(--ease);
 }
 
 /* The hero's back arrow sits in the same row as the name, so the two always line up. The name
@@ -1955,8 +1961,9 @@ img.cs-phone-video {
 .cs-content > .cs-more.cs-more--flow { margin-top: 0; }
 
 /* "Read more" in the accent */
-.cs-more > summary { color: var(--accent); border-bottom-color: var(--accent); }
-.cs-more > summary:hover { color: #2E2ACB; border-bottom-color: #2E2ACB; }
+/* Hover: the accent gives way to dark gray, as "Jump to final designs" does */
+.cs-more > summary { color: var(--accent); border-bottom-color: var(--accent); transition: color 0.3s var(--ease), border-color 0.3s var(--ease); }
+.cs-more > summary:is(:hover, :focus-visible) { color: var(--dark-gray); border-bottom-color: var(--dark-gray); }
 
 /* A plain list with no bullets, set off from the paragraph above by the usual 24px */
 .cs-content ul.cs-plain-list { list-style: none; padding-left: 0; }
@@ -1964,6 +1971,8 @@ img.cs-phone-video {
 
 /* A quote that closes a finding: 32px above it */
 .cs-icon-list li > div > .cs-quote { margin-top: 32px; }
+/* A quote right after an icon list (Now What's research): 32px above it, as on the canvas */
+.cs-content > .cs-icon-list + .cs-quote { margin-top: calc(32px - var(--flow)); }
 
 .cs-visually-hidden {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
